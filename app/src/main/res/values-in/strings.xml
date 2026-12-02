@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">Pindai label makanan dan skincare untuk alergen, aturan diet, dan bentrok bahan aktif.</string>
     <string name="auth_sign_in_google">Masuk dengan Google</string>
+    <string name="auth_continue_offline">Lanjutkan dalam Mode Offline</string>
     <string name="auth_disclaimer">Hanya panduan informasi. Selalu cek kemasan fisik untuk alergi berat.</string>
     <string name="auth_feature1_title">Perisai Keluarga</string>
     <string name="auth_feature1_sub">Periksa alergi, kode E Halal/Vegan, dan pemicu kulit sekaligus.</string>

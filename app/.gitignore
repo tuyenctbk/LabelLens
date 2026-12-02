@@ -1,1 +1,6 @@
 /build
+/release
+/debug
+*.apk
+*.aab
+google-services.json

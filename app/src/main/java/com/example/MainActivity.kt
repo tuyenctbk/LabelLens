@@ -1,11 +1,15 @@
 package com.example
 
+import android.content.Context
 import android.content.Intent
+import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
@@ -72,8 +76,10 @@ import com.example.ai.GeminiLabelDecoder
 import com.example.ai.UsageQuotaManager
 import com.example.analytics.AppEventTracker
 import com.example.analytics.EngagementPromptType
+import com.example.auth.isFirebaseConfigured
 import com.example.auth.signOut
 import com.example.data.LabelLensRepository
+import com.example.data.LocalDataStore
 import com.example.firebase.configureAppCheck
 import com.example.system.ACTION_OFFLINE_SCAN
 import com.example.system.ACTION_QUICK_SCAN
@@ -139,10 +145,19 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            LabelLensTheme {
+            val isDark = isSystemInDarkTheme()
+            LabelLensTheme(darkTheme = isDark) {
                 LabelLensAppRoot(
                     launchRequest = launchRequestState.value,
-                    eventTracker = eventTracker
+                    eventTracker = eventTracker,
+                    onUpdateSystemBars = { useDarkScrim ->
+                        val style = if (useDarkScrim || isDark) {
+                            SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+                        } else {
+                            SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+                        }
+                        enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+                    }
                 )
             }
         }
@@ -168,15 +183,34 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+private const val PREFS_SESSION = "labellens_session_mode"
+private const val KEY_LOCAL_MODE = "use_local_offline_mode"
+
 @Composable
 private fun LabelLensAppRoot(
     launchRequest: LaunchActionRequest,
-    eventTracker: AppEventTracker
+    eventTracker: AppEventTracker,
+    onUpdateSystemBars: (useDarkScrim: Boolean) -> Unit = {}
 ) {
-    var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
+    val context = LocalContext.current
+    val firebaseAvailable = remember(context) { isFirebaseConfigured(context) }
+    val sessionPrefs = remember(context) {
+        context.applicationContext.getSharedPreferences(PREFS_SESSION, Context.MODE_PRIVATE)
+    }
+
+    var currentUser by remember {
+        mutableStateOf(if (firebaseAvailable) runCatching { Firebase.auth.currentUser }.getOrNull() else null)
+    }
+    var localGuestMode by rememberSaveable {
+        mutableStateOf(sessionPrefs.getBoolean(KEY_LOCAL_MODE, false))
+    }
     var showSplash by rememberSaveable { mutableStateOf(!launchRequest.skipSplash) }
     var showOnboarding by rememberSaveable {
         mutableStateOf(!launchRequest.skipSplash && !eventTracker.hasCompletedOnboarding())
+    }
+
+    LaunchedEffect(showSplash) {
+        onUpdateSystemBars(showSplash)
     }
 
     LaunchedEffect(launchRequest.nonce) {
@@ -186,26 +220,47 @@ private fun LabelLensAppRoot(
         }
     }
 
-    DisposableEffect(Unit) {
-        val listener = FirebaseAuth.AuthStateListener { auth ->
-            currentUser = auth.currentUser
+    DisposableEffect(firebaseAvailable) {
+        if (!firebaseAvailable) {
+            onDispose {}
+        } else {
+            val listener = FirebaseAuth.AuthStateListener { auth ->
+                currentUser = auth.currentUser
+            }
+            Firebase.auth.addAuthStateListener(listener)
+            onDispose { Firebase.auth.removeAuthStateListener(listener) }
         }
-        Firebase.auth.addAuthStateListener(listener)
-        onDispose { Firebase.auth.removeAuthStateListener(listener) }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
         val user = currentUser
-        if (user == null) {
-            AuthScreen(onAuthSuccess = { currentUser = Firebase.auth.currentUser })
+        val activeUserId = user?.uid ?: if (localGuestMode) LocalDataStore.LOCAL_GUEST_UID else null
+        val isLocalSession = user == null && localGuestMode
+
+        if (activeUserId == null) {
+            AuthScreen(
+                onAuthSuccess = {
+                    if (firebaseAvailable) {
+                        currentUser = runCatching { Firebase.auth.currentUser }.getOrNull()
+                    }
+                },
+                onContinueOffline = {
+                    sessionPrefs.edit().putBoolean(KEY_LOCAL_MODE, true).apply()
+                    localGuestMode = true
+                }
+            )
         } else {
-            val uid = user.uid
-            key(uid) {
+            key(activeUserId) {
                 AuthenticatedShell(
-                    currentUserId = uid,
+                    currentUserId = activeUserId,
+                    isLocalSession = isLocalSession,
                     launchRequest = launchRequest,
                     eventTracker = eventTracker,
-                    onReplayOnboarding = { showOnboarding = true }
+                    onReplayOnboarding = { showOnboarding = true },
+                    onExitLocalSession = {
+                        sessionPrefs.edit().putBoolean(KEY_LOCAL_MODE, false).apply()
+                        localGuestMode = false
+                    }
                 )
             }
         }
@@ -236,9 +291,11 @@ private fun LabelLensAppRoot(
 @Composable
 private fun AuthenticatedShell(
     currentUserId: String,
+    isLocalSession: Boolean,
     launchRequest: LaunchActionRequest,
     eventTracker: AppEventTracker,
-    onReplayOnboarding: () -> Unit
+    onReplayOnboarding: () -> Unit,
+    onExitLocalSession: () -> Unit
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -251,12 +308,22 @@ private fun AuthenticatedShell(
                 val app = checkNotNull(this[APPLICATION_KEY]) {
                     "APPLICATION_KEY missing from CreationExtras"
                 }
-                val databaseId = app.getString(R.string.firestore_database_id)
-                val db = FirebaseFirestore.getInstance(databaseId)
+                val repository: LabelLensRepository
+                val quotaManager: UsageQuotaManager
+                if (isLocalSession || !isFirebaseConfigured(app)) {
+                    val localStore = LocalDataStore(app, currentUserId)
+                    repository = LabelLensRepository(db = null, auth = null, localStore = localStore)
+                    quotaManager = UsageQuotaManager(app, db = null, userId = currentUserId)
+                } else {
+                    val databaseId = app.getString(R.string.firestore_database_id)
+                    val db = FirebaseFirestore.getInstance(databaseId)
+                    repository = LabelLensRepository(db)
+                    quotaManager = UsageQuotaManager(app, db, currentUserId)
+                }
                 LabelLensViewModel(
-                    repository = LabelLensRepository(db),
+                    repository = repository,
                     decoder = GeminiLabelDecoder(),
-                    quotaManager = UsageQuotaManager(app, db, currentUserId),
+                    quotaManager = quotaManager,
                     eventTracker = eventTracker,
                     currentUserId = currentUserId
                 )
@@ -408,7 +475,11 @@ private fun AuthenticatedShell(
                                     onLookupBarcode = viewModel::lookupBarcode,
                                     onDismissError = viewModel::dismissScanResult,
                                     onSignOutClick = {
-                                        signOut(credentialManager = credentialManager, scope = scope)
+                                        if (isLocalSession) {
+                                            onExitLocalSession()
+                                        } else {
+                                            signOut(credentialManager = credentialManager, scope = scope)
+                                        }
                                     }
                                 )
 

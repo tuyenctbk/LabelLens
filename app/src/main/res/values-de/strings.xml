@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">Scanne Lebensmittel und Pflege auf Allergene, Ernährungsregeln und Wirkstoff-Konflikte.</string>
     <string name="auth_sign_in_google">Mit Google anmelden</string>
+    <string name="auth_continue_offline">Im Offline-Modus fortfahren</string>
     <string name="auth_disclaimer">Nur zu Informationszwecken. Bei schweren Allergien stets die Verpackung prüfen.</string>
     <string name="auth_feature1_title">Familienschutz</string>
     <string name="auth_feature1_sub">Allergien, Halal/Vegan E-Nummern und Hautauslöser gleichzeitig prüfen.</string>

@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">Scan food and skincare labels for allergens, dietary rules, and active clashes.</string>
     <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_continue_offline">Continue in Offline Mode</string>
     <string name="auth_disclaimer">Informational guide only. Always verify physical packaging for severe allergies.</string>
     <string name="auth_feature1_title">Family Shield</string>
     <string name="auth_feature1_sub">Check allergies, Halal/Vegan E-numbers, and skin triggers at once.</string>

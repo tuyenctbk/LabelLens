@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">掃描食品與保養品標籤，檢查過敏原、飲食規則與活性衝突。</string>
     <string name="auth_sign_in_google">使用 Google 登入</string>
+    <string name="auth_continue_offline">使用離線模式繼續</string>
     <string name="auth_disclaimer">僅供參考。嚴重過敏者請務必核對實體包裝。</string>
     <string name="auth_feature1_title">家庭防護</string>
     <string name="auth_feature1_sub">一次檢查過敏原、清真/純素 E 編號與肌膚刺激成分。</string>

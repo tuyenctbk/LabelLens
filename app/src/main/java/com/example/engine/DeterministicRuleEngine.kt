@@ -40,7 +40,7 @@ object DeterministicRuleEngine {
             aliases = listOf(
                 "sodium caseinate", "calcium caseinate", "whey powder", "whey protein",
                 "milk", "dairy", "casein", "caseinate", "whey", "lactalbumin", "lactoglobulin",
-                "lactose", "ghee", "buttermilk", "butterfat", "cream", "yogurt", "cheese", "curd",
+                "lactose", "ghee", "butter", "buttermilk", "butterfat", "cream", "yogurt", "cheese", "curd",
                 "milkfat", "ホエイパウダー", "ホエイ", "カゼイン", "乳成分", "脱脂粉乳",
                 "牛乳", "バター", "クリーム", "우유", "유청", "카제인", "lait", "lactosérum", "beurre"
             )
@@ -461,9 +461,30 @@ object DeterministicRuleEngine {
                 ) {
                     warnings.add("${a.productName} + ${b.productName}: Retinoid & Benzoyl Peroxide overlap — split AM/PM.")
                 }
+                if (("VITAMIN_C" in setA && ("AHA" in setB || "BHA" in setB)) ||
+                    ("VITAMIN_C" in setB && ("AHA" in setA || "BHA" in setA))
+                ) {
+                    warnings.add("${a.productName} + ${b.productName}: Vitamin C & AHA/BHA overlap — separate AM/PM to avoid irritation.")
+                }
+                if (("VITAMIN_C" in setA && "BENZOYL_PEROXIDE" in setB) ||
+                    ("VITAMIN_C" in setB && "BENZOYL_PEROXIDE" in setA)
+                ) {
+                    warnings.add("${a.productName} + ${b.productName}: Benzoyl Peroxide can oxidize Vitamin C — use at different times.")
+                }
+                if (("PEPTIDES" in setA && ("AHA" in setB || "BHA" in setB || "VITAMIN_C" in setB)) ||
+                    ("PEPTIDES" in setB && ("AHA" in setA || "BHA" in setA || "VITAMIN_C" in setA))
+                ) {
+                    warnings.add("${a.productName} + ${b.productName}: Low-pH acids/Vitamin C may reduce peptide stability.")
+                }
+                if ("RETINOID" in setA && "RETINOID" in setB) {
+                    warnings.add("${a.productName} + ${b.productName}: Duplicate Retinoids in the same routine — pick one to protect skin barrier.")
+                }
+                if ("BHA" in setA && "BHA" in setB) {
+                    warnings.add("${a.productName} + ${b.productName}: Double BHA exfoliation — space out to avoid over-exfoliating.")
+                }
             }
         }
-        return warnings.distinct().take(6)
+        return warnings.distinct().take(8)
     }
 
     fun scanTextDeterministically(
@@ -619,14 +640,47 @@ object DeterministicRuleEngine {
         return RiskTier.CLEAR
     }
 
+    private val plantDairyExclusions = mapOf(
+        "butter" to listOf(
+            "cocoa butter", "shea butter", "mango butter", "peanut butter",
+            "almond butter", "cashew butter", "sunflower butter", "apple butter",
+            "seed butter", "nut butter", "kokum butter", "cupuacu butter"
+        ),
+        "milk" to listOf(
+            "coconut milk", "almond milk", "oat milk", "soy milk", "soya milk",
+            "rice milk", "hemp milk", "cashew milk", "pea milk", "macadamia milk",
+            "hazelnut milk", "flax milk"
+        ),
+        "cream" to listOf(
+            "coconut cream", "cream of tartar", "ice cream flavor"
+        ),
+        "alcohol" to listOf(
+            "cetyl alcohol", "cetearyl alcohol", "stearyl alcohol", "behenyl alcohol",
+            "arachidyl alcohol", "myristyl alcohol", "lauryl alcohol", "benzyl alcohol",
+            "oleyl alcohol", "batyl alcohol", "caprylyl alcohol"
+        )
+    )
+
+    private fun sanitizeForAlias(textLower: String, aliasLower: String): String {
+        val exclusions = plantDairyExclusions[aliasLower] ?: return textLower
+        var sanitized = textLower
+        for (phrase in exclusions) {
+            if (sanitized.contains(phrase)) {
+                sanitized = sanitized.replace(phrase, " ")
+            }
+        }
+        return sanitized
+    }
+
     private fun containsIngredientAlias(textLower: String, aliasLower: String): Boolean {
         if (aliasLower.isBlank() || textLower.isBlank()) return false
+        val targetText = sanitizeForAlias(textLower, aliasLower)
         val isAsciiWord = aliasLower.all { it.code < 128 && (it.isLetterOrDigit() || it == ' ' || it == '-') }
         return if (!isAsciiWord) {
-            textLower.contains(aliasLower)
+            targetText.contains(aliasLower)
         } else {
             val escaped = Regex.escape(aliasLower)
-            Regex("(?<![a-z0-9])$escaped(?![a-z0-9])").containsMatchIn(textLower)
+            Regex("(?<![a-z0-9])$escaped(?![a-z0-9])").containsMatchIn(targetText)
         }
     }
 }

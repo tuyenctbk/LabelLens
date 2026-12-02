@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">Quét nhãn thực phẩm và mỹ phẩm để phát hiện dị ứng, chế độ ăn và xung đột hoạt chất.</string>
     <string name="auth_sign_in_google">Đăng nhập bằng Google</string>
+    <string name="auth_continue_offline">Tiếp tục ở chế độ ngoại tuyến</string>
     <string name="auth_disclaimer">Chỉ mang tính tham khảo. Luôn kiểm tra bao bì thật nếu bị dị ứng nặng.</string>
     <string name="auth_feature1_title">Khiên Gia Đình</string>
     <string name="auth_feature1_sub">Kiểm tra dị ứng, mã E Halal/Thuần chay và chất kích ứng da cùng lúc.</string>

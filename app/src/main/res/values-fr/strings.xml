@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">Scannez aliments et soins pour allergènes, régimes et conflits d\'actifs.</string>
     <string name="auth_sign_in_google">Se connecter avec Google</string>
+    <string name="auth_continue_offline">Continuer hors ligne</string>
     <string name="auth_disclaimer">Guide informatif uniquement. Vérifiez toujours l\'emballage en cas d\'allergie sévère.</string>
     <string name="auth_feature1_title">Bouclier familial</string>
     <string name="auth_feature1_sub">Vérifiez allergies, additifs E Halal/Végan et déclencheurs cutanés à la fois.</string>

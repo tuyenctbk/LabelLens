@@ -73,7 +73,7 @@ data class UsageQuotaSnapshot(
  */
 class UsageQuotaManager(
     context: Context,
-    private val db: FirebaseFirestore,
+    private val db: FirebaseFirestore?,
     private val userId: String
 ) {
     private val mirrorPrefs = context.getSharedPreferences("${PREFS_QUOTA}_$userId", Context.MODE_PRIVATE)
@@ -86,14 +86,15 @@ class UsageQuotaManager(
     private var cloudDocExists = false
 
     private val quotaDocRef
-        get() = db.collection("users").document(userId).collection("usageQuota").document("daily")
+        get() = db?.collection("users")?.document(userId)?.collection("usageQuota")?.document("daily")
 
     init {
         startObservingCloudLedger()
     }
 
     private fun startObservingCloudLedger() {
-        listener = quotaDocRef.addSnapshotListener { doc, error ->
+        val docRef = quotaDocRef ?: return
+        listener = docRef.addSnapshotListener { doc, error ->
             if (error != null) {
                 Log.w(TAG, "Quota listener fallback to local mirror: ${error.message}")
                 return@addSnapshotListener
@@ -223,6 +224,7 @@ class UsageQuotaManager(
     }
 
     private fun syncSnapshotToCloud(snap: UsageQuotaSnapshot) {
+        val docRef = quotaDocRef ?: return
         val payload = hashMapOf<String, Any>(
             "userId" to userId,
             "dateIso" to snap.dateIso,
@@ -237,15 +239,15 @@ class UsageQuotaManager(
         )
         if (cloudDocExists) {
             val updateFields = payload.toMutableMap().apply { remove("userId") }
-            quotaDocRef.update(updateFields).addOnFailureListener { err ->
+            docRef.update(updateFields).addOnFailureListener { err ->
                 // Fallback to create if doc was deleted or hadn't been synced yet
                 payload["createdAt"] = FieldValue.serverTimestamp()
-                quotaDocRef.set(payload).addOnSuccessListener { cloudDocExists = true }
+                docRef.set(payload).addOnSuccessListener { cloudDocExists = true }
                     .addOnFailureListener { Log.w(TAG, "Quota sync deferred: ${err.message}") }
             }
         } else {
             payload["createdAt"] = FieldValue.serverTimestamp()
-            quotaDocRef.set(payload)
+            docRef.set(payload)
                 .addOnSuccessListener { cloudDocExists = true }
                 .addOnFailureListener { Log.w(TAG, "Quota create deferred: ${it.message}") }
         }

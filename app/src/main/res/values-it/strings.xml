@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">Scansiona alimenti e cosmetici per allergeni, diete e conflitti tra attivi.</string>
     <string name="auth_sign_in_google">Accedi con Google</string>
+    <string name="auth_continue_offline">Continua in modalità offline</string>
     <string name="auth_disclaimer">Solo guida informativa. Controlla sempre la confezione per allergie gravi.</string>
     <string name="auth_feature1_title">Scudo Famiglia</string>
     <string name="auth_feature1_sub">Controlla allergie, additivi E Halal/Vegano e irritanti cutanei insieme.</string>

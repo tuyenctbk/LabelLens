@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">Imbas label makanan dan penjagaan kulit untuk alergen, diet dan konflik bahan aktif.</string>
     <string name="auth_sign_in_google">Log masuk dengan Google</string>
+    <string name="auth_continue_offline">Teruskan dalam Mod Luar Talian</string>
     <string name="auth_disclaimer">Panduan maklumat sahaja. Sentiasa semak pembungkusan fizikal bagi alahan teruk.</string>
     <string name="auth_feature1_title">Perisai Keluarga</string>
     <string name="auth_feature1_sub">Semak alahan, kod-E Halal/Vegan dan pencetus kulit serentak.</string>

@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">สแกนฉลากอาหารและสกินแคร์เพื่อตรวจสารก่อภูมิแพ้ กฎอาหาร และสารตีกัน</string>
     <string name="auth_sign_in_google">ลงชื่อเข้าใช้ด้วย Google</string>
+    <string name="auth_continue_offline">ใช้งานต่อในโหมดออฟไลน์</string>
     <string name="auth_disclaimer">เพื่อเป็นข้อมูลเท่านั้น โปรดตรวจบรรจุภัณฑ์จริงเสมอหากแพ้รุนแรง</string>
     <string name="auth_feature1_title">เกราะครอบครัว</string>
     <string name="auth_feature1_sub">ตรวจภูมิแพ้ รหัส E ฮาลาล/วีแกน และสารระคายเคืองผิวพร้อมกัน</string>

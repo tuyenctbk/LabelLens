@@ -1,19 +1,49 @@
-*.iml
-.gradle
-.kotlin
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+# Gradle & Kotlin build artifacts
+.gradle/
+.kotlin/
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local config & secrets
 local.properties
 .env
-debug.keystore
+.env.*
+!.env.example
+google-services.json
+app/google-services.json
+
+# Signing keys & keystores
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+
+# Compiled Android packages
+*.apk
+*.ap_
+*.aab
+*.dex
+
+# IDE / JetBrains / Android Studio
+*.iml
+.idea/
+.navigation/
+.vscode/
+
+# Firebase CLI / Emulators / Node
+.firebase/
 *-debug.log
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+node_modules/
+
+# Profiling, crashes & OS artifacts
+*.hprof
+*.log
+.DS_Store
+Thumbs.db

@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">Skanuj żywność i kosmetyki pod kątem alergenów, diety i kolizji składników.</string>
     <string name="auth_sign_in_google">Zaloguj przez Google</string>
+    <string name="auth_continue_offline">Kontynuuj w trybie offline</string>
     <string name="auth_disclaimer">Tylko cel informacyjny. Przy silnej alergii sprawdzaj fizyczne opakowanie.</string>
     <string name="auth_feature1_title">Rodzinna Tarcza</string>
     <string name="auth_feature1_sub">Sprawdzaj alergie, dodatki E Halal/Wegan i podrażnienia naraz.</string>

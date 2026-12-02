@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">Сканируйте еду и уход на аллергены, диету и конфликты активов.</string>
     <string name="auth_sign_in_google">Войти через Google</string>
+    <string name="auth_continue_offline">Продолжить офлайн</string>
     <string name="auth_disclaimer">Только справочная информация. При тяжелой аллергии проверяйте упаковку.</string>
     <string name="auth_feature1_title">Семейный Щит</string>
     <string name="auth_feature1_sub">Проверка аллергий, E-добавок Халяль/Веган и триггеров кожи сразу.</string>

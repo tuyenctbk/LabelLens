@@ -470,10 +470,12 @@ class LabelLensViewModel(
                             boxes = ocrExtracted.boxes,
                             ingredients = fallbackRecord.decodedIngredients()
                         )
+                        val savedId = runCatching { repository.saveScanRecord(fallbackRecord).getOrNull() }.getOrNull().orEmpty()
+                        val finalRecord = if (savedId.isNotBlank()) fallbackRecord.copy(id = savedId) else fallbackRecord
                         _snackbarMessage.value = "Cloud AI unavailable — refunded credit & showing instant offline scan"
                         completeScanPresentation(
                             ScanSessionState.Decoded(
-                                scan = fallbackRecord,
+                                scan = finalRecord,
                                 previewBitmap = bitmap,
                                 highlights = highlights,
                                 ocrBoxes = ocrExtracted.boxes,
@@ -887,12 +889,17 @@ class LabelLensViewModel(
             text = trimmed
         )
         val historyBefore = _labelQaMessages.value
-        val shouldAppendUser = historyBefore.lastOrNull()?.let { !(it.isUser && it.text == trimmed) } ?: true
-        if (shouldAppendUser) {
-            _labelQaMessages.value = historyBefore + userMsg
+
+        fun ensureUserMessageAppended() {
+            val latest = _labelQaMessages.value
+            val alreadyPresent = latest.lastOrNull()?.let { it.isUser && it.text == trimmed } == true
+            if (!alreadyPresent) {
+                _labelQaMessages.value = latest + userMsg
+            }
         }
 
         if (forceLocalReflex || _offlineTravelMode.value) {
+            ensureUserMessageAppended()
             appendLocalReflexAnswer(trimmed, current.scan, activeProfiles, shelf)
             return
         }
@@ -905,10 +912,15 @@ class LabelLensViewModel(
                     isRateLimit429 = false,
                     localAlternativeLabel = "Instant Local Reflex Answer",
                     onRetryCloud = { askLabelQuestion(trimmed, forceLocalReflex = false) },
-                    onRunLocalAlternative = { appendLocalReflexAnswer(trimmed, current.scan, activeProfiles, shelf) }
+                    onRunLocalAlternative = {
+                        ensureUserMessageAppended()
+                        appendLocalReflexAnswer(trimmed, current.scan, activeProfiles, shelf)
+                    }
                 )
                 return@launch
             }
+
+            ensureUserMessageAppended()
 
             val snap = quotaState.value
             val preferEco = snap.shouldAutoUseEcoLite(AiFeature.CHAT)

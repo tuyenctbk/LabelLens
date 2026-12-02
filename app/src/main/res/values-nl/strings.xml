@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">Scan voeding en huidverzorging op allergenen, dieetregels en botsende stoffen.</string>
     <string name="auth_sign_in_google">Inloggen met Google</string>
+    <string name="auth_continue_offline">Doorgaan in offlinemodus</string>
     <string name="auth_disclaimer">Alleen ter informatie. Controleer bij ernstige allergie altijd de verpakking.</string>
     <string name="auth_feature1_title">Gezinsschild</string>
     <string name="auth_feature1_sub">Check allergieën, Halal/Vegan E-nummers en huidtriggers in één keer.</string>

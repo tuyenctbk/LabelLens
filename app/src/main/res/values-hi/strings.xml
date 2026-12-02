@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">एलर्जी, आहार नियम और सक्रिय टकराव के लिए भोजन व स्किनकेयर लेबल स्कैन करें।</string>
     <string name="auth_sign_in_google">Google से साइन इन करें</string>
+    <string name="auth_continue_offline">ऑफ़लाइन मोड में जारी रखें</string>
     <string name="auth_disclaimer">केवल जानकारी हेतु। गंभीर एलर्जी के लिए हमेशा वास्तविक पैकेजिंग जांचें।</string>
     <string name="auth_feature1_title">फ़ैमिली शील्ड</string>
     <string name="auth_feature1_sub">एलर्जी, हलाल/वीगन E-नंबर और त्वचा ट्रिगर एक साथ जांचें।</string>

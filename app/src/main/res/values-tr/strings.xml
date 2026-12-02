@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">Alerjenler, beslenme kuralları ve aktif çakışmalar için gıda ve cilt bakım etiketlerini tara.</string>
     <string name="auth_sign_in_google">Google ile giriş yap</string>
+    <string name="auth_continue_offline">Çevrimdışı Modda Devam Et</string>
     <string name="auth_disclaimer">Yalnızca bilgi amaçlıdır. Ciddi alerjilerde fiziksel ambalajı mutlaka kontrol edin.</string>
     <string name="auth_feature1_title">Aile Kalkanı</string>
     <string name="auth_feature1_sub">Alerjileri, Helal/Vegan E-kodlarını ve cilt tetikleyicilerini aynı anda kontrol et.</string>

@@ -205,4 +205,37 @@ class DeterministicRuleEngineTest {
         )
         assertTrue(foodConflicts.isEmpty())
     }
+
+    @Test
+    fun plantButtersPlantMilksAndFattyAlcohols_doNotTriggerFalsePositives() {
+        val profile = FamilyProfile(
+            id = "p9",
+            name = "Nadia",
+            allergens = listOf("DAIRY"),
+            dietaryRules = listOf("VEGAN", "HALAL"),
+            skincareRules = listOf("ALCOHOL_FREE")
+        )
+        val raw = "Ingredients: Oat milk, coconut milk, cocoa butter, shea butter, cetearyl alcohol, cetyl alcohol."
+        val matches = DeterministicRuleEngine.scanTextDeterministically(raw, listOf(profile))
+        assertTrue("Plant milks/butters and fatty alcohols must not false-trigger: $matches", matches.isEmpty())
+
+        // Real dairy butter and dairy milk MUST still trigger
+        val realDairy = "Ingredients: Sugar, butter, whole milk, vanilla."
+        val dairyMatches = DeterministicRuleEngine.scanTextDeterministically(realDairy, listOf(profile))
+        val terms = dairyMatches.map { it.matchedTerm.lowercase() }.toSet()
+        assertTrue("Expected real butter to trigger", "butter" in terms)
+        assertTrue("Expected real milk to trigger", "milk" in terms)
+    }
+
+    @Test
+    fun evaluateShelfInternalConflicts_detectsVitaminCAndDuplicateActives() {
+        val shelf = listOf(
+            ShelfProduct(id = "a", productName = "L-AA Vitamin C 15%", activeKeys = listOf("VITAMIN_C"), routineTime = RoutineTime.AM.name),
+            ShelfProduct(id = "b", productName = "Glycolic 7% Toner", activeKeys = listOf("AHA"), routineTime = RoutineTime.BOTH.name),
+            ShelfProduct(id = "c", productName = "Copper Peptide Drops", activeKeys = listOf("PEPTIDES"), routineTime = RoutineTime.AM.name)
+        )
+        val conflicts = DeterministicRuleEngine.evaluateShelfInternalConflicts(shelf)
+        assertTrue(conflicts.any { it.contains("Vitamin C & AHA/BHA") })
+        assertTrue(conflicts.any { it.contains("peptide stability", ignoreCase = true) })
+    }
 }

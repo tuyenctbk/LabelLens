@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">Escaneie alimentos e skincare para alérgenos, dietas e conflitos de ativos.</string>
     <string name="auth_sign_in_google">Entrar com Google</string>
+    <string name="auth_continue_offline">Continuar no modo offline</string>
     <string name="auth_disclaimer">Apenas guia informativo. Sempre confira a embalagem física em alergias graves.</string>
     <string name="auth_feature1_title">Escudo Familiar</string>
     <string name="auth_feature1_sub">Cheque alergias, números E Halal/Vegano e gatilhos de pele juntos.</string>

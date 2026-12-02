@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">امسح ملصقات الطعام والعناية بالبشرة لكشف الحساسية والقيود الغذائية وتعارض المواد.</string>
     <string name="auth_sign_in_google">تسجيل الدخول عبر Google</string>
+    <string name="auth_continue_offline">المتابعة في وضع عدم الاتصال</string>
     <string name="auth_disclaimer">للمعلومات فقط. تحقق دائماً من العبوة الفعلية عند وجود حساسية شديدة.</string>
     <string name="auth_feature1_title">درع العائلة</string>
     <string name="auth_feature1_sub">افحص الحساسية وأرقام E الحلال/النباتية ومهيجات البشرة معاً.</string>

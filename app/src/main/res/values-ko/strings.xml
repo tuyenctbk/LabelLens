@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">식품·화장품 라벨에서 알레르겐, 식이 규칙, 성분 충돌을 확인하세요.</string>
     <string name="auth_sign_in_google">Google로 로그인</string>
+    <string name="auth_continue_offline">오프라인 모드로 계속하기</string>
     <string name="auth_disclaimer">참고용 안내입니다. 심한 알레르기는 반드시 실물 포장을 확인하세요.</string>
     <string name="auth_feature1_title">패밀리 실드</string>
     <string name="auth_feature1_sub">알레르기, 할랄/비건 E번호, 피부 자극 성분을 한 번에 검사.</string>

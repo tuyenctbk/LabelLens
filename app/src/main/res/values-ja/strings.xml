@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">食品・スキンケアのラベルからアレルゲン、食事制限、併用NGを解析。</string>
     <string name="auth_sign_in_google">Googleでサインイン</string>
+    <string name="auth_continue_offline">オフラインモードで続ける</string>
     <string name="auth_disclaimer">参考情報のみ。重度のアレルギーは必ず実物の表示をご確認ください。</string>
     <string name="auth_feature1_title">ファミリーシールド</string>
     <string name="auth_feature1_sub">アレルギー、ハラール/ヴィーガンE番号、肌刺激成分を同時チェック。</string>

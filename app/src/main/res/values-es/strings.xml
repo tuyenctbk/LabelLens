@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">Escanea alimentos y cosméticos para detectar alérgenos, dietas y choques de activos.</string>
     <string name="auth_sign_in_google">Iniciar sesión con Google</string>
+    <string name="auth_continue_offline">Continuar sin conexión</string>
     <string name="auth_disclaimer">Solo guía informativa. Verifica siempre el envase físico ante alergias graves.</string>
     <string name="auth_feature1_title">Escudo familiar</string>
     <string name="auth_feature1_sub">Revisa alergias, números E Halal/Vegano y detonantes de piel a la vez.</string>

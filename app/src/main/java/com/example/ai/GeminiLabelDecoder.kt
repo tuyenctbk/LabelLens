@@ -12,6 +12,7 @@ import com.example.data.ScanRecord
 import com.example.data.ShelfProduct
 import com.example.engine.DeterministicRuleEngine
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.Schema
 import com.google.firebase.ai.type.Tool
@@ -74,6 +75,13 @@ class GeminiLabelDecoder {
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(55, TimeUnit.SECONDS)
             .build()
+    }
+
+    private fun requireFirebaseReady() {
+        val ready = runCatching { FirebaseApp.getInstance() != null }.getOrDefault(false)
+        if (!ready) {
+            throw IllegalStateException("Cloud AI is not configured in this build — using instant on-device safety scan.")
+        }
     }
 
     private val decodeCache = AiRequestFingerprintCache<ScanRecord>()
@@ -198,6 +206,8 @@ class GeminiLabelDecoder {
                 return Result.success(DecodeAiOutcome(record, AiExecutionTier.BYOK_DIRECT))
             }
 
+            requireFirebaseReady()
+
             val useEcoFirst = preferEcoLite
             var cascaded = false
             val jsonText = try {
@@ -260,15 +270,32 @@ class GeminiLabelDecoder {
                 return Result.success(DecodeAiOutcome(record, AiExecutionTier.BYOK_DIRECT))
             }
 
-            val model = if (preferEcoLite) ecoStructuredModel else primaryVisionModel
-            val jsonText = withTimeout(AiModelConfig.AI_TIMEOUT_MS) {
-                model.generateContent(prompt).text
-            } ?: return Result.failure(IllegalStateException("AI model returned an empty response."))
+            requireFirebaseReady()
+
+            val useEcoFirst = preferEcoLite
+            var cascaded = false
+            val jsonText = try {
+                val model = if (useEcoFirst) ecoStructuredModel else primaryVisionModel
+                withTimeout(AiModelConfig.AI_TIMEOUT_MS) {
+                    model.generateContent(prompt).text
+                } ?: throw IllegalStateException("AI model returned an empty response.")
+            } catch (primaryErr: Exception) {
+                if (primaryErr is CancellationException && primaryErr !is TimeoutCancellationException) throw primaryErr
+                if (!useEcoFirst && AiModelConfig.isRateLimitOrQuotaError(primaryErr)) {
+                    Log.w(TAG, "Primary text decode hit rate limit — auto-cascading to Eco Lite", primaryErr)
+                    cascaded = true
+                    withTimeout(AiModelConfig.AI_TIMEOUT_MS) {
+                        ecoStructuredModel.generateContent(prompt).text
+                    } ?: throw IllegalStateException("Eco Lite AI returned an empty response.")
+                } else {
+                    throw primaryErr
+                }
+            }
 
             val record = parseAndEnrich(jsonText, fallbackRawText = trimmed, activeProfiles, shelfProducts, userId)
             decodeCache.put(textKey, record)
-            val tier = if (preferEcoLite) AiExecutionTier.ECO_LITE_CLOUD else AiExecutionTier.PRIMARY_CLOUD
-            Result.success(DecodeAiOutcome(record, tier))
+            val tier = if (useEcoFirst || cascaded) AiExecutionTier.ECO_LITE_CLOUD else AiExecutionTier.PRIMARY_CLOUD
+            Result.success(DecodeAiOutcome(record, tier, cascadedToEco = cascaded))
         } catch (e: TimeoutCancellationException) {
             Log.e(TAG, "Text label decode timed out", e)
             Result.failure(Exception("Decoding timed out after 60 seconds. Please try again."))
@@ -328,6 +355,8 @@ class GeminiLabelDecoder {
                 searchCache.put(cacheKey, byokRes)
                 return Result.success(byokRes)
             }
+
+            requireFirebaseReady()
 
             if (!allowSearchGrounding) {
                 val text = withTimeout(AiModelConfig.AI_TIMEOUT_MS) {
@@ -451,6 +480,8 @@ class GeminiLabelDecoder {
                 val res = callByokGeminiText(byokApiKey, modelId, prompt, enableGoogleSearch = false)
                 return Result.success(LabelQaReply(res.summary, AiExecutionTier.BYOK_DIRECT))
             }
+
+            requireFirebaseReady()
 
             val useEcoFirst = preferEcoLite
             var cascaded = false
@@ -788,6 +819,7 @@ class GeminiLabelDecoder {
      * with matching center pixels (e.g. white packaging backgrounds) never collide in cache.
      */
     private fun computeBitmapGridDigest(bitmap: Bitmap): String {
+        if (bitmap.isRecycled) return "recycled"
         val w = bitmap.width.coerceAtLeast(1)
         val h = bitmap.height.coerceAtLeast(1)
         val sb = StringBuilder(81 * 9)

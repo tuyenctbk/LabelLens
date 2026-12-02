@@ -178,7 +178,6 @@ fun OnboardingScreen(
                 .fillMaxSize()
                 .widthIn(max = 580.dp)
                 .align(Alignment.Center)
-                .navigationBarsPadding()
         ) {
             // Top Brand & Skip Row
             Row(

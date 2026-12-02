@@ -76,6 +76,7 @@
     <string name="auth_title">LabelLens</string>
     <string name="auth_subtitle">扫描食品与护肤品标签，识别过敏原、饮食禁忌与活性成分冲突。</string>
     <string name="auth_sign_in_google">使用 Google 登录</string>
+    <string name="auth_continue_offline">使用离线模式继续</string>
     <string name="auth_disclaimer">仅供参考。严重过敏者请务必核对实物包装。</string>
     <string name="auth_feature1_title">家庭防护</string>
     <string name="auth_feature1_sub">一次排查过敏原、清真/纯素 E 编号及护肤刺激成分。</string>
