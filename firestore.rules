@@ -1,0 +1,234 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global reusable hardened primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBoundedStringList(listVal, maxLen) {
+      return listVal is list &&
+             listVal.size() <= maxLen &&
+             (listVal.size() == 0 || listVal[0] is string);
+    }
+
+    // Validation Blueprint 1: FamilyProfile
+    function isValidFamilyProfile(data) {
+      return data.userId is string && data.userId == request.auth.uid && data.userId.size() <= 128 &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 40 &&
+             data.roleTag is string && data.roleTag.size() >= 1 && data.roleTag.size() <= 30 &&
+             data.active is bool &&
+             isBoundedStringList(data.allergens, 30) &&
+             isBoundedStringList(data.dietaryRules, 20) &&
+             isBoundedStringList(data.skincareRules, 20) &&
+             isBoundedStringList(data.customKeywords, 30) &&
+             data.severeAllergyAcknowledged is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // Validation Blueprint 2: ShelfProduct
+    function isValidShelfProduct(data) {
+      return data.userId is string && data.userId == request.auth.uid && data.userId.size() <= 128 &&
+             data.productName is string && data.productName.size() >= 1 && data.productName.size() <= 100 &&
+             data.brand is string && data.brand.size() <= 80 &&
+             data.stepCategory is string && data.stepCategory in ['CLEANSER', 'TONER', 'SERUM', 'TREATMENT', 'MOISTURIZER', 'SUNSCREEN', 'EXFOLIANT'] &&
+             data.routineTime is string && data.routineTime in ['AM', 'PM', 'BOTH'] &&
+             isBoundedStringList(data.activeKeys, 20) &&
+             data.notes is string && data.notes.size() <= 300 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // Validation Blueprint 3: ScanRecord
+    function isValidScanRecord(data) {
+      return data.userId is string && data.userId == request.auth.uid && data.userId.size() <= 128 &&
+             data.productName is string && data.productName.size() >= 1 && data.productName.size() <= 120 &&
+             data.category is string && data.category in ['FOOD', 'SKINCARE', 'COSMETIC', 'SUPPLEMENT', 'OTHER'] &&
+             data.detectedLanguage is string && data.detectedLanguage.size() >= 1 && data.detectedLanguage.size() <= 40 &&
+             data.overallTier is string && data.overallTier in ['CLEAR', 'CAUTION', 'TRIGGER'] &&
+             data.plainEnglishSummary is string && data.plainEnglishSummary.size() >= 1 && data.plainEnglishSummary.size() <= 1500 &&
+             data.rawExtractedText is string && data.rawExtractedText.size() <= 6000 &&
+             data.crossContaminationWarning is string && data.crossContaminationWarning.size() <= 500 &&
+             isBoundedStringList(data.checkedProfileNames, 20) &&
+             data.flaggedCount is int && data.flaggedCount >= 0 && data.flaggedCount <= 200 &&
+             data.cautionCount is int && data.cautionCount >= 0 && data.cautionCount <= 200 &&
+             isBoundedStringList(data.conflictWarnings, 20) &&
+             data.ingredients is list && data.ingredients.size() <= 120 && (data.ingredients.size() == 0 || data.ingredients[0] is map) &&
+             data.favorite is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // Validation Blueprint 4: UsageQuotaLedger
+    function isValidUsageQuotaLedger(data) {
+      return data.userId is string && data.userId == request.auth.uid && data.userId.size() <= 128 &&
+             data.dateIso is string && data.dateIso.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+             data.visionUsed is int && data.visionUsed >= 0 && data.visionUsed <= 500 &&
+             data.chatUsed is int && data.chatUsed >= 0 && data.chatUsed <= 500 &&
+             data.searchUsed is int && data.searchUsed >= 0 && data.searchUsed <= 500 &&
+             data.bonusGraceCredits is int && data.bonusGraceCredits >= 0 && data.bonusGraceCredits <= 10 &&
+             data.graceClaimed is bool &&
+             data.ecoLiteMode is bool &&
+             data.fallbackCascadeCount is int && data.fallbackCascadeCount >= 0 && data.fallbackCascadeCount <= 500 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // User-scoped Family Shield profiles
+    match /users/{userId}/profiles/{profileId} {
+      allow list: if isOwner(userId);
+      allow get, delete: if isOwner(userId) && isValidId(profileId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(profileId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'name', 'roleTag', 'active',
+                         'allergens', 'dietaryRules', 'skincareRules',
+                         'customKeywords', 'severeAllergyAcknowledged',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'name', 'roleTag', 'active',
+                         'allergens', 'dietaryRules', 'skincareRules',
+                         'customKeywords', 'severeAllergyAcknowledged',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidFamilyProfile(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(profileId) &&
+                       isValidFamilyProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Action 1: Toggle active shield state
+                         incoming().diff(existing()).affectedKeys().hasOnly(['active', 'updatedAt']) ||
+                         // Action 2: Full profile details edit
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'name', 'roleTag', 'active', 'allergens',
+                           'dietaryRules', 'skincareRules', 'customKeywords',
+                           'severeAllergyAcknowledged', 'updatedAt'
+                         ])
+                       );
+    }
+
+    // User-scoped Skincare Routine Shelf
+    match /users/{userId}/shelf/{productId} {
+      allow list: if isOwner(userId);
+      allow get, delete: if isOwner(userId) && isValidId(productId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(productId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'productName', 'brand', 'stepCategory',
+                         'routineTime', 'activeKeys', 'notes',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'productName', 'brand', 'stepCategory',
+                         'routineTime', 'activeKeys', 'notes',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidShelfProduct(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(productId) &&
+                       isValidShelfProduct(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'productName', 'brand', 'stepCategory',
+                         'routineTime', 'activeKeys', 'notes', 'updatedAt'
+                       ]);
+    }
+
+    // User-scoped Decoded Label Scan History
+    match /users/{userId}/scans/{scanId} {
+      allow list: if isOwner(userId);
+      allow get, delete: if isOwner(userId) && isValidId(scanId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(scanId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'productName', 'category', 'detectedLanguage',
+                         'overallTier', 'plainEnglishSummary', 'rawExtractedText',
+                         'crossContaminationWarning', 'checkedProfileNames',
+                         'flaggedCount', 'cautionCount', 'conflictWarnings',
+                         'ingredients', 'favorite', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'productName', 'category', 'detectedLanguage',
+                         'overallTier', 'plainEnglishSummary', 'rawExtractedText',
+                         'crossContaminationWarning', 'checkedProfileNames',
+                         'flaggedCount', 'cautionCount', 'conflictWarnings',
+                         'ingredients', 'favorite', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidScanRecord(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(scanId) &&
+                       isValidScanRecord(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Action 1: Toggle favorite bookmark
+                         incoming().diff(existing()).affectedKeys().hasOnly(['favorite', 'updatedAt']) ||
+                         // Action 2: Rename saved scan
+                         incoming().diff(existing()).affectedKeys().hasOnly(['productName', 'updatedAt'])
+                       );
+    }
+
+    // User-scoped Hybrid AI Usage Quota Ledger
+    match /users/{userId}/usageQuota/{periodId} {
+      allow get: if isOwner(userId) && periodId in ['daily'];
+
+      allow create: if isOwner(userId) &&
+                       periodId in ['daily'] &&
+                       incoming().keys().hasAll([
+                         'userId', 'dateIso', 'visionUsed', 'chatUsed', 'searchUsed',
+                         'bonusGraceCredits', 'graceClaimed', 'ecoLiteMode',
+                         'fallbackCascadeCount', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'dateIso', 'visionUsed', 'chatUsed', 'searchUsed',
+                         'bonusGraceCredits', 'graceClaimed', 'ecoLiteMode',
+                         'fallbackCascadeCount', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUsageQuotaLedger(incoming());
+
+      allow update: if isOwner(userId) &&
+                       periodId in ['daily'] &&
+                       isValidUsageQuotaLedger(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'dateIso', 'visionUsed', 'chatUsed', 'searchUsed',
+                         'bonusGraceCredits', 'graceClaimed', 'ecoLiteMode',
+                         'fallbackCascadeCount', 'updatedAt'
+                       ]);
+    }
+  }
+}

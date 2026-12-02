@@ -1,0 +1,261 @@
+language_code,language_name,app_name,short_description,full_description
+en-US,English (US),"LabelLens: Allergen Scanner","Scan food & skincare labels for allergens, Halal/Vegan rules, and active clashes","Decode food, cosmetic, and foreign ingredient labels in seconds with LabelLens. Point your camera, pick a photo, scan a barcode, or paste ingredients to receive a clear 3-tier safety verdict tailored to everyone in your household.
+
+KEY FEATURES
+- Family Shield Profiles: Create separate profiles for allergies (FDA, EU, and Japanese allergens), Halal/Vegan E-numbers, skincare sensitivities, and custom avoid lists. Check every active profile in one scan.
+- Foreign Label Decoding: Read Japanese, Korean, French, and European ingredient lists directly without typing, complete with highlighted bounding boxes on your label photo.
+- Skincare Shelf Clash Guard: Save your AM and PM skincare routine to spot potential clashes between Retinoids, exfoliating acids, Benzoyl Peroxide, and Vitamin C before buying.
+- Offline Travel OCR: Scan ingredient lists abroad without mobile data using on-device text recognition and built-in allergen and E-number rules.
+- Side-by-Side Comparison: Compare two scanned products in the aisle with a profile-by-profile safety matrix and flagged ingredient differences.
+- Web Fact-Check & Label Q&A: Check product recalls or ambiguous additive sources with Search Grounding, and ask follow-up questions by text or voice.
+- Smart AI Controls: Includes daily AI credits, Eco Lite mode, optional personal Gemini API key (BYOK) stored strictly on your device, and private cloud sync via Google Sign-In.
+
+IMPORTANT NOTICE
+LabelLens is an informational shopping guide only and does not provide medical or dermatological advice. Formulas can change. Always inspect physical product packaging for severe allergies."
+es-ES,Spanish (Spain),"LabelLens: Escáner Alérgenos","Escanea etiquetas de comida y cosmética para alérgenos, Halal/Vegano y choques.","Descifra etiquetas de alimentos, cosméticos y productos extranjeros en segundos con LabelLens. Apunta la cámara, elige una foto, escanea un código de barras o pega los ingredientes para obtener un veredicto claro en 3 niveles para toda tu familia.
+
+FUNCIONES PRINCIPALES
+- Escudo Familiar: Crea perfiles por persona para alérgenos (FDA, UE y Japón), números E Halal/Veganos, sensibilidad cutánea y listas personalizadas. Comprueba todos los perfiles en un solo escaneo.
+- Etiquetas Extranjeras: Decodifica ingredientes en japonés, coreano, francés e idiomas europeos directamente con resaltado sobre la foto del envase.
+- Estante de Piel: Guarda tus rutinas AM y PM para detectar conflictos entre retinoides, ácidos exfoliantes, peróxido de benzoilo y vitamina C antes de comprar.
+- Modo Viaje Sin Conexión: Escanea etiquetas en el extranjero sin datos móviles usando OCR en el dispositivo y reglas locales de alérgenos.
+- Comparación Lado a Lado: Compara dos productos en el pasillo con una matriz por perfil y diferencias de ingredientes señalados.
+- Verificación Web y Preguntas: Consulta alertas o el origen de aditivos con búsqueda web y haz preguntas por texto o voz sobre la etiqueta.
+- Control Inteligente de IA: Incluye cuota diaria, modo Eco Lite, clave Gemini personal opcional (BYOK) guardada solo en tu dispositivo y sincronización privada con Google.
+
+AVISO IMPORTANTE
+LabelLens es solo una guía informativa y no sustituye el consejo médico o dermatológico. Verifica siempre el envase físico en caso de alergias graves."
+fr-FR,French (France),"LabelLens: Scan Allergènes","Scannez aliments et cosmétiques: allergènes, Halal/Végan et conflits d'actifs.","Décodez les listes d'ingrédients alimentaires, cosmétiques et étrangères en quelques secondes avec LabelLens. Utilisez la caméra, choisissez une photo, scannez un code-barres ou collez le texte pour obtenir un verdict clair à 3 niveaux adapté à votre foyer.
+
+FONCTIONNALITÉS CLÉS
+- Bouclier Familial : Créez des profils pour les allergènes (FDA, UE, Japon), les additifs E Halal/Végans, les déclencheurs cutanés et vos listes personnalisées. Vérifiez tous les profils actifs en un scan.
+- Étiquettes Étrangères : Décodez directement les étiquettes japonaises, coréennes, anglaises et européennes avec repérage visuel sur votre photo.
+- Garde-Routine Soin : Enregistrez vos soins matin et soir pour repérer les conflits entre rétinoïdes, acides exfoliants, peroxyde de benzoyle et vitamine C.
+- Mode Voyage Hors Ligne : Analysez les étiquettes à l'étranger sans réseau grâce à l'OCR embarqué et aux règles locales d'allergènes.
+- Comparaison Côte à Côte : Comparez deux produits en rayon grâce à une matrice par profil et aux différences d'ingrédients signalés.
+- Vérification Web et Questions : Vérifiez les rappels ou l'origine des additifs via la recherche web et posez vos questions par texte ou par voix.
+- Gestion IA Flexible : Inclut un quota quotidien, le mode Eco Lite, une clé Gemini personnelle optionnelle (BYOK) stockée uniquement sur l'appareil et la synchronisation privée via Google.
+
+AVIS IMPORTANT
+LabelLens est un outil purement informatif et ne remplace pas un avis médical. Vérifiez toujours l'emballage physique en cas d'allergie grave."
+de-DE,German (Germany),"LabelLens: Allergen-Scanner","Scanne Lebensmittel & Pflege auf Allergene, Halal/Vegan & Wirkstoff-Konflikte.","Entschlüssle Lebensmittel-, Kosmetik- und ausländische Zutatenlisten in Sekunden mit LabelLens. Nutze die Kamera, wähle ein Foto, scanne Barcodes oder füge Text ein und erhalte eine klare 3-Stufen-Bewertung für deinen gesamten Haushalt.
+
+HAUPTFUNKTIONEN
+- Familienschutz-Profile: Erstelle individuelle Profile für Allergene (FDA, EU, Japan), Halal-/Vegan-E-Nummern, Hauttrigger und eigene Ausschlusslisten. Prüfe alle aktiven Profile in einem Scan.
+- Ausländische Etiketten: Dekodiere japanische, koreanische, französische und europäische Zutatenlisten direkt inklusive Markierungen auf dem Etikettenfoto.
+- Pflege-Regal Konfliktschutz: Speichere deine AM/PM-Pflegeroutine, um Konflikte zwischen Retinoiden, Säuren, Benzoylperoxid und Vitamin C frühzeitig zu erkennen.
+- Offline-Reise-OCR: Scanne Zutatenlisten im Ausland ganz ohne Internetverbindung mit On-Device-Texterkennung und lokalen Allergenregeln.
+- Direktvergleich: Vergleiche zwei Produkte direkt im Regal mit Profilmatrix und hervorgehobenen Zutatenunterschieden.
+- Web-Faktencheck & Fragen: Prüfe Rückrufe oder unklare Zusatzstoffe über die Websuche und stelle Rückfragen per Text oder Sprache.
+- Flexible KI-Steuerung: Enthält tägliches Kontingent, Eco-Lite-Modus, optionalen eigenen Gemini-Schlüssel (BYOK) nur lokal auf dem Gerät sowie private Cloud-Synchronisierung über Google.
+
+WICHTIGER HINWEIS
+LabelLens dient ausschließlich Informationszwecken und ersetzt keine medizinische Beratung. Prüfe bei schweren Allergien immer die Originalverpackung."
+it-IT,Italian (Italy),"LabelLens: Scanner Allergeni","Scansiona cibo e skincare per allergeni, regole Halal/Vegan e conflitti attivi.","Decodifica in pochi secondi le etichette di alimenti, cosmetici e prodotti esteri con LabelLens. Inquadra con la fotocamera, scegli una foto, scansiona un codice a barre o incolla gli ingredienti per un verdetto chiaro a 3 livelli su misura per tutta la famiglia.
+
+FUNZIONI PRINCIPALI
+- Scudo Famiglia: Crea profili per allergeni (FDA, UE, Giappone), sigle E Halal/Vegan, sensibilità cutanee e liste personalizzate. Controlla ogni profilo attivo in una sola scansione.
+- Etichette Estere: Decodifica ingredienti in giapponese, coreano, francese e lingue europee con riquadri evidenziati direttamente sulla foto.
+- Scaffale Skincare: Salva i prodotti della routine AM e PM per rilevare conflitti tra retinoidi, acidi esfolianti, perossido di benzoile e vitamina C.
+- OCR Offline in Viaggio: Scansiona le etichette all'estero senza connessione grazie al riconoscimento testo su dispositivo e alle regole locali.
+- Confronto Prodotti: Metti a confronto due prodotti in corsia con una matrice per profilo e le differenze tra gli ingredienti segnalati.
+- Verifica Web e Domande: Controlla richiami o l'origine di additivi ambigui con ricerca web e fai domande via testo o voce.
+- Gestione IA Flessibile: Include quota giornaliera, modalità Eco Lite, chiave Gemini personale opzionale (BYOK) salvata solo sul dispositivo e sincronizzazione privata con Google.
+
+AVVISO IMPORTANTE
+LabelLens ha scopo esclusivamente informativo e non fornisce consulenza medica. Controlla sempre la confezione fisica in caso di allergie gravi."
+pt-BR,Portuguese (Brazil),"LabelLens: Scanner Alérgenos","Escaneie rótulos de alimentos e skincare para alérgenos, Halal/Vegano e ativos.","Decodifique rótulos de alimentos, cosméticos e produtos importados em segundos com o LabelLens. Aponte a câmera, escolha uma foto, leia o código de barras ou cole os ingredientes para receber um veredito claro em 3 níveis para toda a casa.
+
+RECURSOS PRINCIPAIS
+- Escudo Familiar: Crie perfis para alérgenos (FDA, UE e Japão), aditivos E Halal/Veganos, gatilhos de pele e listas personalizadas. Verifique todos os perfis ativos em um único escaneamento.
+- Rótulos Estrangeiros: Decodifique ingredientes em japonês, coreano, francês e idiomas europeus com destaques visuais diretamente na foto do rótulo.
+- Prateleira de Skincare: Salve sua rotina AM e PM para detectar conflitos entre retinoides, ácidos esfoliantes, peróxido de benzoíla e vitamina C.
+- OCR Offline para Viagens: Escaneie listas de ingredientes no exterior sem internet usando reconhecimento no dispositivo e regras locais de alérgenos.
+- Comparação Lado a Lado: Compare dois produtos no mercado com matriz por perfil e diferenças de ingredientes sinalizados.
+- Checagem na Web e Perguntas: Verifique recalls ou a origem de aditivos duvidosos com busca na web e faça perguntas por texto ou voz.
+- Controle Inteligente de IA: Inclui cota diária, modo Eco Lite, chave pessoal opcional do Gemini (BYOK) salva apenas no dispositivo e sincronização privada via Google.
+
+AVISO IMPORTANTE
+O LabelLens tem caráter apenas informativo e não substitui orientação médica ou dermatológica. Sempre confira a embalagem física em caso de alergias graves."
+ja-JP,Japanese,"LabelLens: アレルゲン成分スキャナー","食品・コスメの成分表をスキャンし、アレルゲンや配合の相性をすぐ確認","LabelLensは、食品や化粧品、海外製品の成分表示を数秒で読み解く成分スキャナーです。カメラ撮影、写真選択、バーコード読み取り、テキスト入力に対応し、家族全員の条件に合わせた3段階の安全性判定を表示します。
+
+主な機能
+- ファミリーシールド：特定原材料・EU・FDAアレルゲン、ハラール／ヴィーガン添加物、肌トラブル成分、カスタム除外リストを家族ごとに登録し、1回のスキャンでまとめて確認できます。
+- 海外ラベル対応：英語、フランス語、韓国語、欧州言語などの成分表を直接読み取り、写真上の該当箇所をハイライト表示します。
+- スキンケア棚の相性チェック：朝・夜のスキンケアを登録し、レチノイド、角質ケア酸、過酸化ベンゾイル、ビタミンCなどの併用注意を事前に検知します。
+- オフライン旅行OCR：通信環境がない海外でも、端末内OCRと内蔵ルールで成分チェックが可能です。
+- 2商品の比較：店頭で迷った2つの商品を並べ、プロフィール別の判定マトリクスと注意成分の差分を比較できます。
+- ウェブ確認＆ラベルQ&A：検索連携でリコール情報や由来が曖昧な添加物を調べ、テキストや音声で追加質問できます。
+- 柔軟なAI管理：日次枠、Eco Liteモード、端末内のみに保存される任意のGemini APIキー（BYOK）、Googleログインによるプライベート同期に対応。
+
+ご注意
+本アプリは情報提供を目的としており、医療・診断アドバイスではありません。重度のアレルギーがある場合は必ず商品パッケージの実物表示をご確認ください。"
+ko-KR,Korean,"LabelLens: 알레르기 성분 스캐너","식품·화장품 전성분을 스캔해 알레르기, 할랄·비건, 성분 충돌을 확인하세요","LabelLens로 식품, 화장품, 해외 제품의 전성분 라벨을 몇 초 만에 분석하세요. 카메라 촬영, 사진 선택, 바코드 스캔 또는 텍스트 붙여넣기로 가족 구성원 모두에게 맞춘 3단계 안전 판정을 즉시 확인할 수 있습니다.
+
+주요 기능
+- 가족 쉴드 프로필: 알레르기 유발 물질(FDA·EU·일본 기준), 할랄·비건 E-번호, 피부 주의 성분, 맞춤 제외 목록을 프로필별로 설정하고 한 번의 스캔으로 모두 점검합니다.
+- 해외 라벨 해독: 일본어, 영어, 프랑스어 등 해외 전성분을 직접 분석하고 사진 위에서 주의 성분을 박스로 강조 표시합니다.
+- 스킨케어 선반 충돌 감지: 아침·저녁 루틴 제품을 저장해 레티노이드, 각질 산 성분, 벤조일퍼옥사이드, 비타민C 간의 충돌 가능성을 미리 확인합니다.
+- 오프라인 여행 OCR: 해외에서 데이터가 없어도 기기 내 문자 인식과 내장 알레르기 규칙으로 라벨을 점검할 수 있습니다.
+- 나란히 비교하기: 두 제품을 프로필별 안전 매트릭스와 주의 성분 차이로 한눈에 비교합니다.
+- 웹 팩트체크 및 라벨 Q&A: 웹 검색으로 리콜 여부나 첨가물 유래를 확인하고 텍스트나 음성으로 추가 질문할 수 있습니다.
+- 유연한 AI 관리: 일일 한도, Eco Lite 모드, 기기에만 저장되는 선택형 개인 Gemini API 키(BYOK), Google 로그인 기반 비공개 동기화를 지원합니다.
+
+안내 사항
+LabelLens는 정보 제공용 도구이며 의학적 조언을 대체하지 않습니다. 심한 알레르기가 있는 경우 반드시 실제 제품 포장의 성분표를 직접 확인하세요."
+zh-CN,Chinese (Simplified),"LabelLens：过敏原成分扫描仪","扫描食品与护肤品配料表，快速识别过敏原、清真素食及护肤成分冲突","使用 LabelLens 在几秒内解读食品、护肤品和海外商品配料表。支持相机拍摄、相册选图、条形码查询或粘贴文本，为全家人即时提供清晰的三级安全提示。
+
+核心功能
+- 家庭防护档案：按成员设置过敏原（FDA、欧盟及日本常见过敏原）、清真/纯素 E 编码、护肤敏感成分和自定义忌口清单，一次扫描同时核对所有启用档案。
+- 海外标签解读：直接识别日语、韩语、法语及欧洲多语种配料表，并在原图上框选标注风险成分。
+- 护肤架冲突提醒：记录早晚护肤流程，提前发现维A类、酸类、过氧化苯甲酰与维C等活性成分的搭配冲突。
+- 离线旅行 OCR：出国无网络时，依靠本地文字识别与内置过敏原规则离线扫描配料表。
+- 双品对比：在货架前并排对比两款商品，查看各档案结果矩阵与风险成分差异。
+- 联网核查与标签问答：通过搜索核查产品召回或添加剂来源，并支持文字或语音追问。
+- 灵活的 AI 控制：提供每日额度、Eco Lite 节能模式、仅存本地的可选个人 Gemini 密钥（BYOK）以及 Google 登录私有云同步。
+
+重要提示
+LabelLens 仅作购物参考，不构成医疗或皮肤科建议。配方可能变更，严重过敏人群请务必核对实物包装。"
+zh-TW,Chinese (Traditional),"LabelLens：過敏原成分掃描儀","掃描食品與保養品成分表，快速辨識過敏原、清真純素與保養成分衝突","使用 LabelLens 在幾秒內解讀食品、保養品與海外商品成分表。支援相機拍攝、相簿選圖、條碼查詢或貼上文字，即時為全家提供清晰的三級安全判斷。
+
+主要功能
+- 家庭防護檔案：依成員建立過敏原（FDA、歐盟與日本常見過敏原）、清真／純素 E 編號、肌膚敏感成分與自訂避開清單，一次掃描同時檢查所有啟用檔案。
+- 海外標籤解讀：直接辨識日文、韓文、法文與歐洲多語成分表，並在標籤照片上框選標註注意成分。
+- 保養櫃衝突防護：記錄早晚保養品項，搶先發現 A 醇、酸類、過氧化苯甲醯與維他命 C 等活性成分衝突。
+- 離線旅遊 OCR：出國無網路時，透過裝置端文字辨識與內建過敏原規則離線檢查標籤。
+- 雙品並排比較：在賣場快速比較兩款商品的檔案安全矩陣與成分差異。
+- 網路查核與標籤問答：搭配搜尋查核召回訊息或添加物來源，並支援文字或語音提問。
+- 彈性 AI 管理：提供每日額度、Eco Lite 模式、僅存於本機的選用個人 Gemini 金鑰（BYOK）與 Google 登入私密雲端同步。
+
+重要提醒
+LabelLens 僅供購物資訊參考，不具醫療或皮膚科診斷效力。產品配方可能異動，嚴重過敏者請務必核對實體包裝。"
+vi,Vietnamese,"LabelLens: Quét Thành Phần","Quét nhãn thực phẩm & mỹ phẩm tìm dị ứng, Halal/Chay và xung đột hoạt chất.","Giải mã nhãn thành phần thực phẩm, mỹ phẩm và hàng ngoại nhập chỉ trong vài giây với LabelLens. Quét bằng camera, chọn ảnh, quét mã vạch hoặc dán văn bản để nhận đánh giá an toàn 3 mức rõ ràng cho cả gia đình.
+
+TÍNH NĂNG CHÍNH
+- Lá Chắn Gia Đình: Tạo hồ sơ riêng cho dị ứng (chuẩn FDA, EU, Nhật Bản), mã phụ gia E Halal/Thuần chay, thành phần kích ứng da và danh sách tránh tùy chỉnh. Kiểm tra mọi hồ sơ đang bật trong một lần quét.
+- Giải Mã Nhãn Ngoại Ngữ: Đọc trực tiếp bảng thành phần tiếng Nhật, Hàn, Pháp và châu Âu kèm khung đánh dấu ngay trên ảnh nhãn.
+- Kệ Mỹ Phẩm Tránh Xung Đột: Lưu chu trình dưỡng da sáng/tối để phát hiện xung đột giữa Retinoid, axit tẩy tế bào chết, Benzoyl Peroxide và Vitamin C.
+- Quét Du Lịch Ngoại Tuyến: Quét bảng thành phần khi ra nước ngoài không cần mạng nhờ OCR trên thiết bị và bộ quy tắc dị ứng tích hợp.
+- So Sánh Hai Sản Phẩm: Đặt hai sản phẩm cạnh nhau với ma trận an toàn theo từng hồ sơ và điểm khác biệt thành phần.
+- Kiểm Chứng Web & Hỏi Đáp Nhãn: Tra cứu thu hồi sản phẩm hoặc nguồn gốc phụ gia qua tìm kiếm web và đặt câu hỏi bằng văn bản hoặc giọng nói.
+- Quản Lý AI Linh Hoạt: Có hạn mức AI hằng ngày, chế độ Eco Lite, tùy chọn dùng khóa Gemini cá nhân (BYOK) lưu cục bộ trên máy và đồng bộ riêng tư qua Google.
+
+LƯU Ý QUAN TRỌNG
+LabelLens chỉ mang tính tham khảo thông tin, không thay thế tư vấn y tế hay da liễu. Luôn kiểm tra kỹ bao bì thực tế nếu bạn bị dị ứng nghiêm trọng."
+th,Thai,"LabelLens: สแกนฉลากและสารแพ้","สแกนฉลากอาหารและสกินแคร์ ตรวจสารแพ้ ฮาลาล/วีแกน และส่วนผสมที่ตีกัน","ถอดรหัสฉลากส่วนผสมอาหาร เครื่องสำอาง และสินค้าต่างประเทศได้ในไม่กี่วินาทีด้วย LabelLens ใช้กล้อง เลือกรูปภาพ สแกนบาร์โค้ด หรือวางข้อความ เพื่อรับผลประเมินความปลอดภัย 3 ระดับที่เหมาะกับทุกคนในบ้าน
+
+ฟีเจอร์หลัก
+- โล่ครอบครัว: สร้างโปรไฟล์แยกสำหรับสารก่อภูมิแพ้ (มาตรฐาน FDA, EU, ญี่ปุ่น) สารเจือปนรหัส E ฮาลาล/วีแกน สารระคายเคืองผิว และรายการที่ต้องการหลีกเลี่ยง ตรวจครบทุกโปรไฟล์ในการสแกนครั้งเดียว
+- อ่านฉลากต่างประเทศ: ถอดรหัสส่วนผสมภาษาญี่ปุ่น เกาหลี ฝรั่งเศส และยุโรปได้ทันที พร้อมกรอบไฮไลต์จุดเสี่ยงบนรูปฉลาก
+- ชั้นสกินแคร์ตรวจส่วนผสมตีกัน: บันทึกสกินแคร์เช้า-เย็นเพื่อตรวจจับความขัดแย้งระหว่างเรตินอยด์ กรดผลัดเซลล์ผิว เบนโซอิลเพอร์ออกไซด์ และวิตามินซี
+- โหมดเดินทางออฟไลน์: สแกนฉลากในต่างประเทศโดยไม่ต้องใช้อินเทอร์เน็ตด้วย OCR บนเครื่องและกฎตรวจสารแพ้ในตัว
+- เปรียบเทียบสองสินค้า: เทียบสินค้า 2 ชิ้นแบบเคียงข้างกัน พร้อมตารางผลรายโปรไฟล์และความต่างของส่วนผสม
+- ตรวจสอบเว็บและถาม-ตอบฉลาก: เช็กข้อมูลเรียกคืนสินค้าหรือที่มาของสารเจือปนผ่านการค้นหาเว็บ และถามเพิ่มเติมด้วยข้อความหรือเสียง
+- ควบคุม AI ยืดหยุ่น: มีโควตารายวัน โหมด Eco Lite ตัวเลือกใช้คีย์ Gemini ส่วนตัว (BYOK) ที่เก็บไว้เฉพาะในเครื่อง และซิงค์ส่วนตัวผ่าน Google
+
+หมายเหตุสำคัญ
+LabelLens เป็นเพียงเครื่องมือให้ข้อมูลประกอบการเลือกซื้อ ไม่ใช่คำแนะนำทางการแพทย์ โปรดตรวจสอบฉลากบนบรรจุภัณฑ์จริงเสมอหากมีอาการแพ้รุนแรง"
+id,Indonesian,"LabelLens: Pindai Alergen","Pindai label makanan & skincare untuk alergen, Halal/Vegan, dan bentrok bahan.","Pahami label bahan makanan, kosmetik, dan produk luar negeri dalam hitungan detik dengan LabelLens. Arahkan kamera, pilih foto, pindai kode batang, atau tempel teks bahan untuk hasil evaluasi keamanan 3 tingkat bagi seluruh keluarga.
+
+FITUR UTAMA
+- Perisai Keluarga: Buat profil khusus untuk alergen (FDA, UE, Jepang), kode E Halal/Vegan, pemicu iritasi kulit, dan daftar hindari pribadi. Periksa semua profil aktif dalam sekali pindai.
+- Label Bahasa Asing: Dekode daftar bahan berbahasa Jepang, Korea, Prancis, dan Eropa secara langsung lengkap dengan kotak sorotan pada foto label.
+- Rak Skincare Anti-Bentrok: Simpan rutinitas pagi dan malam untuk mendeteksi potensi bentrok Retinoid, asam eksfoliasi, Benzoil Peroksida, dan Vitamin C.
+- OCR Perjalanan Offline: Pindai label bahan di luar negeri tanpa koneksi internet memakai OCR di perangkat dan aturan alergen bawaan.
+- Bandingkan Dua Produk: Bandingkan dua produk berdampingan dengan matriks keamanan per profil dan perbedaan bahan yang ditandai.
+- Cek Fakta Web & Tanya Jawab: Periksa info penarikan produk atau asal aditif melalui pencarian web, lalu ajukan pertanyaan lewat teks atau suara.
+- Kontrol AI Fleksibel: Dilengkapi kuota harian, mode Eco Lite, opsi kunci Gemini pribadi (BYOK) yang tersimpan khusus di perangkat, dan sinkronisasi privat lewat Google.
+
+PEMBERITAHUAN PENTING
+LabelLens hanya panduan informasi belanja dan bukan saran medis atau dermatologis. Selalu periksa kemasan fisik produk untuk alergi berat."
+ar,Arabic,"LabelLens: فاحص المكونات","افحص ملصقات الطعام والعناية للكشف عن الحساسية والحلال والنباتي وتعارض المواد.","افهم قوائم مكونات الأطعمة ومستحضرات التجميل والمنتجات الأجنبية في ثوانٍ مع LabelLens. وجّه الكاميرا أو اختر صورة أو امسح الباركود أو الصق المكونات للحصول على تقييم واضح من 3 مستويات يناسب جميع أفراد أسرتك.
+
+المزايا الرئيسية
+- درع العائلة: أنشئ ملفات مخصصة لمسببات الحساسية (معايير FDA والاتحاد الأوروبي واليابان)، وأرقام E الحلال والنباتية، ومهيجات البشرة، وقوائم التجنب الخاصة بك، وافحصها جميعاً في مسح واحد.
+- قراءة الملصقات الأجنبية: فك رموز المكونات اليابانية والكورية والفرنسية والأوروبية مباشرة مع تمييز العناصر المهمة على صورة الملصق.
+- رف العناية بالبشرة: احفظ روتينك الصباحي والمسائي لاكتشاف التعارضات بين الريتينويد والأحماض المقشرة وبنزويل بيروكسايد وفيتامين C قبل الشراء.
+- مسح السفر دون إنترنت: افحص المكونات أثناء السفر بدون اتصال عبر التعرف النصي المحلي وقواعد الحساسية المدمجة.
+- مقارنة منتجين جنباً إلى جنب: قارن منتجين في المتجر مع جدول أمان لكل ملف وفروق المكونات المحددة.
+- التحقق عبر الويب والأسئلة: تحقق من عمليات السحب أو مصدر المضافات الغامضة عبر البحث، واسأل بالكتابة أو الصوت حول الملصق.
+- تحكم مرن بالذكاء الاصطناعي: يشمل حصة يومية ووضع Eco Lite وخيار مفتاح Gemini شخصي (BYOK) يُحفظ على جهازك فقط مع مزامنة خاصة عبر Google.
+
+ملاحظة مهمة
+LabelLens دليل إرشادي للمعلومات فقط ولا يغني عن الاستشارة الطبية. تحقّق دائماً من العبوة الأصلية في حالات الحساسية الشديدة."
+hi-IN,Hindi (India),"LabelLens: एलर्जन स्कैनर","भोजन व स्किनकेयर लेबल स्कैन करें: एलर्जन, हलाल/वीगन नियम व एक्टिव क्लैश जांचें।","LabelLens के साथ सेकंडों में खाद्य, कॉस्मेटिक और विदेशी सामग्री लेबल समझें। कैमरा चलाएं, फोटो चुनें, बारकोड स्कैन करें या सामग्री पेस्ट करें और पूरे परिवार के लिए 3-स्तरीय सुरक्षा परिणाम पाएं।
+
+मुख्य विशेषताएं
+- फैमिली शील्ड प्रोफाइल: एलर्जन (FDA, EU, जापान), हलाल/वीगन ई-नंबर, त्वचा ट्रिगर और कस्टम अवॉइड लिस्ट के लिए अलग प्रोफाइल बनाएं और एक स्कैन में सभी जांचें।
+- विदेशी लेबल डिकोडिंग: जापानी, कोरियाई, फ्रेंच और यूरोपीय सामग्री सूची सीधे पढ़ें और फोटो पर हाइलाइट बॉक्स देखें।
+- स्किनकेयर शेल्फ क्लैश गार्ड: अपनी सुबह-शाम की रूटीन सेव करें और रेटिनॉइड, एसिड, बेंजोइल पेरोक्साइड व विटामिन सी के टकराव को पहले ही पहचानें।
+- ऑफलाइन ट्रैवल OCR: विदेश यात्रा में बिना इंटरनेट के ऑन-डिवाइस टेक्स्ट पहचान और स्थानीय एलर्जन नियमों से लेबल स्कैन करें।
+- दो उत्पादों की तुलना: दुकान में दो उत्पादों की प्रोफाइल-दर-प्रोफाइल सुरक्षा और सामग्री अंतर की तुरंत तुलना करें।
+- वेब फैक्ट-चेक और लेबल Q&A: वेब सर्च से रिकॉल या एडिटिव स्रोत जांचें और टेक्स्ट या आवाज से सवाल पूछें।
+- स्मार्ट AI नियंत्रण: दैनिक कोटा, इको लाइट मोड, केवल डिवाइस पर सुरक्षित वैकल्पिक निजी Gemini की (BYOK) और Google साइन-इन के साथ निजी सिंक।
+
+महत्वपूर्ण सूचना
+LabelLens केवल जानकारी के लिए है और चिकित्सा या त्वचा विशेषज्ञ सलाह नहीं देता। गंभीर एलर्जी के लिए हमेशा वास्तविक पैकेजिंग की जांच करें।"
+tr-TR,Turkish (Turkey),"LabelLens: Alerjen Tarayıcı","Gıda ve bakım etiketlerinde alerjen, Helal/Vegan ve içerik çakışması tara.","LabelLens ile gıda, kozmetik ve yabancı içerik etiketlerini saniyeler içinde çözümleyin. Kamerayı doğrultun, fotoğraf seçin, barkod okutun veya metin yapıştırın; evinizdeki herkes için 3 kademeli net güvenlik değerlendirmesi alın.
+
+TEMEL ÖZELLİKLER
+- Aile Kalkanı Profilleri: Alerjenler (FDA, AB, Japonya), Helal/Vegan E-kodları, cilt tetikleyicileri ve özel kaçınma listeleri için ayrı profiller oluşturun; tek taramada hepsini kontrol edin.
+- Yabancı Etiket Çözümleme: Japonca, Korece, Fransızca ve Avrupa içerik listelerini doğrudan okuyun ve fotoğraf üzerinde vurgulanan kutuları görün.
+- Cilt Bakım Rafı Çakışma Koruması: Sabah ve akşam rutininizi kaydederek Retinoid, eksfoliyan asitler, Benzoil Peroksit ve C Vitamini çakışmalarını önceden yakalayın.
+- Çevrimdışı Seyahat OCR: Yurt dışında internet olmadan cihaz içi metin tanıma ve yerleşik alerjen kurallarıyla etiket tarayın.
+- Yan Yana Karşılaştırma: İki ürünü profil bazlı güvenlik matrisi ve işaretli içerik farklarıyla reyon başında karşılaştırın.
+- Web Doğrulama ve Etiket Soru-Cevap: Arama destekli kontrol ile geri çağırmaları veya katkı kaynağı belirsizliklerini sorgulayın; metin veya sesle soru sorun.
+- Esnek Yapay Zeka Kontrolü: Günlük kota, Eco Lite modu, yalnızca cihazınızda saklanan isteğe bağlı kişisel Gemini anahtarı (BYOK) ve Google ile özel eşitleme içerir.
+
+ÖNEMLİ UYARI
+LabelLens yalnızca bilgilendirme amaçlıdır; tıbbi veya dermatolojik tavsiye yerine geçmez. Ciddi alerjilerde fiziksel ambalajı mutlaka kontrol edin."
+ru-RU,Russian (Russia),"LabelLens: Сканер составов","Сканируйте составы еды и ухода на аллергены, Халяль/Веган и конфликты активов.","Расшифровывайте составы продуктов питания, косметики и зарубежных товаров за секунды с LabelLens. Наведите камеру, выберите фото, отсканируйте штрихкод или вставьте текст, чтобы получить понятную 3-уровневую оценку безопасности для всей семьи.
+
+ОСНОВНЫЕ ВОЗМОЖНОСТИ
+- Семейный Щит: Создавайте профили аллергенов (FDA, ЕС, Япония), E-добавок Халяль/Веган, триггеров кожи и личных исключений. Проверяйте все активные профили одним сканом.
+- Зарубежные этикетки: Читайте составы на японском, корейском, французском и языках ЕС напрямую с подсветкой рисков на фото упаковки.
+- Полка ухода: Сохраняйте утреннюю и вечернюю рутину, чтобы заранее замечать конфликты ретиноидов, кислот, бензоилпероксида и витамина C.
+- Офлайн OCR в поездке: Сканируйте этикетки без интернета благодаря распознаванию текста на устройстве и встроенной базе правил.
+- Сравнение товаров: Сравнивайте два продукта рядом по матрице профилей и различиям отмеченных ингредиентов.
+- Фактчек в сети и Q&A: Проверяйте отзывы партий и происхождение спорных добавок через веб-поиск, задавайте уточняющие вопросы текстом или голосом.
+- Гибкое управление ИИ: Дневная квота, режим Эко Лайт, опциональный личный ключ Gemini (BYOK), хранящийся только на устройстве, и приватная синхронизация через Google.
+
+ВАЖНОЕ УВЕДОМЛЕНИЕ
+LabelLens носит исключительно справочный характер и не заменяет консультацию врача. При тяжелой аллергии всегда проверяйте физическую упаковку."
+pl-PL,Polish (Poland),"LabelLens: Skaner Alergenów","Skanuj etykiety żywności i kosmetyków: alergeny, Halal/Wegan i kolizje składów.","Rozszyfruj składy żywności, kosmetyków i zagranicznych etykiet w kilka sekund dzięki LabelLens. Skieruj aparat, wybierz zdjęcie, zeskanuj kod kreskowy lub wklej skład, aby otrzymać czytelny 3-stopniowy werdykt dla całej rodziny.
+
+GŁÓWNE FUNKCJE
+- Rodzinna Tarcza: Twórz profile alergenów (FDA, UE, Japonia), dodatków E Halal/Wegan, składników drażniących skórę i własnych list unikania. Sprawdzaj wszystkie aktywne profile jednym skanem.
+- Zagraniczne etykiety: Odczytuj składy po japońsku, koreańsku, francusku i w językach UE bezpośrednio z zaznaczeniem ramek na zdjęciu etykiety.
+- Półka Pielęgnacji: Zapisuj rutynę AM i PM, aby przed zakupem wykrywać konflikty retinoidów, kwasów złuszczających, nadtlenku benzoilu i witaminy C.
+- OCR Offline w Podróży: Skanuj składy za granicą bez sieci dzięki rozpoznawaniu tekstu na urządzeniu i wbudowanym regułom alergenów.
+- Porównanie Produktów: Porównuj dwa produkty obok siebie w macierzy profili wraz z różnicami wykrytych składników.
+- Weryfikacja w Sieci i Q&A: Sprawdzaj wycofania produktów lub pochodzenie dodatków przez wyszukiwanie sieciowe oraz zadawaj pytania tekstem lub głosem.
+- Elastyczne Sterowanie AI: Dzienny limit, tryb Eco Lite, opcjonalny własny klucz Gemini (BYOK) przechowywany wyłącznie na urządzeniu i prywatna synchronizacja Google.
+
+WAŻNA INFORMACJA
+LabelLens ma wyłącznie charakter informacyjny i nie zastępuje porady medycznej ani dermatologicznej. Przy silnych alergiach zawsze sprawdzaj fizyczne opakowanie."
+nl-NL,Dutch (Netherlands),"LabelLens: Allergenen Scanner","Scan voeding & skincare op allergenen, Halal/Vegan en botsende ingrediënten.","Decodeer voedings-, cosmetica- en buitenlandse ingrediëntenlijsten in seconden met LabelLens. Gebruik de camera, kies een foto, scan een barcode of plak tekst voor een helder 3-niveaus oordeel op maat voor je hele huishouden.
+
+BELANGRIJKSTE FUNCTIES
+- Gezinsschild-profielen: Maak profielen aan voor allergenen (FDA, EU, Japan), Halal/Vegan E-nummers, huidtriggers en eigen vermijdlijsten. Controleer alle actieve profielen in één scan.
+- Buitenlandse etiketten: Lees Japanse, Koreaanse, Franse en Europese ingrediëntenlijsten direct af met duidelijke markeringen op je etiketfoto.
+- Skincare Plank Botsingswacht: Sla je AM/PM-routine op om conflicten tussen retinoïden, exfoliërende zuren, benzoylperoxide en vitamine C vooraf op te sporen.
+- Offline Reis-OCR: Scan etiketten in het buitenland zonder mobiele data via tekstherkenning op het apparaat en lokale allergenenregels.
+- Zij-aan-zij Vergelijken: Vergelijk twee producten in de winkel met een profielmatrix en gemarkeerde ingrediëntverschillen.
+- Web Factcheck & Etiket Q&A: Controleer terugroepacties of de herkomst van additieven via webzoekopdracht en stel vervolgvragen per tekst of spraak.
+- Slim AI-beheer: Bevat een dagelijkse limiet, Eco Lite-modus, optionele eigen Gemini-sleutel (BYOK) die uitsluitend op je toestel blijft en privé-synchronisatie via Google.
+
+BELANGRIJKE MEDEDELING
+LabelLens is uitsluitend een informatief hulpmiddel en biedt geen medisch of dermatologisch advies. Controleer bij ernstige allergieën altijd de fysieke verpakking."
+ms,Malay,"LabelLens: Pengimbas Alergen","Imbas label makanan & kulit untuk alergen, Halal/Vegan dan konflik bahan aktif.","Fahami label ramuan makanan, kosmetik dan produk luar negara dalam beberapa saat dengan LabelLens. Halakan kamera, pilih foto, imbas kod bar atau tampal senarai ramuan untuk penilaian keselamatan 3 tahap yang jelas bagi seluruh isi rumah.
+
+CIRI UTAMA
+- Profil Perisai Keluarga: Cipta profil berasingan bagi alergen (FDA, EU, Jepun), kod-E Halal/Vegan, pencetus kulit sensitif dan senarai elak tersuai. Semak semua profil aktif dalam satu imbasan.
+- Dekod Label Asing: Baca senarai ramuan bahasa Jepun, Korea, Perancis dan Eropah secara langsung lengkap dengan kotak sorotan pada foto label.
+- Pengawal Konflik Rak Kulit: Simpan rutin penjagaan kulit AM dan PM untuk mengesan konflik Retinoid, asid pengelupasan, Benzoil Peroksida dan Vitamin C sebelum membeli.
+- OCR Kembara Luar Talian: Imbas label di luar negara tanpa data mudah alih menggunakan pengecaman teks pada peranti dan peraturan alergen terbina.
+- Perbandingan Sebelah-Menyebelah: Bandingkan dua produk di kedai dengan matriks keselamatan setiap profil dan perbezaan ramuan bertanda.
+- Semak Fakta Web & Soal Jawab Label: Semak panggilan balik produk atau sumber aditif melalui carian web dan ajukan soalan melalui teks atau suara.
+- Kawalan AI Fleksibel: Merangkumi kuota harian, mod Eco Lite, pilihan kunci Gemini peribadi (BYOK) yang disimpan khusus pada peranti serta penyegerakan peribadi melalui Google.
+
+NOTIS PENTING
+LabelLens adalah panduan maklumat sahaja dan bukan nasihat perubatan atau dermatologi. Sentiasa periksa pembungkusan fizikal produk bagi alahan teruk."

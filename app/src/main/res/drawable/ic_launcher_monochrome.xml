@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Bold monochrome shield + scanner lens + leaf silhouette centered inside 66dp safe zone -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,24 L74,31.5 L74,52 C74,65.5 65.2,76.8 54,82 C42.8,76.8 34,65.5 34,52 L34,31.5 Z M54,30.5 L40.5,35.6 L40.5,52 C40.5,62 46.8,70.8 54,75 C61.2,70.8 67.5,62 67.5,52 L67.5,35.6 Z" />
+    <!-- Scanner lens ring & leaf interior -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,41 C47.9,41 43,45.9 43,52 C43,58.1 47.9,63 54,63 C56.4,63 58.6,62.2 60.4,60.9 L66.5,67 L70,63.5 L63.9,57.4 C64.6,55.8 65,53.9 65,52 C65,45.9 60.1,41 54,41 Z M54,45.8 C57.4,45.8 60.2,48.6 60.2,52 C60.2,55.4 57.4,58.2 54,58.2 C50.6,58.2 47.8,55.4 47.8,52 C47.8,48.6 50.6,45.8 54,45.8 Z" />
+    <!-- Center botanical leaf spark -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,48.2 C56.5,48.2 58,49.8 58,52.2 C55.4,52.2 53.8,53.8 53.8,56 C51.4,56 49.8,54.3 49.8,52 C51.9,51.8 53.8,50.3 54,48.2 Z" />
+</vector>

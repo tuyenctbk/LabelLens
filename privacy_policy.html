@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — LabelLens</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8faf9;
+      --surface: #ffffff;
+      --text: #16211c;
+      --muted: #4b5c54;
+      --border: #d9e3dd;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --warn-bg: #fff7ed;
+      --warn-border: #fdba74;
+      --warn-text: #7c2d12;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1411;
+        --surface: #161f1b;
+        --text: #e6f0eb;
+        --muted: #a1b3aa;
+        --border: #26352e;
+        --accent: #2dd4bf;
+        --accent-soft: #13312d;
+        --warn-bg: #2a1a0d;
+        --warn-border: #9a3412;
+        --warn-text: #fed7aa;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      line-height: 1.2;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+    p {
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+    ul {
+      margin: 0 0 14px;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .callout {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 18px 0;
+      font-size: 0.95rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--accent-soft);
+      color: var(--text);
+      font-weight: 600;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    @media (max-width: 600px) {
+      main { padding: 22px 18px; }
+      h1 { font-size: 1.55rem; }
+      table, thead, tbody, th, td, tr { display: block; }
+      th { display: none; }
+      td { border: none; border-bottom: 1px solid var(--border); padding: 8px 0; }
+      tr { margin-bottom: 12px; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="badge">Privacy Policy</span>
+      <h1>LabelLens Privacy Policy</h1>
+      <p class="meta">
+        Application: <strong>LabelLens</strong> (Package ID: <code>com.soloprono.labellens</code>)<br>
+        Effective Date: <strong>December 2, 2026</strong> &middot;
+        Contact: <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>
+      </p>
+    </header>
+
+    <p>
+      LabelLens helps you scan and decode food, cosmetic, and skincare ingredient labels for allergens,
+      dietary preferences (such as Halal and Vegan), and skincare active conflicts. This Privacy Policy
+      explains what information LabelLens collects, how it is processed, how it is protected, and the
+      choices available to you.
+    </p>
+
+    <h2>1. Information We Collect &amp; How It Is Used</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Data Collected</th>
+          <th>Purpose &amp; Storage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Account Information</strong></td>
+          <td>Google account display name, email address, and Firebase User ID (UID) via Google Sign-In (Jetpack Credential Manager &amp; Firebase Authentication).</td>
+          <td>Authenticates your private workspace so your profiles, shelf, and scan history sync securely across your devices.</td>
+        </tr>
+        <tr>
+          <td><strong>User-Created Safety Data</strong></td>
+          <td>Family Shield profiles (names, allergen/dietary/skincare preferences, custom avoid lists), Skincare Shelf products, saved Scan History summaries, and daily AI quota counters.</td>
+          <td>Stored in your private Google Cloud Firestore workspace (scoped exclusively to your Firebase UID) to evaluate labels and keep your records across reinstalls or devices.</td>
+        </tr>
+        <tr>
+          <td><strong>Label Photos, Text &amp; Barcodes</strong></td>
+          <td>Photos captured via the camera or selected through the Android Photo Picker, pasted ingredient text, and scanned EAN/UPC barcodes.</td>
+          <td>Used strictly to extract and analyze ingredients. On-device OCR/barcode scanning runs locally via Google ML Kit. When cloud AI decoding is invoked, the label image or text is transmitted over HTTPS to Google Firebase AI Logic (Gemini API) for real-time analysis and is <strong>not</strong> permanently stored as raw image files on our servers.</td>
+        </tr>
+        <tr>
+          <td><strong>Voice Queries (Optional)</strong></td>
+          <td>Spoken questions initiated when you tap the microphone button in Label Q&amp;A.</td>
+          <td>Handled by the Android system speech recognizer (<code>RecognizerIntent</code>) to convert speech to text. LabelLens does not record or store audio files.</td>
+        </tr>
+        <tr>
+          <td><strong>Optional Personal API Key (BYOK)</strong></td>
+          <td>Your optional personal Gemini API key if you choose to enable Bring Your Own Key mode.</td>
+          <td>Stored exclusively on your device in local private storage (<code>SharedPreferences</code>). Never uploaded to our Firestore database or shared with the developer.</td>
+        </tr>
+        <tr>
+          <td><strong>Local App Preferences &amp; Counters</strong></td>
+          <td>Eco Lite preference, offline mode selection, and local session/scan counters used to minimize in-app review or share prompts.</td>
+          <td>Stored locally on your device. No third-party ad networks or behavioral tracking SDKs are used.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Android Permissions We Request</h2>
+    <ul>
+      <li><strong>Camera (<code>CAMERA</code> — Optional Runtime Permission):</strong> Requested only when you choose to scan labels or barcodes live. You can decline camera access and still use LabelLens via the zero-permission Android Photo Picker, manual ingredient paste, or barcode entry.</li>
+      <li><strong>Photo Picker (Zero Storage Permissions):</strong> Uses the system Android Photo Picker so LabelLens only receives the single image you explicitly select—never broad access to your photo library.</li>
+      <li><strong>Internet &amp; Network State (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Required for Google Sign-In, Cloud Firestore sync, cloud AI decoding, Web Fact-Check, and public barcode lookups. Offline Travel OCR mode works without an internet connection.</li>
+    </ul>
+
+    <h2>3. Third-Party Services &amp; Data Sharing</h2>
+    <p>
+      We do <strong>not</strong> sell, rent, or trade your personal information, and we do not include
+      third-party advertising SDKs. LabelLens relies only on the following infrastructure providers to
+      deliver core functionality:
+    </p>
+    <ul>
+      <li><strong>Google Firebase (Authentication, Cloud Firestore, App Check, Firebase AI Logic):</strong> Provides secure sign-in, encrypted cloud storage isolated to your user ID, abuse protection, and Gemini AI label decoding / Search Grounding. Governed by the <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google Privacy Policy</a>.</li>
+      <li><strong>Google ML Kit (On-Device):</strong> Performs text recognition (Latin, Japanese, Korean, Chinese, Devanagari) and barcode scanning directly on your device.</li>
+      <li><strong>Open Food Facts &amp; Open Beauty Facts:</strong> When you look up a barcode, only the numeric EAN/UPC barcode is queried against these public open product databases. No personal or account data is sent.</li>
+    </ul>
+
+    <h2>4. Data Security</h2>
+    <p>
+      All network traffic between LabelLens and cloud services is encrypted in transit using HTTPS/TLS.
+      Your Firestore records are protected by strict per-user security rules requiring authenticated
+      ownership matching your Firebase UID. Firebase App Check helps protect backend AI endpoints from
+      unauthorized automated abuse.
+    </p>
+
+    <h2>5. Data Retention &amp; Your Deletion Rights</h2>
+    <ul>
+      <li><strong>In-App Control:</strong> You can edit or delete any Family Shield profile, Skincare Shelf item, or Scan History record directly inside the app at any time. You can remove an optional BYOK API key immediately in <em>AI Plan &amp; Settings</em>.</li>
+      <li><strong>Full Account &amp; Data Deletion:</strong> To request permanent deletion of your Firebase Authentication account and all associated Cloud Firestore data, email <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a> with the subject line <em>"LabelLens Account Deletion Request"</em> from the Google email address associated with your account. We will confirm and permanently erase all cloud records within 30 days.</li>
+      <li><strong>Local Data:</strong> Uninstalling the app or clearing app storage in Android Settings immediately removes all local caches, preferences, and any locally stored BYOK key.</li>
+    </ul>
+
+    <h2>6. Children's Privacy</h2>
+    <p>
+      LabelLens is not directed to children under the age of 13 (or the minimum age required to consent
+      to data processing in your country), and we do not knowingly collect personal information directly
+      from children. Parents or guardians may create household allergy profiles within their own adult
+      account. If you believe a child has created an account without consent, please contact
+      <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a> so we can promptly delete it.
+    </p>
+
+    <div class="callout">
+      <strong>Important Informational &amp; Safety Notice:</strong> LabelLens is an informational
+      ingredient-reading aid and does not provide medical, clinical, dietary, or dermatological advice.
+      Optical character recognition, barcode databases, and AI models can occasionally misread packaging
+      or reflect outdated formulations. Always verify the physical printed ingredient list and allergen
+      warnings on the product before consuming or applying it, especially for severe or life-threatening
+      allergies.
+    </div>
+
+    <h2>7. Changes to This Privacy Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time to reflect improvements to LabelLens or legal
+      requirements. Updates will be posted on this page with a revised Effective Date.
+    </p>
+
+    <h2>8. Contact Us</h2>
+    <p>
+      If you have any questions, privacy requests, or data deletion inquiries, contact the LabelLens
+      developer at <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>.
+    </p>
+
+    <footer>
+      &copy; 2026 LabelLens. All rights reserved. Package: <code>com.soloprono.labellens</code>.
+    </footer>
+  </main>
+</body>
+</html>

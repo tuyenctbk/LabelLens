@@ -1,0 +1,305 @@
+{
+  "entities": {
+    "FamilyProfile": {
+      "title": "FamilyProfile",
+      "description": "A household member profile used by Family Shield to check food and cosmetic labels simultaneously.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner Firebase UID"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the household member (1-40 chars)"
+        },
+        "roleTag": {
+          "type": "string",
+          "description": "Short label such as Adult, Child, Skincare, or Travel (1-30 chars)"
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether this profile is active in Family Shield scans"
+        },
+        "allergens": {
+          "type": "array",
+          "description": "List of allergen identifiers to flag (up to 30)"
+        },
+        "dietaryRules": {
+          "type": "array",
+          "description": "List of dietary/religious preference identifiers such as HALAL or VEGAN (up to 20)"
+        },
+        "skincareRules": {
+          "type": "array",
+          "description": "List of skincare trigger rules such as FUNGAL_ACNE_SAFE or PREGNANCY_SAFE (up to 20)"
+        },
+        "customKeywords": {
+          "type": "array",
+          "description": "Custom avoided ingredient terms (up to 30)"
+        },
+        "severeAllergyAcknowledged": {
+          "type": "boolean",
+          "description": "Indicates the user acknowledged informational-assistant notice for severe allergies"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "roleTag",
+        "active",
+        "allergens",
+        "dietaryRules",
+        "skincareRules",
+        "customKeywords",
+        "severeAllergyAcknowledged",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ShelfProduct": {
+      "title": "ShelfProduct",
+      "description": "A skincare product saved to the user's AM/PM routine shelf for active ingredient conflict checks.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner Firebase UID"
+        },
+        "productName": {
+          "type": "string",
+          "description": "Product name (1-100 chars)"
+        },
+        "brand": {
+          "type": "string",
+          "description": "Brand name (0-80 chars)"
+        },
+        "stepCategory": {
+          "type": "string",
+          "enum": ["CLEANSER", "TONER", "SERUM", "TREATMENT", "MOISTURIZER", "SUNSCREEN", "EXFOLIANT"],
+          "description": "Skincare routine step category"
+        },
+        "routineTime": {
+          "type": "string",
+          "enum": ["AM", "PM", "BOTH"],
+          "description": "When the product is used"
+        },
+        "activeKeys": {
+          "type": "array",
+          "description": "Active ingredient group keys such as RETINOID, BHA, AHA, VITAMIN_C (up to 20)"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional user notes (0-300 chars)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "productName",
+        "brand",
+        "stepCategory",
+        "routineTime",
+        "activeKeys",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ScanRecord": {
+      "title": "ScanRecord",
+      "description": "A decoded ingredient label result saved to the user's cloud history.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner Firebase UID"
+        },
+        "productName": {
+          "type": "string",
+          "description": "Detected or user-labeled product name (1-120 chars)"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["FOOD", "SKINCARE", "COSMETIC", "SUPPLEMENT", "OTHER"],
+          "description": "Product category"
+        },
+        "detectedLanguage": {
+          "type": "string",
+          "description": "Detected label language code or name (1-40 chars)"
+        },
+        "overallTier": {
+          "type": "string",
+          "enum": ["CLEAR", "CAUTION", "TRIGGER"],
+          "description": "Traffic-light verdict tier"
+        },
+        "plainEnglishSummary": {
+          "type": "string",
+          "description": "Plain English verdict summary (1-1500 chars)"
+        },
+        "rawExtractedText": {
+          "type": "string",
+          "description": "Raw label ingredient text for Show Your Work verification (0-6000 chars)"
+        },
+        "crossContaminationWarning": {
+          "type": "string",
+          "description": "Isolated May Contain or shared-facility warning text (0-500 chars)"
+        },
+        "checkedProfileNames": {
+          "type": "array",
+          "description": "Names of Family Shield profiles evaluated in this scan (up to 20)"
+        },
+        "flaggedCount": {
+          "type": "integer",
+          "description": "Count of confirmed trigger ingredients (0-200)"
+        },
+        "cautionCount": {
+          "type": "integer",
+          "description": "Count of ambiguous/caution ingredients (0-200)"
+        },
+        "conflictWarnings": {
+          "type": "array",
+          "description": "Skincare shelf active conflict alerts (up to 20)"
+        },
+        "ingredients": {
+          "type": "array",
+          "description": "Parsed ingredient maps with raw, canonicalEn, riskTier, matchedProfiles, reason, sourceEngine (up to 120)"
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the user bookmarked this scan"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "productName",
+        "category",
+        "detectedLanguage",
+        "overallTier",
+        "plainEnglishSummary",
+        "rawExtractedText",
+        "crossContaminationWarning",
+        "checkedProfileNames",
+        "flaggedCount",
+        "cautionCount",
+        "conflictWarnings",
+        "ingredients",
+        "favorite",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UsageQuotaLedger": {
+      "title": "UsageQuotaLedger",
+      "description": "Per-user daily AI usage quota ledger with grace credits, Eco Lite preference, and fallback cascade metrics.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner Firebase UID"
+        },
+        "dateIso": {
+          "type": "string",
+          "description": "UTC/local calendar date in YYYY-MM-DD format for automatic daily rollover"
+        },
+        "visionUsed": {
+          "type": "integer",
+          "description": "Number of cloud vision/label AI decodes used today (0-500)"
+        },
+        "chatUsed": {
+          "type": "integer",
+          "description": "Number of scoped label Q&A AI turns used today (0-500)"
+        },
+        "searchUsed": {
+          "type": "integer",
+          "description": "Number of Google Search grounded verifications used today (0-500)"
+        },
+        "bonusGraceCredits": {
+          "type": "integer",
+          "description": "One-time daily bonus grace credits claimed by the user (0-10)"
+        },
+        "graceClaimed": {
+          "type": "boolean",
+          "description": "Whether the daily +3 grace credit bundle has already been claimed"
+        },
+        "ecoLiteMode": {
+          "type": "boolean",
+          "description": "User preference to route requests through high-efficiency Eco Lite models"
+        },
+        "fallbackCascadeCount": {
+          "type": "integer",
+          "description": "Count of automatic Tier 1 -> Tier 2/3 graceful fallback cascades today (0-500)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "dateIso",
+        "visionUsed",
+        "chatUsed",
+        "searchUsed",
+        "bonusGraceCredits",
+        "graceClaimed",
+        "ecoLiteMode",
+        "fallbackCascadeCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/FamilyProfile" },
+      "description": "User-owned Family Shield household allergy, dietary, and skincare preference profiles."
+    },
+    "/users/{userId}/shelf/{productId}": {
+      "schema": { "$ref": "#/entities/ShelfProduct" },
+      "description": "User-owned skincare routine shelf items used for active ingredient conflict detection."
+    },
+    "/users/{userId}/scans/{scanId}": {
+      "schema": { "$ref": "#/entities/ScanRecord" },
+      "description": "User-owned decoded label scan history with highlighted ingredients and shelf warnings."
+    },
+    "/users/{userId}/usageQuota/{periodId}": {
+      "schema": { "$ref": "#/entities/UsageQuotaLedger" },
+      "description": "User-owned daily AI usage quota ledger synced with local cache mirror."
+    }
+  }
+}

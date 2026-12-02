@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="quick_scan_aisle"
+        android:enabled="true"
+        android:icon="@drawable/ic_qs_scan_tile"
+        android:shortcutShortLabel="@string/shortcut_quick_scan_short"
+        android:shortcutLongLabel="@string/shortcut_quick_scan_long">
+        <intent
+            android:action="com.example.action.QUICK_SCAN"
+            android:targetPackage="com.soloprono.labellens"
+            android:targetClass="com.example.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="offline_travel_scan"
+        android:enabled="true"
+        android:icon="@drawable/ic_qs_scan_tile"
+        android:shortcutShortLabel="@string/shortcut_offline_scan_short"
+        android:shortcutLongLabel="@string/shortcut_offline_scan_long">
+        <intent
+            android:action="com.example.action.OFFLINE_SCAN"
+            android:targetPackage="com.soloprono.labellens"
+            android:targetClass="com.example.MainActivity" />
+    </shortcut>
+</shortcuts>

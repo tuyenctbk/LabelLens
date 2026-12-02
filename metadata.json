@@ -1,0 +1,6 @@
+{
+  "name": "LabelLens",
+  "description": "AI-powered ingredient and allergen label decoder for food and skincare with multi-profile Family Shield, foreign label translation, and routine conflict checks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
