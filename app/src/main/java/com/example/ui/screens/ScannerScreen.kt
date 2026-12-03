@@ -64,6 +64,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Balance
@@ -73,7 +74,6 @@ import androidx.compose.material.icons.rounded.DocumentScanner
 import androidx.compose.material.icons.rounded.FlashOff
 import androidx.compose.material.icons.rounded.FlashOn
 import androidx.compose.material.icons.rounded.FlightTakeoff
-import androidx.compose.material.icons.rounded.Logout
 import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.TextFields
@@ -131,7 +131,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.R
 import com.example.ai.UsageQuotaSnapshot
 import com.example.data.FamilyProfile
-import com.example.data.SampleLabelPresets
 import com.example.data.ScanRecord
 import com.example.engine.OcrScript
 import com.example.ui.ScanSessionState
@@ -234,11 +233,11 @@ fun ScannerScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 10.dp),
+                .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+            Column(modifier = Modifier.weight(1f).padding(end = 6.dp)) {
                 Text(
                     text = stringResource(R.string.app_name),
                     style = MaterialTheme.typography.headlineSmall,
@@ -260,43 +259,57 @@ fun ScannerScreen(
             }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(5.dp)
             ) {
                 QuotaStatusPill(
                     quota = quota,
                     onClick = onOpenPlanSheet
                 )
-                FilterChip(
-                    selected = offlineTravelMode,
-                    onClick = { onToggleOfflineMode(!offlineTravelMode) },
-                    leadingIcon = {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = if (offlineTravelMode) {
+                        MaterialTheme.colorScheme.secondary
+                    } else {
+                        MaterialTheme.colorScheme.surface
+                    },
+                    border = if (offlineTravelMode) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onToggleOfflineMode(!offlineTravelMode)
+                        }
+                        .testTag("offline_mode_toggle")
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
                         Icon(
                             imageVector = Icons.Rounded.FlightTakeoff,
                             contentDescription = null,
-                            modifier = Modifier.size(15.dp)
+                            tint = if (offlineTravelMode) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(14.dp)
                         )
-                    },
-                    label = {
+                        Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = if (offlineTravelMode) stringResource(R.string.scanner_offline_short) else stringResource(R.string.scanner_travel_short),
-                            style = MaterialTheme.typography.labelSmall
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (offlineTravelMode) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface
                         )
-                    },
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = MaterialTheme.colorScheme.secondary,
-                        selectedLabelColor = MaterialTheme.colorScheme.onSecondary,
-                        selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondary
-                    ),
-                    modifier = Modifier.testTag("offline_mode_toggle")
-                )
+                    }
+                }
                 IconButton(
                     onClick = onSignOutClick,
-                    modifier = Modifier.testTag("sign_out_button")
+                    modifier = Modifier
+                        .size(36.dp)
+                        .testTag("sign_out_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Logout,
+                        imageVector = Icons.AutoMirrored.Rounded.Logout,
                         contentDescription = stringResource(R.string.sign_out),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(20.dp)
                     )
                 }
             }
@@ -784,7 +797,7 @@ fun ScannerScreen(
 
     if (showPasteSheet) {
         BackHandler { showPasteSheet = false }
-        PasteAndSampleLabelSheet(
+        PasteAndBarcodeSheet(
             onDismiss = { showPasteSheet = false },
             onSubmit = { text, hintName ->
                 showPasteSheet = false
@@ -1169,7 +1182,7 @@ private fun CameraPermissionFallback(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PasteAndSampleLabelSheet(
+private fun PasteAndBarcodeSheet(
     onDismiss: () -> Unit,
     onSubmit: (String, String?) -> Unit,
     onSubmitBarcode: (String) -> Unit
@@ -1273,63 +1286,6 @@ private fun PasteAndSampleLabelSheet(
                     .testTag("decode_pasted_text_button")
             ) {
                 Text(stringResource(R.string.scanner_decode_text_btn), style = MaterialTheme.typography.titleSmall)
-            }
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            Text(
-                text = stringResource(R.string.scanner_try_sample),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.primary
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                SampleLabelPresets.items.forEach { preset ->
-                    Card(
-                        shape = RoundedCornerShape(16.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
-                        ),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onSubmit(preset.rawText, preset.title) }
-                            .testTag("sample_preset_${preset.id}")
-                    ) {
-                        Column(modifier = Modifier.padding(14.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = preset.title,
-                                    style = MaterialTheme.typography.titleSmall,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                Surface(
-                                    shape = RoundedCornerShape(8.dp),
-                                    color = MaterialTheme.colorScheme.primaryContainer
-                                ) {
-                                    Text(
-                                        text = preset.languageBadge,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                                    )
-                                }
-                            }
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = preset.subtitle,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
             }
 
             Spacer(modifier = Modifier.height(28.dp))

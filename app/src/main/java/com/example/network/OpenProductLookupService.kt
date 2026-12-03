@@ -72,7 +72,7 @@ class OpenProductLookupService {
                 .build()
             client.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) return null
-                val body = response.body?.string().orEmpty()
+                val body = response.body.string()
                 parseOpenProductJson(barcode, body, defaultCategory, sourceDatabase)
             }
         } catch (e: Exception) {

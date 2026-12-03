@@ -208,7 +208,7 @@ fun SoftNudgeBanner(
                     Spacer(modifier = Modifier.width(8.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = stringResource(R.string.quota_nudge_title, remaining, nudgeFeature.label, countdown),
+                            text = stringResource(R.string.quota_nudge_title, remaining, stringResource(nudgeFeature.labelRes), countdown),
                             style = MaterialTheme.typography.labelMedium,
                             color = verdictColors.cautionText,
                             maxLines = 1,
@@ -308,7 +308,7 @@ fun SmartQuotaRecoverySheet(
                             text = if (request.isRateLimit429) {
                                 stringResource(R.string.recovery_title_429)
                             } else {
-                                stringResource(R.string.recovery_title_limit, request.feature.label)
+                                stringResource(R.string.recovery_title_limit, stringResource(request.feature.labelRes))
                             },
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface
@@ -542,7 +542,7 @@ fun AiPlanAndByokSheet(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
-                                    text = feature.label,
+                                    text = stringResource(feature.labelRes),
                                     style = MaterialTheme.typography.labelLarge,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )

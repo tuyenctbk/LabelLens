@@ -6,6 +6,7 @@ import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import com.example.MainActivity
+import com.example.R
 
 const val ACTION_QUICK_SCAN = "com.example.action.QUICK_SCAN"
 const val ACTION_OFFLINE_SCAN = "com.example.action.OFFLINE_SCAN"
@@ -17,7 +18,7 @@ class QuickScanTileService : TileService() {
         qsTile?.let { tile ->
             tile.state = Tile.STATE_INACTIVE
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                tile.subtitle = "Open Lens"
+                tile.subtitle = getString(R.string.qs_tile_subtitle)
             }
             tile.updateTile()
         }

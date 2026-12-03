@@ -63,6 +63,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.FamilyProfile
+import com.example.data.ProfileRole
 import com.example.data.RuleCatalogs
 import com.example.ui.UiState
 
@@ -71,8 +72,7 @@ fun FamilyShieldScreen(
     profilesState: UiState<List<FamilyProfile>>,
     onSaveProfile: (FamilyProfile) -> Unit,
     onToggleActive: (FamilyProfile) -> Unit,
-    onDeleteProfile: (String) -> Unit,
-    onAddStarterPack: () -> Unit
+    onDeleteProfile: (String) -> Unit
 ) {
     var editingProfile by remember { mutableStateOf<FamilyProfile?>(null) }
     var isCreatingNew by remember { mutableStateOf(false) }
@@ -119,8 +119,7 @@ fun FamilyShieldScreen(
                             onCreateProfile = {
                                 isCreatingNew = true
                                 editingProfile = FamilyProfile()
-                            },
-                            onAddStarterPack = onAddStarterPack
+                            }
                         )
                     } else {
                         LazyColumn(
@@ -210,8 +209,7 @@ fun FamilyShieldScreen(
 
 @Composable
 private fun EmptyShieldState(
-    onCreateProfile: () -> Unit,
-    onAddStarterPack: () -> Unit
+    onCreateProfile: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -249,25 +247,15 @@ private fun EmptyShieldState(
         )
         Spacer(modifier = Modifier.height(20.dp))
         Button(
-            onClick = onAddStarterPack,
-            shape = RoundedCornerShape(14.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp)
-                .testTag("add_starter_profiles_button")
-        ) {
-            Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(stringResource(R.string.shield_add_starter))
-        }
-        Spacer(modifier = Modifier.height(10.dp))
-        FilledTonalButton(
             onClick = onCreateProfile,
             shape = RoundedCornerShape(14.dp),
             modifier = Modifier
                 .fillMaxWidth()
                 .height(48.dp)
+                .testTag("create_first_profile_button")
         ) {
+            Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.width(8.dp))
             Text(stringResource(R.string.shield_create_custom))
         }
     }
@@ -283,10 +271,12 @@ private fun FamilyProfileCard(
     modifier: Modifier = Modifier
 ) {
     val haptics = LocalHapticFeedback.current
-    val allTags = remember(profile) {
-        (profile.allergens + profile.dietaryRules + profile.skincareRules)
-            .map { RuleCatalogs.labelForKey(it) } + profile.customKeywords
+    val ruleKeys = remember(profile) {
+        profile.allergens + profile.dietaryRules + profile.skincareRules
     }
+    val allTags = ruleKeys.map { key ->
+        RuleCatalogs.labelResForKey(key)?.let { stringResource(it) } ?: RuleCatalogs.labelForKey(key)
+    } + profile.customKeywords
 
     val containerColor by animateColorAsState(
         targetValue = if (profile.active) {
@@ -335,8 +325,9 @@ private fun FamilyProfileCard(
                             shape = RoundedCornerShape(6.dp),
                             color = MaterialTheme.colorScheme.primaryContainer
                         ) {
+                            val roleDisplay = ProfileRole.labelResFor(profile.roleTag)?.let { stringResource(it) } ?: profile.roleTag
                             Text(
-                                text = profile.roleTag,
+                                text = roleDisplay,
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
@@ -394,23 +385,36 @@ private fun FamilyProfileCard(
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(6.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End
             ) {
-                IconButton(onClick = onEdit, modifier = Modifier.testTag("edit_profile_${profile.id}")) {
+                IconButton(
+                    onClick = onEdit,
+                    modifier = Modifier
+                        .size(38.dp)
+                        .testTag("edit_profile_${profile.id}")
+                ) {
                     Icon(
                         imageVector = Icons.Rounded.Edit,
                         contentDescription = stringResource(R.string.action_edit),
-                        tint = MaterialTheme.colorScheme.primary
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(20.dp)
                     )
                 }
-                IconButton(onClick = onDelete, modifier = Modifier.testTag("delete_profile_${profile.id}")) {
+                Spacer(modifier = Modifier.width(4.dp))
+                IconButton(
+                    onClick = onDelete,
+                    modifier = Modifier
+                        .size(38.dp)
+                        .testTag("delete_profile_${profile.id}")
+                ) {
                     Icon(
                         imageVector = Icons.Rounded.DeleteOutline,
                         contentDescription = stringResource(R.string.action_delete),
-                        tint = MaterialTheme.colorScheme.error
+                        tint = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.size(20.dp)
                     )
                 }
             }
@@ -428,14 +432,12 @@ private fun ProfileEditorSheet(
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var name by remember(initial) { mutableStateOf(initial.name) }
-    var roleTag by remember(initial) { mutableStateOf(initial.roleTag.ifBlank { "Adult" }) }
+    var roleTag by remember(initial) { mutableStateOf(initial.roleTag.ifBlank { ProfileRole.ADULT.key }) }
     var selectedAllergens by remember(initial) { mutableStateOf(initial.allergens.toSet()) }
     var selectedDietary by remember(initial) { mutableStateOf(initial.dietaryRules.toSet()) }
     var selectedSkincare by remember(initial) { mutableStateOf(initial.skincareRules.toSet()) }
     var customKeywordsText by remember(initial) { mutableStateOf(initial.customKeywords.joinToString(", ")) }
     var severeAck by remember(initial) { mutableStateOf(initial.severeAllergyAcknowledged) }
-
-    val roleOptions = listOf("Adult", "Child", "Skincare", "Travel")
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -471,11 +473,11 @@ private fun ProfileEditorSheet(
             Text(stringResource(R.string.shield_role_label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(modifier = Modifier.height(6.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                roleOptions.forEach { role ->
+                ProfileRole.entries.forEach { role ->
                     FilterChip(
-                        selected = roleTag == role,
-                        onClick = { roleTag = role },
-                        label = { Text(role) }
+                        selected = roleTag.equals(role.key, ignoreCase = true),
+                        onClick = { roleTag = role.key },
+                        label = { Text(stringResource(role.labelRes)) }
                     )
                 }
             }
@@ -494,7 +496,7 @@ private fun ProfileEditorSheet(
                         onClick = {
                             selectedAllergens = if (selected) selectedAllergens - opt.key else selectedAllergens + opt.key
                         },
-                        label = { Text(opt.label) }
+                        label = { Text(stringResource(opt.labelRes)) }
                     )
                 }
             }
@@ -513,7 +515,7 @@ private fun ProfileEditorSheet(
                         onClick = {
                             selectedDietary = if (selected) selectedDietary - opt.key else selectedDietary + opt.key
                         },
-                        label = { Text(opt.label) }
+                        label = { Text(stringResource(opt.labelRes)) }
                     )
                 }
             }
@@ -532,7 +534,7 @@ private fun ProfileEditorSheet(
                         onClick = {
                             selectedSkincare = if (selected) selectedSkincare - opt.key else selectedSkincare + opt.key
                         },
-                        label = { Text(opt.label) }
+                        label = { Text(stringResource(opt.labelRes)) }
                     )
                 }
             }

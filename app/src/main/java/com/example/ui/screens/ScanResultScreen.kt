@@ -37,6 +37,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.TextSnippet
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -55,7 +56,6 @@ import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Spa
 import androidx.compose.material.icons.rounded.SwapHoriz
-import androidx.compose.material.icons.rounded.TextSnippet
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -274,7 +274,7 @@ fun ScanResultScreen(
                         }
                     }
                     Text(
-                        text = "${scan.detectedLanguage} • ${scan.categoryEnum().label}",
+                        text = "${scan.detectedLanguage} • ${stringResource(scan.categoryEnum().labelRes)}",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -332,7 +332,7 @@ fun ScanResultScreen(
                         )
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.result_share_text_summary)) },
-                            leadingIcon = { Icon(Icons.Rounded.TextSnippet, contentDescription = null) },
+                            leadingIcon = { Icon(Icons.AutoMirrored.Rounded.TextSnippet, contentDescription = null) },
                             onClick = {
                                 showShareMenu = false
                                 val sendIntent = Intent(Intent.ACTION_SEND).apply {
@@ -913,7 +913,7 @@ fun ScanResultScreen(
                                         )
                                         Spacer(modifier = Modifier.width(8.dp))
                                         Text(
-                                            text = other.tierEnum().label,
+                                            text = stringResource(other.tierEnum().labelRes),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.primary
                                         )
@@ -1097,7 +1097,7 @@ private fun IngredientDetailCard(ingredient: DecodedIngredient) {
                     color = badgeBg
                 ) {
                     Text(
-                        text = tier.label,
+                        text = stringResource(tier.labelRes),
                         style = MaterialTheme.typography.labelSmall,
                         color = badgeFg,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)

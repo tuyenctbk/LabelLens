@@ -99,12 +99,12 @@ fun onGoogleSignInClicked(
     onAuthCancelled: () -> Unit = {}
 ) {
     if (!isFirebaseConfigured(context)) {
-        onAuthError("Cloud sync is not configured yet. Use Offline Mode below to scan labels right away.")
+        onAuthError(context.getString(R.string.auth_err_cloud_not_configured))
         return
     }
     val clientId = resolveWebClientId(context)
     if (clientId == null) {
-        onAuthError("Google Sign-In is not configured in this build. Use Offline Mode below to scan labels right away.")
+        onAuthError(context.getString(R.string.auth_err_signin_not_configured))
         return
     }
     val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
@@ -122,14 +122,14 @@ fun onGoogleSignInClicked(
                 Firebase.auth.signInWithCredential(GoogleAuthProvider.getCredential(token, null)).await()
                 onAuthSuccess()
             } else {
-                onAuthError("Unexpected credential type received.")
+                onAuthError(context.getString(R.string.auth_err_unexpected_credential))
             }
         } catch (e: GetCredentialCancellationException) {
             Log.w(TAG, "Google Sign-In flow cancelled or dismissed: ${e.message}", e)
             onAuthCancelled()
         } catch (e: Exception) {
             Log.e(TAG, "Google Sign-In failed", e)
-            onAuthError(e.localizedMessage ?: "Sign in failed. Please try again.")
+            onAuthError(e.localizedMessage ?: context.getString(R.string.auth_err_signin_failed))
         }
     }
 }

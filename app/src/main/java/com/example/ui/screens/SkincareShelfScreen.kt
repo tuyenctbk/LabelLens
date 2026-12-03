@@ -38,6 +38,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -98,6 +99,11 @@ fun SkincareShelfScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(10.dp))
+                val chipColors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    selectedLeadingIconColor = MaterialTheme.colorScheme.primary
+                )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(
                         selected = filterTime == null,
@@ -105,6 +111,7 @@ fun SkincareShelfScreen(
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             filterTime = null
                         },
+                        colors = chipColors,
                         label = { Text(stringResource(R.string.shelf_filter_all)) }
                     )
                     FilterChip(
@@ -113,6 +120,7 @@ fun SkincareShelfScreen(
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             filterTime = RoutineTime.AM
                         },
+                        colors = chipColors,
                         label = { Text(stringResource(R.string.shelf_filter_am)) },
                         leadingIcon = { Icon(Icons.Rounded.WbSunny, null, Modifier.size(16.dp)) }
                     )
@@ -122,6 +130,7 @@ fun SkincareShelfScreen(
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             filterTime = RoutineTime.PM
                         },
+                        colors = chipColors,
                         label = { Text(stringResource(R.string.shelf_filter_pm)) },
                         leadingIcon = { Icon(Icons.Rounded.NightsStay, null, Modifier.size(16.dp)) }
                     )
@@ -345,9 +354,10 @@ private fun ShelfProductCard(
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
+                    val stepLabel = stringResource(product.stepEnum().labelRes)
                     val meta = buildString {
                         if (product.brand.isNotBlank()) append("${product.brand} • ")
-                        append(product.stepEnum().label)
+                        append(stepLabel)
                     }
                     Text(
                         text = meta,
@@ -360,7 +370,7 @@ private fun ShelfProductCard(
                     color = MaterialTheme.colorScheme.primaryContainer
                 ) {
                     Text(
-                        text = product.timeEnum().label,
+                        text = stringResource(product.timeEnum().labelRes),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
@@ -375,12 +385,13 @@ private fun ShelfProductCard(
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     product.activeKeys.forEach { key ->
+                        val activeLabel = RuleCatalogs.labelResForKey(key)?.let { stringResource(it) } ?: RuleCatalogs.labelForKey(key)
                         Surface(
                             shape = RoundedCornerShape(8.dp),
                             color = MaterialTheme.colorScheme.secondaryContainer
                         ) {
                             Text(
-                                text = RuleCatalogs.labelForKey(key),
+                                text = activeLabel,
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -475,7 +486,7 @@ private fun ShelfProductEditorSheet(
                     FilterChip(
                         selected = time == rt,
                         onClick = { time = rt },
-                        label = { Text(rt.label) }
+                        label = { Text(stringResource(rt.labelRes)) }
                     )
                 }
             }
@@ -491,7 +502,7 @@ private fun ShelfProductEditorSheet(
                     FilterChip(
                         selected = step == sc,
                         onClick = { step = sc },
-                        label = { Text(sc.label) }
+                        label = { Text(stringResource(sc.labelRes)) }
                     )
                 }
             }
@@ -510,7 +521,7 @@ private fun ShelfProductEditorSheet(
                         onClick = {
                             selectedActives = if (chosen) selectedActives - opt.key else selectedActives + opt.key
                         },
-                        label = { Text(opt.label) }
+                        label = { Text(stringResource(opt.labelRes)) }
                     )
                 }
             }

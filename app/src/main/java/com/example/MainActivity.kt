@@ -42,8 +42,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -237,7 +239,14 @@ private fun LabelLensAppRoot(
         val activeUserId = user?.uid ?: if (localGuestMode) LocalDataStore.LOCAL_GUEST_UID else null
         val isLocalSession = user == null && localGuestMode
 
-        if (activeUserId == null) {
+        if (showOnboarding) {
+            OnboardingScreen(
+                onComplete = { skipped ->
+                    eventTracker.markOnboardingCompleted(skipped)
+                    showOnboarding = false
+                }
+            )
+        } else if (activeUserId == null) {
             AuthScreen(
                 onAuthSuccess = {
                     if (firebaseAvailable) {
@@ -263,20 +272,6 @@ private fun LabelLensAppRoot(
                     }
                 )
             }
-        }
-
-        // First-launch interactive onboarding tour (also replayable from Plan & Community sheet)
-        AnimatedVisibility(
-            visible = showOnboarding,
-            enter = fadeIn(tween(260)),
-            exit = fadeOut(tween(280))
-        ) {
-            OnboardingScreen(
-                onComplete = { skipped ->
-                    eventTracker.markOnboardingCompleted(skipped)
-                    showOnboarding = false
-                }
-            )
         }
 
         AnimatedVisibility(
@@ -325,7 +320,8 @@ private fun AuthenticatedShell(
                     decoder = GeminiLabelDecoder(),
                     quotaManager = quotaManager,
                     eventTracker = eventTracker,
-                    currentUserId = currentUserId
+                    currentUserId = currentUserId,
+                    appContext = app
                 )
             }
         }
@@ -411,6 +407,13 @@ private fun AuthenticatedShell(
                                         )
                                     },
                                     label = { Text(tabLabel) },
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = MaterialTheme.colorScheme.primary,
+                                        selectedTextColor = MaterialTheme.colorScheme.primary,
+                                        indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                    ),
                                     modifier = Modifier.testTag("nav_${tab.route}")
                                 )
                             }
@@ -441,6 +444,13 @@ private fun AuthenticatedShell(
                                         )
                                     },
                                     label = { Text(tabLabel) },
+                                    colors = NavigationRailItemDefaults.colors(
+                                        selectedIconColor = MaterialTheme.colorScheme.primary,
+                                        selectedTextColor = MaterialTheme.colorScheme.primary,
+                                        indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                    ),
                                     modifier = Modifier.testTag("nav_${tab.route}")
                                 )
                             }
@@ -487,8 +497,7 @@ private fun AuthenticatedShell(
                                     profilesState = profilesState,
                                     onSaveProfile = viewModel::saveProfile,
                                     onToggleActive = viewModel::toggleProfileActive,
-                                    onDeleteProfile = viewModel::deleteProfile,
-                                    onAddStarterPack = viewModel::addQuickStarterPack
+                                    onDeleteProfile = viewModel::deleteProfile
                                 )
 
                                 AppTab.SHELF -> SkincareShelfScreen(

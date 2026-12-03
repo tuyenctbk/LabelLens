@@ -230,7 +230,7 @@ fun HighlightedLabelPhoto(
 object VerdictCardShareHelper {
 
     fun shareVisualCard(context: Context, scan: ScanRecord, fallbackCaption: String) {
-        val bitmap = renderVerdictCardBitmap(scan)
+        val bitmap = renderVerdictCardBitmap(scan, context)
         val dir = File(context.cacheDir, "shared_cards").apply { mkdirs() }
         // Clean stale cards so cache stays tiny
         dir.listFiles()?.sortedByDescending { it.lastModified() }?.drop(5)?.forEach { it.delete() }
@@ -253,10 +253,13 @@ object VerdictCardShareHelper {
             putExtra(Intent.EXTRA_TEXT, fallbackCaption)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(shareIntent, "Share LabelLens Verdict Card"))
+        context.startActivity(Intent.createChooser(shareIntent, context.getString(R.string.share_verdict_chooser)))
     }
 
-    fun renderVerdictCardBitmap(scan: ScanRecord): Bitmap {
+    fun renderVerdictCardBitmap(scan: ScanRecord, context: Context? = null): Bitmap {
+        fun tr(resId: Int, fallback: String, vararg args: Any): String =
+            context?.getString(resId, *args) ?: fallback
+
         val width = 1080
         val pad = 56f
         val contentWidth = (width - pad * 2).toInt()
@@ -303,15 +306,24 @@ object VerdictCardShareHelper {
             textSize = 26f
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         }
-        canvas.drawText("LabelLens", pad, 86f, brandPaint)
-        canvas.drawText("FAMILY SHIELD CHECK CARD  •  ${scan.detectedLanguage.uppercase()}", pad, 132f, subtitlePaint)
+        canvas.drawText(tr(R.string.app_name, "LabelLens"), pad, 86f, brandPaint)
+        canvas.drawText(
+            tr(
+                R.string.card_header_subtitle,
+                "FAMILY SHIELD CHECK CARD  •  ${scan.detectedLanguage.uppercase()}",
+                scan.detectedLanguage.uppercase()
+            ),
+            pad,
+            132f,
+            subtitlePaint
+        )
 
         // Verdict Banner
         val tier = scan.tierEnum()
         val (bannerBg, bannerBorder, bannerFg, tierTitle) = when (tier) {
-            RiskTier.TRIGGER -> arrayOf("#FDECEC", "#C93B3B", "#9E1C1C", "CONFIRMED TRIGGER")
-            RiskTier.CAUTION -> arrayOf("#FEF5E4", "#C98A1C", "#8A5A06", "AMBIGUOUS / VERIFY")
-            RiskTier.CLEAR -> arrayOf("#E8F6EE", "#1B7A4B", "#0E5A35", "CLEAR FOR PROFILES")
+            RiskTier.TRIGGER -> arrayOf("#FDECEC", "#C93B3B", "#9E1C1C", tr(R.string.card_tier_trigger, "CONFIRMED TRIGGER"))
+            RiskTier.CAUTION -> arrayOf("#FEF5E4", "#C98A1C", "#8A5A06", tr(R.string.card_tier_caution, "AMBIGUOUS / VERIFY"))
+            RiskTier.CLEAR -> arrayOf("#E8F6EE", "#1B7A4B", "#0E5A35", tr(R.string.card_tier_clear, "CLEAR FOR PROFILES"))
         }
 
         var y = 212f
@@ -362,9 +374,9 @@ object VerdictCardShareHelper {
                 val pTriggers = ingredients.count { it.tierEnum() == RiskTier.TRIGGER && pName in it.matchedProfiles }
                 val pCautions = ingredients.count { it.tierEnum() == RiskTier.CAUTION && pName in it.matchedProfiles }
                 val (cBg, cFg, status) = when {
-                    pTriggers > 0 -> Triple("#FDECEC", "#9E1C1C", "Avoid")
-                    pCautions > 0 -> Triple("#FEF5E4", "#8A5A06", "Verify")
-                    else -> Triple("#E8F6EE", "#0E5A35", "Clear")
+                    pTriggers > 0 -> Triple("#FDECEC", "#9E1C1C", tr(R.string.verdict_avoid, "Avoid"))
+                    pCautions > 0 -> Triple("#FEF5E4", "#8A5A06", tr(R.string.verdict_verify, "Verify"))
+                    else -> Triple("#E8F6EE", "#0E5A35", tr(R.string.verdict_clear, "Clear"))
                 }
                 val label = "$pName: $status"
                 val w = chipTextPaint.measureText(label) + 42f
@@ -385,7 +397,7 @@ object VerdictCardShareHelper {
                 textSize = 30f
                 typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
             }
-            canvas.drawText("KEY FLAGGED INGREDIENTS", pad, y + 26f, sectionPaint)
+            canvas.drawText(tr(R.string.card_key_flagged, "KEY FLAGGED INGREDIENTS"), pad, y + 26f, sectionPaint)
             y += 54f
 
             val cardPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AndroidColor.WHITE }
@@ -408,7 +420,7 @@ object VerdictCardShareHelper {
                 titleP.color = accent
                 val headerLine = "${item.canonicalEn} (${item.raw})".take(54)
                 canvas.drawText(headerLine, pad + 30f, y + 34f, titleP)
-                val reasonLine = item.reason.ifBlank { item.tierEnum().label }.take(74)
+                val reasonLine = item.reason.ifBlank { tr(item.tierEnum().labelRes, item.tierEnum().label) }.take(74)
                 canvas.drawText(reasonLine, pad + 30f, y + 62f, subP)
                 y += 88f
             }
@@ -428,7 +440,7 @@ object VerdictCardShareHelper {
                 color = AndroidColor.parseColor("#3B3220")
                 textSize = 23f
             }
-            canvas.drawText("FACILITY / MAY CONTAIN NOTICE", pad + 24f, y + 36f, facTitle)
+            canvas.drawText(tr(R.string.card_facility_notice, "FACILITY / MAY CONTAIN NOTICE"), pad + 24f, y + 36f, facTitle)
             canvas.drawText(scan.crossContaminationWarning.take(72), pad + 24f, y + 70f, facBody)
             y += 116f
         }
@@ -439,7 +451,7 @@ object VerdictCardShareHelper {
             textSize = 22f
         }
         canvas.drawText(
-            "Informational guide — always verify physical packaging for severe allergies.",
+            tr(R.string.result_medical_notice, "Informational guide — always verify physical packaging for severe allergies."),
             pad,
             (totalHeight - 44).toFloat(),
             footerPaint

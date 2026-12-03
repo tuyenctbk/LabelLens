@@ -37,6 +37,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -210,6 +211,10 @@ fun ScanHistoryScreen(
                     FilterChip(
                         selected = activeFilter == filter,
                         onClick = { activeFilter = filter },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                        ),
                         label = { Text(stringResource(filter.labelRes)) }
                     )
                 }
@@ -428,7 +433,7 @@ private fun HistoryScanCard(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "${scan.detectedLanguage} • ${scan.categoryEnum().label} • $formattedDate",
+                        text = "${scan.detectedLanguage} • ${stringResource(scan.categoryEnum().labelRes)} • $formattedDate",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -438,7 +443,7 @@ private fun HistoryScanCard(
                     color = chipBg
                 ) {
                     Text(
-                        text = tier.label,
+                        text = stringResource(tier.labelRes),
                         style = MaterialTheme.typography.labelSmall,
                         color = chipFg,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)

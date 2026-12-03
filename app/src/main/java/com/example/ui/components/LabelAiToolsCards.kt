@@ -89,7 +89,7 @@ fun ExecutionTierBadge(
         modifier = modifier
     ) {
         Text(
-            text = tier.badgeLabel,
+            text = stringResource(tier.badgeLabelRes),
             style = MaterialTheme.typography.labelSmall,
             color = fg,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)

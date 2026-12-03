@@ -78,7 +78,10 @@ class GeminiLabelDecoder {
     }
 
     private fun requireFirebaseReady() {
-        val ready = runCatching { FirebaseApp.getInstance() != null }.getOrDefault(false)
+        val ready = runCatching {
+            FirebaseApp.getInstance()
+            true
+        }.getOrDefault(false)
         if (!ready) {
             throw IllegalStateException("Cloud AI is not configured in this build — using instant on-device safety scan.")
         }
@@ -548,7 +551,7 @@ class GeminiLabelDecoder {
             .build()
 
         byokClient.newCall(request).execute().use { resp ->
-            val rawBody = resp.body?.string().orEmpty()
+            val rawBody = resp.body.string()
             if (!resp.isSuccessful) {
                 throw IllegalStateException("BYOK Gemini API error (${resp.code}): ${rawBody.take(180)}")
             }
@@ -575,7 +578,7 @@ class GeminiLabelDecoder {
             .build()
 
         byokClient.newCall(request).execute().use { resp ->
-            val rawBody = resp.body?.string().orEmpty()
+            val rawBody = resp.body.string()
             if (!resp.isSuccessful) {
                 throw IllegalStateException("BYOK Gemini API error (${resp.code}): ${rawBody.take(180)}")
             }

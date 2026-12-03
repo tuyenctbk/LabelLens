@@ -391,7 +391,7 @@ private fun CompareProductCard(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = tier.label,
+                    text = stringResource(tier.labelRes),
                     style = MaterialTheme.typography.labelMedium,
                     color = style.fg
                 )

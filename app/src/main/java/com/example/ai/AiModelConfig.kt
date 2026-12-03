@@ -1,5 +1,7 @@
 package com.example.ai
 
+import androidx.annotation.StringRes
+import com.example.R
 import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap
 
@@ -42,17 +44,24 @@ object AiModelConfig {
     }
 }
 
-enum class AiFeature(val label: String, val dailyBaseLimit: Int) {
-    VISION("AI Label Decode", AiModelConfig.DAILY_VISION_LIMIT),
-    CHAT("Label Q&A", AiModelConfig.DAILY_CHAT_LIMIT),
-    SEARCH("Web Fact-Check", AiModelConfig.DAILY_SEARCH_LIMIT)
+enum class AiFeature(
+    val label: String,
+    @StringRes val labelRes: Int,
+    val dailyBaseLimit: Int
+) {
+    VISION("AI Label Decode", R.string.ai_feature_vision, AiModelConfig.DAILY_VISION_LIMIT),
+    CHAT("Label Q&A", R.string.ai_feature_chat, AiModelConfig.DAILY_CHAT_LIMIT),
+    SEARCH("Web Fact-Check", R.string.ai_feature_search, AiModelConfig.DAILY_SEARCH_LIMIT)
 }
 
-enum class AiExecutionTier(val badgeLabel: String) {
-    PRIMARY_CLOUD("Primary AI"),
-    ECO_LITE_CLOUD("Eco Lite AI"),
-    BYOK_DIRECT("BYOK Pass-Through"),
-    LOCAL_ZERO_COST("Local • 0 Credits")
+enum class AiExecutionTier(
+    val badgeLabel: String,
+    @StringRes val badgeLabelRes: Int
+) {
+    PRIMARY_CLOUD("Primary AI", R.string.ai_tier_primary),
+    ECO_LITE_CLOUD("Eco Lite AI", R.string.ai_tier_eco),
+    BYOK_DIRECT("BYOK Pass-Through", R.string.ai_tier_byok),
+    LOCAL_ZERO_COST("Local • 0 Credits", R.string.ai_tier_local)
 }
 
 /**
