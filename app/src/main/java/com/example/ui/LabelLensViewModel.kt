@@ -1,9 +1,12 @@
 package com.example.ui
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.util.Log
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.R
 import com.example.ai.AiExecutionTier
 import com.example.ai.AiFeature
 import com.example.ai.AiModelConfig
@@ -90,8 +93,12 @@ class LabelLensViewModel(
     private val eventTracker: AppEventTracker,
     private val currentUserId: String,
     private val onDeviceScanner: OnDeviceLabelScanner = OnDeviceLabelScanner(),
-    private val barcodeLookupService: OpenProductLookupService = OpenProductLookupService()
+    private val barcodeLookupService: OpenProductLookupService = OpenProductLookupService(),
+    private val appContext: Context? = null
 ) : ViewModel() {
+
+    private fun str(@StringRes resId: Int, fallback: String, vararg args: Any): String =
+        appContext?.getString(resId, *args) ?: fallback
 
     val profilesState: StateFlow<UiState<List<FamilyProfile>>> = repository.observeProfiles(currentUserId)
         .map<List<FamilyProfile>, UiState<List<FamilyProfile>>> { UiState.Success(it) }
@@ -102,7 +109,7 @@ class LabelLensViewModel(
             if (firestoreError == null && error is CancellationException) throw error
             val rootError = firestoreError ?: error
             Log.w(TAG, "Error observing profiles", rootError)
-            emit(UiState.Error(rootError.message ?: "Failed to load household profiles"))
+            emit(UiState.Error(rootError.message ?: str(R.string.vm_err_load_profiles, "Failed to load household profiles")))
         }
         .stateIn(
             scope = viewModelScope,
@@ -119,7 +126,7 @@ class LabelLensViewModel(
             if (firestoreError == null && error is CancellationException) throw error
             val rootError = firestoreError ?: error
             Log.w(TAG, "Error observing skincare shelf", rootError)
-            emit(UiState.Error(rootError.message ?: "Failed to load skincare shelf"))
+            emit(UiState.Error(rootError.message ?: str(R.string.vm_err_load_shelf, "Failed to load skincare shelf")))
         }
         .stateIn(
             scope = viewModelScope,
@@ -136,7 +143,7 @@ class LabelLensViewModel(
             if (firestoreError == null && error is CancellationException) throw error
             val rootError = firestoreError ?: error
             Log.w(TAG, "Error observing scan history", rootError)
-            emit(UiState.Error(rootError.message ?: "Failed to load scan history"))
+            emit(UiState.Error(rootError.message ?: str(R.string.vm_err_load_history, "Failed to load scan history")))
         }
         .stateIn(
             scope = viewModelScope,
@@ -225,7 +232,7 @@ class LabelLensViewModel(
 
     fun onEngagementPromptOptOutForever(type: EngagementPromptType) {
         eventTracker.onPromptOptOutForever(type)
-        _snackbarMessage.value = "Got it — we won't ask again"
+        _snackbarMessage.value = str(R.string.vm_opt_out_done, "Got it — we won't ask again")
     }
 
     fun onSubmitPrivateFeedback(rating: Int, comment: String) {
@@ -234,7 +241,7 @@ class LabelLensViewModel(
             mapOf("rating" to "$rating", "has_comment" to "${comment.isNotBlank()}")
         )
         eventTracker.onPromptAccepted(EngagementPromptType.RATE, "private_feedback_$rating")
-        _snackbarMessage.value = "Thank you for helping improve LabelLens!"
+        _snackbarMessage.value = str(R.string.vm_feedback_thanks, "Thank you for helping improve LabelLens!")
     }
 
     fun recordVerdictCardShared() {
@@ -296,7 +303,11 @@ class LabelLensViewModel(
         _compareAnchor.value = anchor
         resetScanAuxState()
         _scanSession.value = ScanSessionState.Idle
-        _snackbarMessage.value = "Scan or pick a 2nd product to compare against ${anchor.productName}"
+        _snackbarMessage.value = str(
+            R.string.vm_compare_armed,
+            "Scan or pick a 2nd product to compare against ${anchor.productName}",
+            anchor.productName
+        )
     }
 
     fun cancelCompareAnchor() {
@@ -308,17 +319,26 @@ class LabelLensViewModel(
     fun setEcoLiteMode(enabled: Boolean) {
         quotaManager.setEcoLiteMode(enabled)
         _snackbarMessage.value = if (enabled) {
-            "Eco Lite AI enabled — stretching your daily free allowance"
+            str(R.string.vm_eco_enabled, "Eco Lite AI enabled — stretching your daily allowance")
         } else {
-            "Switched back to Primary AI quality"
+            str(R.string.vm_eco_disabled, "Switched back to Primary AI quality")
         }
     }
 
     fun claimGraceCredits() {
         if (quotaManager.claimGraceCredits()) {
-            _snackbarMessage.value = "Added +${AiModelConfig.GRACE_CREDITS_BONUS} free daily grace credits!"
+            _snackbarMessage.value = str(
+                R.string.vm_grace_added,
+                "Added +${AiModelConfig.GRACE_CREDITS_BONUS} daily grace credits!",
+                AiModelConfig.GRACE_CREDITS_BONUS
+            )
         } else {
-            _snackbarMessage.value = "Today's grace credits were already claimed — resets in ${UsageQuotaManager.formatTimeUntilMidnight()}"
+            val resetIn = UsageQuotaManager.formatTimeUntilMidnight()
+            _snackbarMessage.value = str(
+                R.string.vm_grace_already_claimed,
+                "Today's grace credits were already claimed — resets in $resetIn",
+                resetIn
+            )
         }
     }
 
@@ -326,12 +346,18 @@ class LabelLensViewModel(
 
     fun saveByokApiKey(apiKey: String) {
         quotaManager.saveByokApiKey(apiKey)
-        _snackbarMessage.value = "Personal Gemini API key saved locally — BYOK pass-through active"
+        _snackbarMessage.value = str(
+            R.string.vm_byok_saved,
+            "Personal Gemini API key saved locally — BYOK pass-through active"
+        )
     }
 
     fun clearByokApiKey() {
         quotaManager.clearByokApiKey()
-        _snackbarMessage.value = "Removed local BYOK key — returned to Free Daily Tier"
+        _snackbarMessage.value = str(
+            R.string.vm_byok_cleared,
+            "Removed local BYOK key — returned to Daily Tier"
+        )
     }
 
     private fun activeProfilesSnapshot(): List<FamilyProfile> {
@@ -382,11 +408,17 @@ class LabelLensViewModel(
 
             // Quota check BEFORE spending cloud tokens
             if (!quotaManager.tryConsumeCredit(AiFeature.VISION)) {
+                val limit = quotaState.value.effectiveLimit(AiFeature.VISION)
                 _recoveryPrompt.value = QuotaRecoveryRequest(
                     feature = AiFeature.VISION,
-                    reasonMessage = "You've used all ${quotaState.value.effectiveLimit(AiFeature.VISION)} free cloud Vision decodes today. Claim +${AiModelConfig.GRACE_CREDITS_BONUS} bonus credits, run instant 0-credit Offline OCR, or add your own Gemini key.",
+                    reasonMessage = str(
+                        R.string.vm_recovery_vision_limit,
+                        "You've used all $limit daily cloud Vision decodes. Claim +${AiModelConfig.GRACE_CREDITS_BONUS} bonus credits, run 0-credit Offline OCR, or add your own Gemini key.",
+                        limit,
+                        AiModelConfig.GRACE_CREDITS_BONUS
+                    ),
                     isRateLimit429 = false,
-                    localAlternativeLabel = "Run Offline OCR Safety Scan",
+                    localAlternativeLabel = str(R.string.vm_local_alt_ocr, "Run Offline OCR Safety Scan"),
                     onRetryCloud = { decodeImageLabel(bitmap, forceOfflineLocal = false) },
                     onRunLocalAlternative = { decodeImageLabel(bitmap, forceOfflineLocal = true) }
                 )
@@ -396,12 +428,21 @@ class LabelLensViewModel(
             val snap = quotaState.value
             val preferEco = snap.shouldAutoUseEcoLite(AiFeature.VISION)
             val byokKey = quotaManager.getByokApiKey()
+            val profileCount = activeProfiles.size.coerceAtLeast(1)
 
             _scanSession.value = ScanSessionState.Decoding(
                 statusMessage = if (preferEco && byokKey.isNullOrBlank()) {
-                    "Eco Lite AI decoding across ${activeProfiles.size.coerceAtLeast(1)} profile(s)…"
+                    str(
+                        R.string.vm_decoding_eco,
+                        "Eco Lite AI decoding across $profileCount profile(s)…",
+                        profileCount
+                    )
                 } else {
-                    "Reading label & locating flagged words across ${activeProfiles.size.coerceAtLeast(1)} profile(s)…"
+                    str(
+                        R.string.vm_decoding_vision,
+                        "Reading label & locating flagged words across $profileCount profile(s)…",
+                        profileCount
+                    )
                 },
                 previewBitmap = bitmap
             )
@@ -424,7 +465,10 @@ class LabelLensViewModel(
                     }
                     if (outcome.cascadedToEco) {
                         quotaManager.recordFallbackCascade()
-                        _snackbarMessage.value = "Auto-switched to Eco Lite AI for uninterrupted speed"
+                        _snackbarMessage.value = str(
+                            R.string.vm_cascaded_eco,
+                            "Auto-switched to Eco Lite AI for uninterrupted speed"
+                        )
                     }
                     val scan = outcome.record
                     val highlights = OnDeviceLabelScanner.buildHighlightOverlays(
@@ -452,9 +496,12 @@ class LabelLensViewModel(
                         _scanSession.value = ScanSessionState.Idle
                         _recoveryPrompt.value = QuotaRecoveryRequest(
                             feature = AiFeature.VISION,
-                            reasonMessage = "Cloud AI is momentarily at peak load (429). Switch to Eco Lite, run an instant 0-credit Offline OCR scan, or connect your personal key.",
+                            reasonMessage = str(
+                                R.string.vm_recovery_vision_429,
+                                "Cloud AI is momentarily at peak load (429). Switch to Eco Lite, run instant 0-credit Offline OCR, or connect your personal key."
+                            ),
                             isRateLimit429 = true,
-                            localAlternativeLabel = "Run Offline OCR Safety Scan",
+                            localAlternativeLabel = str(R.string.vm_local_alt_ocr, "Run Offline OCR Safety Scan"),
                             onRetryCloud = { decodeImageLabel(bitmap, forceOfflineLocal = false) },
                             onRunLocalAlternative = { decodeImageLabel(bitmap, forceOfflineLocal = true) }
                         )
@@ -472,7 +519,10 @@ class LabelLensViewModel(
                         )
                         val savedId = runCatching { repository.saveScanRecord(fallbackRecord).getOrNull() }.getOrNull().orEmpty()
                         val finalRecord = if (savedId.isNotBlank()) fallbackRecord.copy(id = savedId) else fallbackRecord
-                        _snackbarMessage.value = "Cloud AI unavailable — refunded credit & showing instant offline scan"
+                        _snackbarMessage.value = str(
+                            R.string.vm_fallback_offline_image,
+                            "Cloud AI unavailable — refunded credit & showing instant offline scan"
+                        )
                         completeScanPresentation(
                             ScanSessionState.Decoded(
                                 scan = finalRecord,
@@ -486,7 +536,10 @@ class LabelLensViewModel(
                     } else {
                         eventTracker.logEvent(AppEventName.SCAN_FAILED, mapOf("source" to "camera_ai"))
                         _scanSession.value = ScanSessionState.Error(
-                            error.message ?: "Unable to decode label photo. Your credit was refunded."
+                            error.message ?: str(
+                                R.string.vm_err_decode_photo,
+                                "Unable to decode label photo. Your credit was refunded."
+                            )
                         )
                     }
                 }
@@ -501,7 +554,11 @@ class LabelLensViewModel(
         script: OcrScript
     ) {
         _scanSession.value = ScanSessionState.Decoding(
-            statusMessage = "Running on-device OCR (${script.badge}) & safety rules offline…",
+            statusMessage = str(
+                R.string.vm_decoding_offline,
+                "Running on-device OCR (${script.badge}) & safety rules offline…",
+                script.badge
+            ),
             previewBitmap = bitmap
         )
         val ocrResult = onDeviceScanner.extractTextAndBoxes(bitmap, script)
@@ -509,7 +566,10 @@ class LabelLensViewModel(
             onSuccess = { extracted ->
                 if (extracted.rawText.length < 4) {
                     _scanSession.value = ScanSessionState.Error(
-                        "No readable label text found offline. Hold closer, turn on flashlight, or switch OCR script."
+                        str(
+                            R.string.vm_err_no_offline_text,
+                            "No readable label text found offline. Hold closer, turn on flashlight, or switch OCR script."
+                        )
                     )
                     return@fold
                 }
@@ -540,7 +600,10 @@ class LabelLensViewModel(
             onFailure = { err ->
                 eventTracker.logEvent(AppEventName.SCAN_FAILED, mapOf("source" to "camera_offline"))
                 _scanSession.value = ScanSessionState.Error(
-                    err.message ?: "On-device offline OCR failed."
+                    err.message ?: str(
+                        R.string.vm_err_no_offline_text,
+                        "No readable label text found offline. Hold closer, turn on flashlight, or switch OCR script."
+                    )
                 )
             }
         )
@@ -550,7 +613,7 @@ class LabelLensViewModel(
 
     fun decodeTextLabel(rawText: String, hintProductName: String? = null, forceOfflineLocal: Boolean = false) {
         if (rawText.isBlank()) {
-            _snackbarMessage.value = "Paste or enter an ingredient list first."
+            _snackbarMessage.value = str(R.string.vm_paste_first, "Paste or enter an ingredient list first.")
             return
         }
         val activeProfiles = activeProfilesSnapshot()
@@ -567,9 +630,13 @@ class LabelLensViewModel(
             if (!quotaManager.tryConsumeCredit(AiFeature.VISION)) {
                 _recoveryPrompt.value = QuotaRecoveryRequest(
                     feature = AiFeature.VISION,
-                    reasonMessage = "You've reached today's free AI decode cap. Claim +${AiModelConfig.GRACE_CREDITS_BONUS} grace credits, run the instant 0-credit Local Rule Scanner, or connect your own Gemini key.",
+                    reasonMessage = str(
+                        R.string.vm_recovery_text_limit,
+                        "You've reached today's AI decode cap. Claim +${AiModelConfig.GRACE_CREDITS_BONUS} grace credits, run the 0-credit Local Rule Scanner, or connect your own Gemini key.",
+                        AiModelConfig.GRACE_CREDITS_BONUS
+                    ),
                     isRateLimit429 = false,
-                    localAlternativeLabel = "Run Local Rule Engine Scan",
+                    localAlternativeLabel = str(R.string.vm_local_alt_rules, "Run Local Rule Engine Scan"),
                     onRetryCloud = { decodeTextLabel(rawText, hintProductName, forceOfflineLocal = false) },
                     onRunLocalAlternative = { decodeTextLabel(rawText, hintProductName, forceOfflineLocal = true) }
                 )
@@ -579,9 +646,14 @@ class LabelLensViewModel(
             val snap = quotaState.value
             val preferEco = snap.shouldAutoUseEcoLite(AiFeature.VISION)
             val byokKey = quotaManager.getByokApiKey()
+            val profileCount = activeProfiles.size.coerceAtLeast(1)
 
             _scanSession.value = ScanSessionState.Decoding(
-                statusMessage = "Translating & running safety rules across ${activeProfiles.size.coerceAtLeast(1)} profile(s)…"
+                statusMessage = str(
+                    R.string.vm_decoding_text,
+                    "Translating & running safety rules across $profileCount profile(s)…",
+                    profileCount
+                )
             )
             val result = decoder.decodeFromText(
                 rawIngredientText = rawText,
@@ -614,14 +686,20 @@ class LabelLensViewModel(
                         _scanSession.value = ScanSessionState.Idle
                         _recoveryPrompt.value = QuotaRecoveryRequest(
                             feature = AiFeature.VISION,
-                            reasonMessage = "Cloud AI hit a temporary rate limit (429). Your credit was refunded — retry with Eco Lite or decode immediately offline.",
+                            reasonMessage = str(
+                                R.string.vm_recovery_vision_429,
+                                "Cloud AI is momentarily at peak load (429). Switch to Eco Lite, run instant 0-credit Offline OCR, or connect your personal key."
+                            ),
                             isRateLimit429 = true,
-                            localAlternativeLabel = "Run Local Rule Engine Scan",
+                            localAlternativeLabel = str(R.string.vm_local_alt_rules, "Run Local Rule Engine Scan"),
                             onRetryCloud = { decodeTextLabel(rawText, hintProductName, forceOfflineLocal = false) },
                             onRunLocalAlternative = { decodeTextLabel(rawText, hintProductName, forceOfflineLocal = true) }
                         )
                     } else {
-                        _snackbarMessage.value = "Cloud AI unavailable — refunded credit & showing instant local safety scan"
+                        _snackbarMessage.value = str(
+                            R.string.vm_fallback_offline_text,
+                            "Cloud AI unavailable — refunded credit & showing instant local safety scan"
+                        )
                         runLocalOfflineTextDecode(rawText, hintProductName, activeProfiles, shelf)
                     }
                 }
@@ -662,7 +740,11 @@ class LabelLensViewModel(
         val shelf = shelfSnapshot()
         viewModelScope.launch {
             _scanSession.value = ScanSessionState.Decoding(
-                statusMessage = "Looking up barcode $barcode in Open Food & Beauty Facts…"
+                statusMessage = str(
+                    R.string.vm_decoding_barcode,
+                    "Looking up barcode $barcode in Open Food & Beauty Facts…",
+                    barcode
+                )
             )
             val result = barcodeLookupService.lookupBarcode(barcode)
             result.fold(
@@ -692,7 +774,10 @@ class LabelLensViewModel(
                 onFailure = { error ->
                     eventTracker.logEvent(AppEventName.SCAN_FAILED, mapOf("source" to "barcode"))
                     _scanSession.value = ScanSessionState.Error(
-                        error.message ?: "Barcode lookup failed. Photograph the ingredient block instead."
+                        error.message ?: str(
+                            R.string.vm_err_barcode,
+                            "Barcode lookup failed. Photograph the ingredient block instead."
+                        )
                     )
                 }
             )
@@ -706,9 +791,13 @@ class LabelLensViewModel(
             if (!quotaManager.tryConsumeCredit(AiFeature.VISION)) {
                 _recoveryPrompt.value = QuotaRecoveryRequest(
                     feature = AiFeature.VISION,
-                    reasonMessage = "You've reached today's free AI decode cap. Claim +${AiModelConfig.GRACE_CREDITS_BONUS} grace credits or keep using this instant offline safety verdict.",
+                    reasonMessage = str(
+                        R.string.vm_recovery_text_limit,
+                        "You've reached today's AI decode cap. Claim +${AiModelConfig.GRACE_CREDITS_BONUS} grace credits, run the 0-credit Local Rule Scanner, or connect your own Gemini key.",
+                        AiModelConfig.GRACE_CREDITS_BONUS
+                    ),
                     isRateLimit429 = false,
-                    localAlternativeLabel = "Keep Offline Safety Verdict",
+                    localAlternativeLabel = str(R.string.vm_local_alt_keep, "Keep Offline Safety Verdict"),
                     onRetryCloud = { upgradeWithDeepAi(current) },
                     onRunLocalAlternative = { _recoveryPrompt.value = null }
                 )
@@ -718,9 +807,14 @@ class LabelLensViewModel(
             val snap = quotaState.value
             val preferEco = snap.shouldAutoUseEcoLite(AiFeature.VISION)
             val byokKey = quotaManager.getByokApiKey()
+            val profileCount = activeProfiles.size.coerceAtLeast(1)
 
             _scanSession.value = ScanSessionState.Decoding(
-                statusMessage = "Running Deep AI translation & context across ${activeProfiles.size.coerceAtLeast(1)} profile(s)…",
+                statusMessage = str(
+                    R.string.vm_decoding_deep,
+                    "Running Deep AI translation & context across $profileCount profile(s)…",
+                    profileCount
+                ),
                 previewBitmap = current.previewBitmap
             )
             val aiResult = if (current.previewBitmap != null && current.fromBarcode == null) {
@@ -779,14 +873,20 @@ class LabelLensViewModel(
                     if (AiModelConfig.isRateLimitOrQuotaError(err)) {
                         _recoveryPrompt.value = QuotaRecoveryRequest(
                             feature = AiFeature.VISION,
-                            reasonMessage = "Cloud AI is momentarily busy (429). Your credit was refunded — retry with Eco Lite or keep the instant offline verdict.",
+                            reasonMessage = str(
+                                R.string.vm_recovery_vision_429,
+                                "Cloud AI is momentarily at peak load (429). Switch to Eco Lite, run instant 0-credit Offline OCR, or connect your personal key."
+                            ),
                             isRateLimit429 = true,
-                            localAlternativeLabel = "Keep Offline Safety Verdict",
+                            localAlternativeLabel = str(R.string.vm_local_alt_keep, "Keep Offline Safety Verdict"),
                             onRetryCloud = { upgradeWithDeepAi(current) },
                             onRunLocalAlternative = { _recoveryPrompt.value = null }
                         )
                     } else {
-                        _snackbarMessage.value = err.message ?: "Deep AI unavailable right now (credit refunded)"
+                        _snackbarMessage.value = err.message ?: str(
+                            R.string.vm_err_deep_ai,
+                            "Deep AI unavailable right now (credit refunded)"
+                        )
                     }
                 }
             )
@@ -831,9 +931,12 @@ class LabelLensViewModel(
                         _webVerifyState.value = WebVerifyUiState.Idle
                         _recoveryPrompt.value = QuotaRecoveryRequest(
                             feature = AiFeature.SEARCH,
-                            reasonMessage = "Live Google Search Grounding hit a temporary rate limit (429). Switch to Eco Lite, claim grace credits, or view instant local label guidance.",
+                            reasonMessage = str(
+                                R.string.vm_recovery_vision_429,
+                                "Cloud AI is momentarily at peak load (429). Switch to Eco Lite, run instant 0-credit Offline OCR, or connect your personal key."
+                            ),
                             isRateLimit429 = true,
-                            localAlternativeLabel = "Show Local Label Checklist",
+                            localAlternativeLabel = str(R.string.vm_local_alt_checklist, "Show Local Label Checklist"),
                             onRetryCloud = { verifyCurrentScanOnline(forceStandardGuidance = false) },
                             onRunLocalAlternative = {
                                 _webVerifyState.value = WebVerifyUiState.Success(
@@ -848,14 +951,17 @@ class LabelLensViewModel(
                                         searchQueries = emptyList(),
                                         executionTier = AiExecutionTier.LOCAL_ZERO_COST,
                                         searchGrounded = false,
-                                        notice = "Shown from instant local label analysis (0 cloud credits)."
+                                        notice = str(R.string.ai_tier_local, "Local • 0 Credits")
                                     )
                                 )
                             }
                         )
                     } else {
                         _webVerifyState.value = WebVerifyUiState.Error(
-                            err.message ?: "Unable to verify online right now. Try again in a moment."
+                            err.message ?: str(
+                                R.string.vm_err_verify_online,
+                                "Unable to verify online right now. Try again in a moment."
+                            )
                         )
                     }
                 }
@@ -864,11 +970,17 @@ class LabelLensViewModel(
     }
 
     fun openSearchRecoveryPrompt() {
+        val limit = quotaState.value.effectiveLimit(AiFeature.SEARCH)
         _recoveryPrompt.value = QuotaRecoveryRequest(
             feature = AiFeature.SEARCH,
-            reasonMessage = "You've used all ${quotaState.value.effectiveLimit(AiFeature.SEARCH)} daily Google Search grounded fact-checks. Claim +${AiModelConfig.GRACE_CREDITS_BONUS} grace credits or add your own Gemini key for live web citations.",
+            reasonMessage = str(
+                R.string.vm_recovery_search_limit,
+                "You've used all $limit daily web fact-checks. Claim +${AiModelConfig.GRACE_CREDITS_BONUS} grace credits or add your own Gemini key for live web citations.",
+                limit,
+                AiModelConfig.GRACE_CREDITS_BONUS
+            ),
             isRateLimit429 = false,
-            localAlternativeLabel = "Use Standard Eco AI Guidance",
+            localAlternativeLabel = str(R.string.vm_local_alt_eco_guidance, "Use Eco AI Guidance"),
             onRetryCloud = { verifyCurrentScanOnline(forceStandardGuidance = false) },
             onRunLocalAlternative = { verifyCurrentScanOnline(forceStandardGuidance = true) }
         )
@@ -906,11 +1018,17 @@ class LabelLensViewModel(
 
         viewModelScope.launch {
             if (!quotaManager.tryConsumeCredit(AiFeature.CHAT)) {
+                val limit = quotaState.value.effectiveLimit(AiFeature.CHAT)
                 _recoveryPrompt.value = QuotaRecoveryRequest(
                     feature = AiFeature.CHAT,
-                    reasonMessage = "You've used all ${quotaState.value.effectiveLimit(AiFeature.CHAT)} daily AI Label Q&As. Claim +${AiModelConfig.GRACE_CREDITS_BONUS} grace credits, get an instant 0-credit Local Reflex answer, or connect your own key.",
+                    reasonMessage = str(
+                        R.string.vm_recovery_chat_limit,
+                        "You've used all $limit daily AI Label Q&As. Claim +${AiModelConfig.GRACE_CREDITS_BONUS} grace credits, get an instant 0-credit Local Reflex answer, or connect your own key.",
+                        limit,
+                        AiModelConfig.GRACE_CREDITS_BONUS
+                    ),
                     isRateLimit429 = false,
-                    localAlternativeLabel = "Instant Local Reflex Answer",
+                    localAlternativeLabel = str(R.string.vm_local_alt_reflex, "Instant Local Reflex Answer"),
                     onRetryCloud = { askLabelQuestion(trimmed, forceLocalReflex = false) },
                     onRunLocalAlternative = {
                         ensureUserMessageAppended()
@@ -959,14 +1077,20 @@ class LabelLensViewModel(
                     if (AiModelConfig.isRateLimitOrQuotaError(err)) {
                         _recoveryPrompt.value = QuotaRecoveryRequest(
                             feature = AiFeature.CHAT,
-                            reasonMessage = "Cloud AI Q&A hit a brief rate limit (429). Your credit was refunded — retry with Eco Lite or get an instant local answer.",
+                            reasonMessage = str(
+                                R.string.vm_recovery_vision_429,
+                                "Cloud AI is momentarily at peak load (429). Switch to Eco Lite, run instant 0-credit Offline OCR, or connect your personal key."
+                            ),
                             isRateLimit429 = true,
-                            localAlternativeLabel = "Instant Local Reflex Answer",
+                            localAlternativeLabel = str(R.string.vm_local_alt_reflex, "Instant Local Reflex Answer"),
                             onRetryCloud = { askLabelQuestion(trimmed, forceLocalReflex = false) },
                             onRunLocalAlternative = { appendLocalReflexAnswer(trimmed, current.scan, activeProfiles, shelf) }
                         )
                     } else {
-                        _snackbarMessage.value = "Cloud AI offline — answered instantly via Local Reflex (credit refunded)"
+                        _snackbarMessage.value = str(
+                            R.string.vm_fallback_qa_local,
+                            "Cloud AI offline — answered instantly via Local Reflex (credit refunded)"
+                        )
                         appendLocalReflexAnswer(trimmed, current.scan, activeProfiles, shelf)
                     }
                 }
@@ -1000,14 +1124,20 @@ class LabelLensViewModel(
         viewModelScope.launch {
             repository.saveProfile(profile).fold(
                 onSuccess = {
-                    _snackbarMessage.value = "Saved ${profile.name} to Family Shield"
+                    _snackbarMessage.value = str(
+                        R.string.vm_profile_saved,
+                        "Saved ${profile.name} to Family Shield",
+                        profile.name
+                    )
                     eventTracker.logEvent(AppEventName.PROFILE_SAVED)
                     eventTracker.maybeTriggerPrompt(
                         moment = PromptTriggerMoment.POST_PROFILE_OR_SHELF_SAVED,
                         isBlockingUiActive = isBlockingOverlayActive()
                     )
                 },
-                onFailure = { _snackbarMessage.value = it.message ?: "Failed to save profile" }
+                onFailure = {
+                    _snackbarMessage.value = it.message ?: str(R.string.vm_err_save_profile, "Failed to save profile")
+                }
             )
         }
     }
@@ -1015,7 +1145,7 @@ class LabelLensViewModel(
     fun toggleProfileActive(profile: FamilyProfile) {
         viewModelScope.launch {
             repository.toggleProfileActive(profile.id, !profile.active).onFailure {
-                _snackbarMessage.value = it.message ?: "Failed to update shield toggle"
+                _snackbarMessage.value = it.message ?: str(R.string.vm_err_toggle_shield, "Failed to update shield toggle")
             }
         }
     }
@@ -1023,47 +1153,11 @@ class LabelLensViewModel(
     fun deleteProfile(profileId: String) {
         viewModelScope.launch {
             repository.deleteProfile(profileId).fold(
-                onSuccess = { _snackbarMessage.value = "Profile removed" },
-                onFailure = { _snackbarMessage.value = it.message ?: "Failed to remove profile" }
+                onSuccess = { _snackbarMessage.value = str(R.string.vm_profile_removed, "Profile removed") },
+                onFailure = {
+                    _snackbarMessage.value = it.message ?: str(R.string.vm_err_remove_profile, "Failed to remove profile")
+                }
             )
-        }
-    }
-
-    fun addQuickStarterPack() {
-        viewModelScope.launch {
-            val starterProfiles = listOf(
-                FamilyProfile(
-                    name = "Leo (Toddler)",
-                    roleTag = "Child",
-                    active = true,
-                    allergens = listOf("DAIRY", "PEANUT", "CASHEW"),
-                    dietaryRules = listOf("NO_ARTIFICIAL_DYES"),
-                    skincareRules = listOf("FRAGRANCE_FREE"),
-                    severeAllergyAcknowledged = true
-                ),
-                FamilyProfile(
-                    name = "Skincare Guard",
-                    roleTag = "Skincare",
-                    active = true,
-                    skincareRules = listOf("FUNGAL_ACNE_SAFE", "PREGNANCY_SAFE", "ALCOHOL_FREE")
-                ),
-                FamilyProfile(
-                    name = "Halal & Travel",
-                    roleTag = "Travel",
-                    active = true,
-                    allergens = listOf("BUCKWHEAT"),
-                    dietaryRules = listOf("HALAL")
-                )
-            )
-            var failures = 0
-            starterProfiles.forEach { p ->
-                repository.saveProfile(p).onFailure { failures++ }
-            }
-            _snackbarMessage.value = if (failures == 0) {
-                "Added 3 starter Family Shield profiles"
-            } else {
-                "Some profiles could not be saved"
-            }
         }
     }
 
@@ -1073,14 +1167,20 @@ class LabelLensViewModel(
         viewModelScope.launch {
             repository.saveShelfProduct(product).fold(
                 onSuccess = {
-                    _snackbarMessage.value = "Saved ${product.productName} to your shelf"
+                    _snackbarMessage.value = str(
+                        R.string.vm_shelf_saved,
+                        "Saved ${product.productName} to your shelf",
+                        product.productName
+                    )
                     eventTracker.logEvent(AppEventName.SHELF_PRODUCT_SAVED)
                     eventTracker.maybeTriggerPrompt(
                         moment = PromptTriggerMoment.POST_PROFILE_OR_SHELF_SAVED,
                         isBlockingUiActive = isBlockingOverlayActive()
                     )
                 },
-                onFailure = { _snackbarMessage.value = it.message ?: "Failed to save product" }
+                onFailure = {
+                    _snackbarMessage.value = it.message ?: str(R.string.vm_err_save_product, "Failed to save product")
+                }
             )
         }
     }
@@ -1088,8 +1188,10 @@ class LabelLensViewModel(
     fun deleteShelfProduct(productId: String) {
         viewModelScope.launch {
             repository.deleteShelfProduct(productId).fold(
-                onSuccess = { _snackbarMessage.value = "Removed from shelf" },
-                onFailure = { _snackbarMessage.value = it.message ?: "Failed to remove product" }
+                onSuccess = { _snackbarMessage.value = str(R.string.vm_shelf_removed, "Removed from shelf") },
+                onFailure = {
+                    _snackbarMessage.value = it.message ?: str(R.string.vm_err_remove_product, "Failed to remove product")
+                }
             )
         }
     }
@@ -1105,7 +1207,11 @@ class LabelLensViewModel(
                 stepCategory = StepCategory.SERUM.name,
                 routineTime = RoutineTime.PM.name,
                 activeKeys = actives,
-                notes = "Added from LabelLens scan (${scan.detectedLanguage})"
+                notes = str(
+                    R.string.vm_added_from_scan,
+                    "Added from LabelLens scan (${scan.detectedLanguage})",
+                    scan.detectedLanguage
+                )
             )
         )
     }
@@ -1132,7 +1238,9 @@ class LabelLensViewModel(
                         }
                     }
                 },
-                onFailure = { _snackbarMessage.value = it.message ?: "Failed to update bookmark" }
+                onFailure = {
+                    _snackbarMessage.value = it.message ?: str(R.string.vm_err_bookmark, "Failed to update bookmark")
+                }
             )
         }
     }
@@ -1147,9 +1255,11 @@ class LabelLensViewModel(
                     if (current is ScanSessionState.Decoded && current.scan.id == scan.id) {
                         _scanSession.value = current.copy(scan = current.scan.copy(productName = trimmed))
                     }
-                    _snackbarMessage.value = "Renamed to $trimmed"
+                    _snackbarMessage.value = str(R.string.vm_scan_renamed, "Renamed to $trimmed", trimmed)
                 },
-                onFailure = { _snackbarMessage.value = it.message ?: "Failed to rename scan" }
+                onFailure = {
+                    _snackbarMessage.value = it.message ?: str(R.string.vm_err_rename_scan, "Failed to rename scan")
+                }
             )
         }
     }
@@ -1157,19 +1267,23 @@ class LabelLensViewModel(
     fun deleteScan(scanId: String) {
         viewModelScope.launch {
             repository.deleteScanRecord(scanId).fold(
-                onSuccess = { _snackbarMessage.value = "Scan deleted" },
-                onFailure = { _snackbarMessage.value = it.message ?: "Failed to delete scan" }
+                onSuccess = { _snackbarMessage.value = str(R.string.vm_scan_deleted, "Scan deleted") },
+                onFailure = {
+                    _snackbarMessage.value = it.message ?: str(R.string.vm_err_delete_scan, "Failed to delete scan")
+                }
             )
         }
     }
 
     fun buildShareableCardText(scan: ScanRecord): String {
         val verdictIcon = when (scan.tierEnum()) {
-            RiskTier.TRIGGER -> "🔴 CONFIRMED TRIGGER"
-            RiskTier.CAUTION -> "🟡 VERIFY / AMBIGUOUS"
-            RiskTier.CLEAR -> "🟢 CLEAR"
+            RiskTier.TRIGGER -> "🔴 ${str(R.string.card_tier_trigger, "CONFIRMED TRIGGER")}"
+            RiskTier.CAUTION -> "🟡 ${str(R.string.card_tier_caution, "AMBIGUOUS / VERIFY")}"
+            RiskTier.CLEAR -> "🟢 ${str(R.string.card_tier_clear, "CLEAR FOR PROFILES")}"
         }
-        val profiles = scan.checkedProfileNames.joinToString(", ").ifBlank { "General Check" }
+        val profiles = scan.checkedProfileNames.joinToString(", ")
+            .ifBlank { str(R.string.vm_share_general_check, "General Check") }
+        val categoryLabel = str(scan.categoryEnum().labelRes, scan.categoryEnum().label)
         val flaggedLines = scan.decodedIngredients()
             .filter { it.tierEnum() != RiskTier.CLEAR }
             .take(6)
@@ -1179,29 +1293,47 @@ class LabelLensViewModel(
             }
 
         return buildString {
-            appendLine("LabelLens Check Card")
-            appendLine("Product: ${scan.productName}")
-            appendLine("Verdict: $verdictIcon")
-            appendLine("Checked for: $profiles")
-            appendLine("Language: ${scan.detectedLanguage} • ${scan.categoryEnum().label}")
+            appendLine(str(R.string.vm_share_header, "LabelLens Check Card"))
+            appendLine(str(R.string.vm_share_product, "Product: ${scan.productName}", scan.productName))
+            appendLine(str(R.string.vm_share_verdict, "Verdict: $verdictIcon", verdictIcon))
+            appendLine(str(R.string.vm_share_checked_for, "Checked for: $profiles", profiles))
+            appendLine(
+                str(
+                    R.string.vm_share_language,
+                    "Language: ${scan.detectedLanguage} • $categoryLabel",
+                    scan.detectedLanguage,
+                    categoryLabel
+                )
+            )
             appendLine()
             appendLine(scan.plainEnglishSummary)
             if (flaggedLines.isNotBlank()) {
                 appendLine()
-                appendLine("Key Flags:")
+                appendLine(str(R.string.vm_share_key_flags, "Key Flags:"))
                 appendLine(flaggedLines)
             }
             if (scan.crossContaminationWarning.isNotBlank()) {
                 appendLine()
-                appendLine("⚠️ Facility Notice: ${scan.crossContaminationWarning}")
+                appendLine(
+                    "⚠️ " + str(
+                        R.string.vm_share_facility,
+                        "Facility Notice: ${scan.crossContaminationWarning}",
+                        scan.crossContaminationWarning
+                    )
+                )
             }
             if (scan.conflictWarnings.isNotEmpty()) {
                 appendLine()
-                appendLine("🧴 Skincare Shelf Clashes:")
+                appendLine("🧴 " + str(R.string.vm_share_clashes, "Skincare Shelf Clashes:"))
                 scan.conflictWarnings.forEach { appendLine("• $it") }
             }
             appendLine()
-            append("Informational label guide — always verify physical packaging for severe allergies.")
+            append(
+                str(
+                    R.string.result_medical_notice,
+                    "Informational only — verify physical packaging for severe allergies."
+                )
+            )
         }
     }
 
