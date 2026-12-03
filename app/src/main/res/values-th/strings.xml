@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">คำเตือนสำคัญ:</string>
     <string name="vm_share_facility">คำเตือนโรงงาน: %1$s</string>
     <string name="vm_share_clashes">ความขัดแย้งในชั้นสกินแคร์:</string>
+    <string name="ocr_script_auto">อัตโนมัติ</string>
+    <string name="ocr_script_ja">JA</string>
+    <string name="ocr_script_ko">KO</string>
+    <string name="ocr_script_zh">ZH</string>
+    <string name="scanner_err_decode_frame">ไม่สามารถถอดรหัสภาพจากกล้องได้</string>
+    <string name="scanner_err_capture_processing">ประมวลผลภาพถ่ายไม่สำเร็จ</string>
+    <string name="scanner_err_camera_capture">ถ่ายภาพด้วยกล้องไม่สำเร็จ</string>
+    <string name="vm_err_barcode_invalid">รูปแบบบาร์โค้ดไม่ถูกต้อง: %1$s</string>
+    <string name="vm_err_barcode_not_found">ไม่พบบาร์โค้ด %1$s ในฐานข้อมูลผลิตภัณฑ์แบบเปิด กรุณาส่องกล้องไปที่รายการส่วนผสมโดยตรง</string>
 </resources>

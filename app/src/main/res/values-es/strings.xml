@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">Alertas clave:</string>
     <string name="vm_share_facility">Aviso de instalación: %1$s</string>
     <string name="vm_share_clashes">Conflictos del estante:</string>
+    <string name="ocr_script_auto">AUTO</string>
+    <string name="ocr_script_ja">JA</string>
+    <string name="ocr_script_ko">KO</string>
+    <string name="ocr_script_zh">ZH</string>
+    <string name="scanner_err_decode_frame">No se pudo decodificar la imagen de la cámara</string>
+    <string name="scanner_err_capture_processing">Error al procesar la captura</string>
+    <string name="scanner_err_camera_capture">Error al capturar con la cámara</string>
+    <string name="vm_err_barcode_invalid">Formato de código de barras no válido: %1$s</string>
+    <string name="vm_err_barcode_not_found">El código de barras %1$s no se encontró en las bases de datos abiertas. Apunta la cámara a la lista de ingredientes impresa.</string>
 </resources>

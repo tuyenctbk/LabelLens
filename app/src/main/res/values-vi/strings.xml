@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">Cảnh báo chính:</string>
     <string name="vm_share_facility">Lưu ý nhà máy: %1$s</string>
     <string name="vm_share_clashes">Xung đột kệ dưỡng da:</string>
+    <string name="ocr_script_auto">Tự động</string>
+    <string name="ocr_script_ja">JA</string>
+    <string name="ocr_script_ko">KO</string>
+    <string name="ocr_script_zh">ZH</string>
+    <string name="scanner_err_decode_frame">Không thể giải mã khung hình máy ảnh</string>
+    <string name="scanner_err_capture_processing">Xử lý ảnh chụp thất bại</string>
+    <string name="scanner_err_camera_capture">Chụp ảnh bằng máy ảnh thất bại</string>
+    <string name="vm_err_barcode_invalid">Định dạng mã vạch không hợp lệ: %1$s</string>
+    <string name="vm_err_barcode_not_found">Không tìm thấy mã vạch %1$s trong cơ sở dữ liệu mở. Hãy hướng máy ảnh vào bảng thành phần để quét trực tiếp.</string>
 </resources>

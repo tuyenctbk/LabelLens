@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">أبرز التنبيهات:</string>
     <string name="vm_share_facility">تنبيه المصنع: %1$s</string>
     <string name="vm_share_clashes">تعارضات رف العناية:</string>
+    <string name="ocr_script_auto">تلقائي</string>
+    <string name="ocr_script_ja">JA</string>
+    <string name="ocr_script_ko">KO</string>
+    <string name="ocr_script_zh">ZH</string>
+    <string name="scanner_err_decode_frame">تعذر فك ترميز إطار الكاميرا</string>
+    <string name="scanner_err_capture_processing">فشلت معالجة الالتقاط</string>
+    <string name="scanner_err_camera_capture">فشل التقاط الكاميرا</string>
+    <string name="vm_err_barcode_invalid">تنسيق الباركود غير صالح: %1$s</string>
+    <string name="vm_err_barcode_not_found">لم يتم العثور على الباركود %1$s في قواعد بيانات المنتجات المفتوحة. وجّه الكاميرا مباشرة إلى قائمة المكونات.</string>
 </resources>

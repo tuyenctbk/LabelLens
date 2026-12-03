@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">Amaran Utama:</string>
     <string name="vm_share_facility">Notis Kilang: %1$s</string>
     <string name="vm_share_clashes">Konflik Rak Penjagaan Kulit:</string>
+    <string name="ocr_script_auto">AUTO</string>
+    <string name="ocr_script_ja">JA</string>
+    <string name="ocr_script_ko">KO</string>
+    <string name="ocr_script_zh">ZH</string>
+    <string name="scanner_err_decode_frame">Tidak dapat menyahkod bingkai kamera</string>
+    <string name="scanner_err_capture_processing">Pemprosesan tangkapan gagal</string>
+    <string name="scanner_err_camera_capture">Tangkapan kamera gagal</string>
+    <string name="vm_err_barcode_invalid">Format kod bar tidak sah: %1$s</string>
+    <string name="vm_err_barcode_not_found">Kod bar %1$s tidak ditemui dalam pangkalan data produk terbuka. Halakan kamera terus ke senarai ramuan.</string>
 </resources>

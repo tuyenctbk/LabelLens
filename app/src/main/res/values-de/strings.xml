@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">Wichtige Hinweise:</string>
     <string name="vm_share_facility">Anlagenhinweis: %1$s</string>
     <string name="vm_share_clashes">Pflegeregal-Konflikte:</string>
+    <string name="ocr_script_auto">AUTO</string>
+    <string name="ocr_script_ja">JA</string>
+    <string name="ocr_script_ko">KO</string>
+    <string name="ocr_script_zh">ZH</string>
+    <string name="scanner_err_decode_frame">Kamerabild konnte nicht dekodiert werden</string>
+    <string name="scanner_err_capture_processing">Aufnahmeverarbeitung fehlgeschlagen</string>
+    <string name="scanner_err_camera_capture">Kameraaufnahme fehlgeschlagen</string>
+    <string name="vm_err_barcode_invalid">Ungültiges Barcode-Format: %1$s</string>
+    <string name="vm_err_barcode_not_found">Barcode %1$s wurde nicht in offenen Produktdatenbanken gefunden. Richte die Kamera direkt auf die Zutatenliste.</string>
 </resources>

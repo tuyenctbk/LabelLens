@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">Önemli Uyarılar:</string>
     <string name="vm_share_facility">Tesis Uyarısı: %1$s</string>
     <string name="vm_share_clashes">Cilt Bakımı Çakışmaları:</string>
+    <string name="ocr_script_auto">OTO</string>
+    <string name="ocr_script_ja">JA</string>
+    <string name="ocr_script_ko">KO</string>
+    <string name="ocr_script_zh">ZH</string>
+    <string name="scanner_err_decode_frame">Kamera karesi çözümlenemedi</string>
+    <string name="scanner_err_capture_processing">Çekim işleme başarısız oldu</string>
+    <string name="scanner_err_camera_capture">Kamera çekimi başarısız oldu</string>
+    <string name="vm_err_barcode_invalid">Geçersiz barkod biçimi: %1$s</string>
+    <string name="vm_err_barcode_not_found">%1$s barkodu açık ürün veritabanlarında bulunamadı. Doğrudan çözümlemek için kamerayı içindekiler listesine yöneltin.</string>
 </resources>

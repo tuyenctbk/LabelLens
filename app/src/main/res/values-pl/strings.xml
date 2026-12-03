@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">Główne ostrzeżenia:</string>
     <string name="vm_share_facility">Informacja o śladach: %1$s</string>
     <string name="vm_share_clashes">Konflikty na półce:</string>
+    <string name="ocr_script_auto">AUTO</string>
+    <string name="ocr_script_ja">JA</string>
+    <string name="ocr_script_ko">KO</string>
+    <string name="ocr_script_zh">ZH</string>
+    <string name="scanner_err_decode_frame">Nie udało się zdekodować klatki z aparatu</string>
+    <string name="scanner_err_capture_processing">Przetwarzanie zdjęcia nie powiodło się</string>
+    <string name="scanner_err_camera_capture">Zrobienie zdjęcia nie powiodło się</string>
+    <string name="vm_err_barcode_invalid">Nieprawidłowy format kodu kreskowego: %1$s</string>
+    <string name="vm_err_barcode_not_found">Kod kreskowy %1$s nie został znaleziony w otwartych bazach produktów. Skieruj aparat bezpośrednio na listę składników.</string>
 </resources>

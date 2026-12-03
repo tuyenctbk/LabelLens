@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">Alertes clés :</string>
     <string name="vm_share_facility">Avis d\'usine : %1$s</string>
     <string name="vm_share_clashes">Conflits de routine :</string>
+    <string name="ocr_script_auto">AUTO</string>
+    <string name="ocr_script_ja">JA</string>
+    <string name="ocr_script_ko">KO</string>
+    <string name="ocr_script_zh">ZH</string>
+    <string name="scanner_err_decode_frame">Impossible de décoder l\'image de la caméra</string>
+    <string name="scanner_err_capture_processing">Échec du traitement de la capture</string>
+    <string name="scanner_err_camera_capture">Échec de la capture photo</string>
+    <string name="vm_err_barcode_invalid">Format de code-barres invalide : %1$s</string>
+    <string name="vm_err_barcode_not_found">Le code-barres %1$s est introuvable dans les bases ouvertes. Visez directement la liste des ingrédients.</string>
 </resources>

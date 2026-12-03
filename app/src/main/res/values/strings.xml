@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">Key Flags:</string>
     <string name="vm_share_facility">Facility Notice: %1$s</string>
     <string name="vm_share_clashes">Skincare Shelf Clashes:</string>
+    <string name="ocr_script_auto">AUTO</string>
+    <string name="ocr_script_ja">JA</string>
+    <string name="ocr_script_ko">KO</string>
+    <string name="ocr_script_zh">ZH</string>
+    <string name="scanner_err_decode_frame">Could not decode camera frame</string>
+    <string name="scanner_err_capture_processing">Capture processing failed</string>
+    <string name="scanner_err_camera_capture">Camera capture failed</string>
+    <string name="vm_err_barcode_invalid">Invalid barcode format: %1$s</string>
+    <string name="vm_err_barcode_not_found">Barcode %1$s wasn\'t found in open product databases. Point the camera at the printed ingredient list to decode directly.</string>
 </resources>

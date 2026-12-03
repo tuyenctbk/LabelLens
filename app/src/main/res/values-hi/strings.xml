@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">मुख्य संकेत:</string>
     <string name="vm_share_facility">फैसिलिटी सूचना: %1$s</string>
     <string name="vm_share_clashes">स्किनकेयर शेल्फ़ टकराव:</string>
+    <string name="ocr_script_auto">ऑटो</string>
+    <string name="ocr_script_ja">JA</string>
+    <string name="ocr_script_ko">KO</string>
+    <string name="ocr_script_zh">ZH</string>
+    <string name="scanner_err_decode_frame">कैमरा फ़्रेम डिकोड नहीं हो सका</string>
+    <string name="scanner_err_capture_processing">कैप्चर प्रोसेसिंग विफल रही</string>
+    <string name="scanner_err_camera_capture">कैमरा कैप्चर विफल रहा</string>
+    <string name="vm_err_barcode_invalid">अमान्य बारकोड प्रारूप: %1$s</string>
+    <string name="vm_err_barcode_not_found">ओपन उत्पाद डेटाबेस में बारकोड %1$s नहीं मिला। सीधे डिकोड करने के लिए कैमरे को सामग्री सूची पर रखें।</string>
 </resources>

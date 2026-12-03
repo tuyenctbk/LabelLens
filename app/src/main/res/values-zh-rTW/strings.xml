@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">重點提示：</string>
     <string name="vm_share_facility">產線提示：%1$s</string>
     <string name="vm_share_clashes">保養架成分衝突：</string>
+    <string name="ocr_script_auto">自動</string>
+    <string name="ocr_script_ja">日語</string>
+    <string name="ocr_script_ko">韓語</string>
+    <string name="ocr_script_zh">中文</string>
+    <string name="scanner_err_decode_frame">無法解碼相機畫面</string>
+    <string name="scanner_err_capture_processing">拍攝影像處理失敗</string>
+    <string name="scanner_err_camera_capture">相機拍攝失敗</string>
+    <string name="vm_err_barcode_invalid">條碼格式無效：%1$s</string>
+    <string name="vm_err_barcode_not_found">開放產品資料庫中找不到條碼 %1$s。請直接對準成分表拍照解碼。</string>
 </resources>

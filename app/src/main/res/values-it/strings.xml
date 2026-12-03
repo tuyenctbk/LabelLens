@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">Avvisi principali:</string>
     <string name="vm_share_facility">Avviso stabilimento: %1$s</string>
     <string name="vm_share_clashes">Conflitti routine:</string>
+    <string name="ocr_script_auto">AUTO</string>
+    <string name="ocr_script_ja">JA</string>
+    <string name="ocr_script_ko">KO</string>
+    <string name="ocr_script_zh">ZH</string>
+    <string name="scanner_err_decode_frame">Impossibile decodificare il fotogramma della fotocamera</string>
+    <string name="scanner_err_capture_processing">Elaborazione dello scatto non riuscita</string>
+    <string name="scanner_err_camera_capture">Acquisizione fotocamera non riuscita</string>
+    <string name="vm_err_barcode_invalid">Formato codice a barre non valido: %1$s</string>
+    <string name="vm_err_barcode_not_found">Il codice a barre %1$s non è presente nei database aperti. Inquadra direttamente la lista degli ingredienti.</string>
 </resources>

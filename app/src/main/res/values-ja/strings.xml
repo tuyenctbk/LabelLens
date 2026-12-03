@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">主な注意成分:</string>
     <string name="vm_share_facility">製造施設注意: %1$s</string>
     <string name="vm_share_clashes">スキンケア配合衝突:</string>
+    <string name="ocr_script_auto">自動</string>
+    <string name="ocr_script_ja">日本語</string>
+    <string name="ocr_script_ko">韓国語</string>
+    <string name="ocr_script_zh">中国語</string>
+    <string name="scanner_err_decode_frame">カメラ映像を解析できませんでした</string>
+    <string name="scanner_err_capture_processing">撮影画像の処理に失敗しました</string>
+    <string name="scanner_err_camera_capture">カメラ撮影に失敗しました</string>
+    <string name="vm_err_barcode_invalid">バーコード形式が無効です: %1$s</string>
+    <string name="vm_err_barcode_not_found">バーコード %1$s はオープンデータベースに見つかりませんでした。原材料表示を直接撮影してください。</string>
 </resources>

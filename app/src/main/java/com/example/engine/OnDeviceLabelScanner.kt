@@ -3,6 +3,8 @@ package com.example.engine
 import android.graphics.Bitmap
 import android.os.Build
 import android.util.Log
+import androidx.annotation.StringRes
+import com.example.R
 import com.example.data.DecodedIngredient
 import com.example.data.FamilyProfile
 import com.example.data.ProductCategory
@@ -26,11 +28,11 @@ import kotlin.coroutines.resumeWithException
 
 private const val TAG = "OnDeviceLabelScanner"
 
-enum class OcrScript(val label: String, val badge: String) {
-    AUTO("Auto (EN / JA / KO)", "AUTO"),
-    JAPANESE("Japanese (日本語)", "JA"),
-    KOREAN("Korean (한국어)", "KO"),
-    CHINESE("Chinese (中文)", "ZH")
+enum class OcrScript(val label: String, val badge: String, @StringRes val badgeRes: Int) {
+    AUTO("Auto (EN / JA / KO)", "AUTO", R.string.ocr_script_auto),
+    JAPANESE("Japanese (日本語)", "JA", R.string.ocr_script_ja),
+    KOREAN("Korean (한국어)", "KO", R.string.ocr_script_ko),
+    CHINESE("Chinese (中文)", "ZH", R.string.ocr_script_zh)
 }
 
 data class OcrWordBox(

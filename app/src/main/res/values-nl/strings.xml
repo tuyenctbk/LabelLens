@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">Belangrijke meldingen:</string>
     <string name="vm_share_facility">Faciliteitsmelding: %1$s</string>
     <string name="vm_share_clashes">Skincare-conflicten:</string>
+    <string name="ocr_script_auto">AUTO</string>
+    <string name="ocr_script_ja">JA</string>
+    <string name="ocr_script_ko">KO</string>
+    <string name="ocr_script_zh">ZH</string>
+    <string name="scanner_err_decode_frame">Kan camerabeeld niet decoderen</string>
+    <string name="scanner_err_capture_processing">Verwerken van opname mislukt</string>
+    <string name="scanner_err_camera_capture">Camera-opname mislukt</string>
+    <string name="vm_err_barcode_invalid">Ongeldige barcode-indeling: %1$s</string>
+    <string name="vm_err_barcode_not_found">Barcode %1$s is niet gevonden in open productdatabases. Richt de camera rechtstreeks op de ingrediëntenlijst.</string>
 </resources>

@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">Основные предупреждения:</string>
     <string name="vm_share_facility">Предупреждение о следах: %1$s</string>
     <string name="vm_share_clashes">Конфликты в уходе:</string>
+    <string name="ocr_script_auto">АВТО</string>
+    <string name="ocr_script_ja">JA</string>
+    <string name="ocr_script_ko">KO</string>
+    <string name="ocr_script_zh">ZH</string>
+    <string name="scanner_err_decode_frame">Не удалось декодировать кадр камеры</string>
+    <string name="scanner_err_capture_processing">Ошибка обработки снимка</string>
+    <string name="scanner_err_camera_capture">Ошибка съёмки камерой</string>
+    <string name="vm_err_barcode_invalid">Неверный формат штрихкода: %1$s</string>
+    <string name="vm_err_barcode_not_found">Штрихкод %1$s не найден в открытых базах продуктов. Наведите камеру прямо на список ингредиентов.</string>
 </resources>

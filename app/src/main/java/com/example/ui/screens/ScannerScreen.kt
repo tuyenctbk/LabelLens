@@ -389,7 +389,7 @@ fun ScannerScreen(
                     FilterChip(
                         selected = ocrScript == script,
                         onClick = { onSelectOcrScript(script) },
-                        label = { Text(script.badge, style = MaterialTheme.typography.labelSmall) },
+                        label = { Text(stringResource(script.badgeRes), style = MaterialTheme.typography.labelSmall) },
                         modifier = Modifier.height(30.dp)
                     )
                 }
@@ -1328,15 +1328,15 @@ private fun captureCroppedFrame(
                     if (cropped != null) {
                         onCaptured(cropped)
                     } else {
-                        onError("Could not decode camera frame")
+                        onError(context.getString(R.string.scanner_err_decode_frame))
                     }
                 } catch (e: Exception) {
-                    onError(e.localizedMessage ?: "Capture processing failed")
+                    onError(e.localizedMessage ?: context.getString(R.string.scanner_err_capture_processing))
                 }
             }
 
             override fun onError(exception: ImageCaptureException) {
-                onError(exception.localizedMessage ?: "Camera capture failed")
+                onError(exception.localizedMessage ?: context.getString(R.string.scanner_err_camera_capture))
             }
         }
     )

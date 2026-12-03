@@ -553,11 +553,12 @@ class LabelLensViewModel(
         shelf: List<ShelfProduct>,
         script: OcrScript
     ) {
+        val scriptLabel = str(script.badgeRes, script.badge)
         _scanSession.value = ScanSessionState.Decoding(
             statusMessage = str(
                 R.string.vm_decoding_offline,
-                "Running on-device OCR (${script.badge}) & safety rules offline…",
-                script.badge
+                "Running on-device OCR ($scriptLabel) & safety rules offline…",
+                scriptLabel
             ),
             previewBitmap = bitmap
         )
@@ -773,12 +774,24 @@ class LabelLensViewModel(
                 },
                 onFailure = { error ->
                     eventTracker.logEvent(AppEventName.SCAN_FAILED, mapOf("source" to "barcode"))
-                    _scanSession.value = ScanSessionState.Error(
-                        error.message ?: str(
+                    val cleanCode = barcode.trim().filter { it.isDigit() }.ifBlank { barcode.trim() }
+                    val localizedMsg = when (error) {
+                        is IllegalArgumentException -> str(
+                            R.string.vm_err_barcode_invalid,
+                            "Invalid barcode format: $barcode",
+                            barcode
+                        )
+                        is NoSuchElementException -> str(
+                            R.string.vm_err_barcode_not_found,
+                            "Barcode $cleanCode wasn't found in open product databases. Point the camera at the printed ingredient list to decode directly.",
+                            cleanCode
+                        )
+                        else -> error.message ?: str(
                             R.string.vm_err_barcode,
                             "Barcode lookup failed. Photograph the ingredient block instead."
                         )
-                    )
+                    }
+                    _scanSession.value = ScanSessionState.Error(localizedMsg)
                 }
             )
         }

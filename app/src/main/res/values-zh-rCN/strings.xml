@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">重点提示：</string>
     <string name="vm_share_facility">产线提示：%1$s</string>
     <string name="vm_share_clashes">护肤架成分冲突：</string>
+    <string name="ocr_script_auto">自动</string>
+    <string name="ocr_script_ja">日语</string>
+    <string name="ocr_script_ko">韩语</string>
+    <string name="ocr_script_zh">中文</string>
+    <string name="scanner_err_decode_frame">无法解码相机画面</string>
+    <string name="scanner_err_capture_processing">拍摄图像处理失败</string>
+    <string name="scanner_err_camera_capture">相机拍摄失败</string>
+    <string name="vm_err_barcode_invalid">条形码格式无效：%1$s</string>
+    <string name="vm_err_barcode_not_found">开放产品数据库中未找到条形码 %1$s。请直接对准成分表拍照解码。</string>
 </resources>

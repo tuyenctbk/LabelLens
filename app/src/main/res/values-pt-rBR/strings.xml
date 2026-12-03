@@ -494,4 +494,13 @@
     <string name="vm_share_key_flags">Alertas principais:</string>
     <string name="vm_share_facility">Aviso de fábrica: %1$s</string>
     <string name="vm_share_clashes">Conflitos na prateleira:</string>
+    <string name="ocr_script_auto">AUTO</string>
+    <string name="ocr_script_ja">JA</string>
+    <string name="ocr_script_ko">KO</string>
+    <string name="ocr_script_zh">ZH</string>
+    <string name="scanner_err_decode_frame">Não foi possível decodificar a imagem da câmera</string>
+    <string name="scanner_err_capture_processing">Falha ao processar a captura</string>
+    <string name="scanner_err_camera_capture">Falha na captura da câmera</string>
+    <string name="vm_err_barcode_invalid">Formato de código de barras inválido: %1$s</string>
+    <string name="vm_err_barcode_not_found">O código de barras %1$s não foi encontrado nos bancos de dados abertos. Aponte a câmera para a lista de ingredientes.</string>
 </resources>
