@@ -32,11 +32,14 @@ class LabelLensRepository(
     )
 
     constructor(context: Context) : this(
-        db = FirebaseFirestore.getInstance(
-            context.applicationContext.getString(R.string.firestore_database_id)
-        ),
-        auth = runCatching { Firebase.auth }.getOrNull(),
-        localStore = null
+        context = context.applicationContext,
+        databaseId = context.applicationContext.getString(R.string.firestore_database_id).trim()
+    )
+
+    private constructor(context: Context, databaseId: String) : this(
+        db = databaseId.takeIf { it.isNotEmpty() }?.let { FirebaseFirestore.getInstance(it) },
+        auth = if (databaseId.isNotEmpty()) runCatching { Firebase.auth }.getOrNull() else null,
+        localStore = if (databaseId.isEmpty()) LocalDataStore(context, LocalDataStore.LOCAL_GUEST_UID) else null
     )
 
     private val isLocalMode: Boolean

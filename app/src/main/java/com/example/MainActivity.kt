@@ -305,12 +305,12 @@ private fun AuthenticatedShell(
                 }
                 val repository: LabelLensRepository
                 val quotaManager: UsageQuotaManager
-                if (isLocalSession || !isFirebaseConfigured(app)) {
+                val databaseId = app.getString(R.string.firestore_database_id).trim()
+                if (isLocalSession || !isFirebaseConfigured(app) || databaseId.isEmpty()) {
                     val localStore = LocalDataStore(app, currentUserId)
                     repository = LabelLensRepository(db = null, auth = null, localStore = localStore)
                     quotaManager = UsageQuotaManager(app, db = null, userId = currentUserId)
                 } else {
-                    val databaseId = app.getString(R.string.firestore_database_id)
                     val db = FirebaseFirestore.getInstance(databaseId)
                     repository = LabelLensRepository(db)
                     quotaManager = UsageQuotaManager(app, db, currentUserId)
