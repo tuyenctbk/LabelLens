@@ -515,4 +515,17 @@
     <string name="in_app_update_btn_restart">Перезапустить</string>
     <string name="in_app_update_btn_dismiss">Закрыть</string>
     <string name="in_app_update_installing">Установка обновления…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Оценить приложение</string>
+    <string name="in_app_rate_desc">Оставьте отзыв в Google Play</string>
+    <string name="in_app_share_title">Поделиться с другом</string>
+    <string name="in_app_share_desc">Порекомендуйте приложение друзьям и близким</string>
+    <string name="in_app_share_chooser_title">Поделиться приложением через</string>
+    <string name="in_app_share_message">Попробуйте %1$s! Скачайте в Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nОтправлено через %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Поделиться с другом</string>
+    <string name="in_app_share_banner_desc">Помогите другим найти это приложение в Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Поделиться</string>
+    <string name="in_app_share_banner_btn_not_now">Не сейчас</string>
 </resources>

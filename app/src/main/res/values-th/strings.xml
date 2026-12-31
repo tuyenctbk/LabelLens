@@ -515,4 +515,17 @@
     <string name="in_app_update_btn_restart">รีสตาร์ท</string>
     <string name="in_app_update_btn_dismiss">ปิด</string>
     <string name="in_app_update_installing">กำลังติดตั้งอัปเดต…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">ให้คะแนนแอปนี้</string>
+    <string name="in_app_rate_desc">เขียนรีวิวบน Google Play</string>
+    <string name="in_app_share_title">แชร์ให้เพื่อน</string>
+    <string name="in_app_share_desc">แนะนำแอปนี้ให้เพื่อนและครอบครัว</string>
+    <string name="in_app_share_chooser_title">แชร์แอปผ่าน</string>
+    <string name="in_app_share_message">ลองใช้ %1$s! ดาวน์โหลดบน Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nแชร์ผ่าน %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">แชร์ให้เพื่อน</string>
+    <string name="in_app_share_banner_desc">ช่วยให้ผู้อื่นค้นพบแอปนี้บน Google Play</string>
+    <string name="in_app_share_banner_btn_share">แชร์</string>
+    <string name="in_app_share_banner_btn_not_now">ไว้ทีหลัง</string>
 </resources>

@@ -515,4 +515,17 @@
     <string name="in_app_update_btn_restart">Mulakan Semula</string>
     <string name="in_app_update_btn_dismiss">Tutup</string>
     <string name="in_app_update_installing">Memasang kemas kini…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Nilaikan aplikasi ini</string>
+    <string name="in_app_rate_desc">Tinggalkan ulasan di Google Play</string>
+    <string name="in_app_share_title">Kongsi dengan rakan</string>
+    <string name="in_app_share_desc">Cadangkan aplikasi ini kepada rakan dan keluarga</string>
+    <string name="in_app_share_chooser_title">Kongsi aplikasi melalui</string>
+    <string name="in_app_share_message">Cuba %1$s! Muat turun di Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nDikongsi melalui %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Kongsi dengan rakan</string>
+    <string name="in_app_share_banner_desc">Bantu orang lain menemui aplikasi ini di Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Kongsi</string>
+    <string name="in_app_share_banner_btn_not_now">Bukan sekarang</string>
 </resources>

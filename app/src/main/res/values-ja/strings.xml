@@ -515,4 +515,17 @@
     <string name="in_app_update_btn_restart">再起動</string>
     <string name="in_app_update_btn_dismiss">閉じる</string>
     <string name="in_app_update_installing">アップデートをインストール中…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">このアプリを評価</string>
+    <string name="in_app_rate_desc">Google Play でレビューを書く</string>
+    <string name="in_app_share_title">友達に共有</string>
+    <string name="in_app_share_desc">友達や家族にこのアプリをおすすめする</string>
+    <string name="in_app_share_chooser_title">アプリを共有</string>
+    <string name="in_app_share_message">%1$s をチェック！Google Play からダウンロード: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\n%2$s で共有: %3$s</string>
+    <string name="in_app_share_banner_title">友達に共有</string>
+    <string name="in_app_share_banner_desc">Google Play で他のユーザーにもこのアプリを見つけてもらいましょう。</string>
+    <string name="in_app_share_banner_btn_share">共有</string>
+    <string name="in_app_share_banner_btn_not_now">今はしない</string>
 </resources>

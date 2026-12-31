@@ -515,4 +515,17 @@
     <string name="in_app_update_btn_restart">Mulai Ulang</string>
     <string name="in_app_update_btn_dismiss">Tutup</string>
     <string name="in_app_update_installing">Memasang pembaruan…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Beri nilai aplikasi ini</string>
+    <string name="in_app_rate_desc">Tulis ulasan di Google Play</string>
+    <string name="in_app_share_title">Bagikan ke teman</string>
+    <string name="in_app_share_desc">Rekomendasikan aplikasi ini ke teman dan keluarga</string>
+    <string name="in_app_share_chooser_title">Bagikan aplikasi melalui</string>
+    <string name="in_app_share_message">Coba %1$s! Unduh di Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nDibagikan melalui %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Bagikan ke teman</string>
+    <string name="in_app_share_banner_desc">Bantu orang lain menemukan aplikasi ini di Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Bagikan</string>
+    <string name="in_app_share_banner_btn_not_now">Nanti saja</string>
 </resources>

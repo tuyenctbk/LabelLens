@@ -515,4 +515,17 @@
     <string name="in_app_update_btn_restart">다시 시작</string>
     <string name="in_app_update_btn_dismiss">닫기</string>
     <string name="in_app_update_installing">업데이트 설치 중…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">이 앱 평가하기</string>
+    <string name="in_app_rate_desc">Google Play에 리뷰 남기기</string>
+    <string name="in_app_share_title">친구에게 공유하기</string>
+    <string name="in_app_share_desc">친구와 가족에게 이 앱 추천하기</string>
+    <string name="in_app_share_chooser_title">앱 공유 방법</string>
+    <string name="in_app_share_message">%1$s을(를) 확인해 보세요! Google Play에서 다운로드: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\n%2$s에서 공유: %3$s</string>
+    <string name="in_app_share_banner_title">친구에게 공유하기</string>
+    <string name="in_app_share_banner_desc">다른 사람들이 Google Play에서 이 앱을 찾을 수 있도록 도와주세요.</string>
+    <string name="in_app_share_banner_btn_share">공유</string>
+    <string name="in_app_share_banner_btn_not_now">나중에</string>
 </resources>

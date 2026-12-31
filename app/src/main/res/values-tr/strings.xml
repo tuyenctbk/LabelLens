@@ -515,4 +515,17 @@
     <string name="in_app_update_btn_restart">Yeniden Başlat</string>
     <string name="in_app_update_btn_dismiss">Kapat</string>
     <string name="in_app_update_installing">Güncelleme yükleniyor…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Bu uygulamayı değerlendir</string>
+    <string name="in_app_rate_desc">Google Play\'de yorum bırak</string>
+    <string name="in_app_share_title">Bir arkadaşınla paylaş</string>
+    <string name="in_app_share_desc">Bu uygulamayı arkadaşlarına ve ailene öner</string>
+    <string name="in_app_share_chooser_title">Uygulamayı şununla paylaş</string>
+    <string name="in_app_share_message">%1$s uygulamasına göz at! Google Play\'den indir: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\n%2$s ile paylaşıldı: %3$s</string>
+    <string name="in_app_share_banner_title">Bir arkadaşınla paylaş</string>
+    <string name="in_app_share_banner_desc">Başkalarının bu uygulamayı Google Play\'de keşfetmesine yardımcı ol.</string>
+    <string name="in_app_share_banner_btn_share">Paylaş</string>
+    <string name="in_app_share_banner_btn_not_now">Şimdi değil</string>
 </resources>

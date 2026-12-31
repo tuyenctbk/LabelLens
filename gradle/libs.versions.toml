@@ -1,4 +1,5 @@
 [versions]
+playReview = "2.0.2"
 playAppUpdate = "2.1.0"
 agp = "9.5.3"
 coreKtx = "1.19.1"
@@ -46,6 +47,8 @@ mlkitBarcodeScanning = "17.3.0"
 
 
 [libraries]
+play-review = { group = "com.google.android.play", name = "review", version.ref = "playReview" }
+play-review-ktx = { group = "com.google.android.play", name = "review-ktx", version.ref = "playReview" }
 play-app-update = { group = "com.google.android.play", name = "app-update", version.ref = "playAppUpdate" }
 play-app-update-ktx = { group = "com.google.android.play", name = "app-update-ktx", version.ref = "playAppUpdate" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }

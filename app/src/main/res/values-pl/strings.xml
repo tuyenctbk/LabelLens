@@ -515,4 +515,17 @@
     <string name="in_app_update_btn_restart">Uruchom ponownie</string>
     <string name="in_app_update_btn_dismiss">Zamknij</string>
     <string name="in_app_update_installing">Instalowanie aktualizacji…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Oceń tę aplikację</string>
+    <string name="in_app_rate_desc">Zostaw opinię w Google Play</string>
+    <string name="in_app_share_title">Udostępnij znajomemu</string>
+    <string name="in_app_share_desc">Poleć tę aplikację znajomym i rodzinie</string>
+    <string name="in_app_share_chooser_title">Udostępnij aplikację przez</string>
+    <string name="in_app_share_message">Sprawdź %1$s! Pobierz w Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nUdostępniono przez %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Udostępnij znajomemu</string>
+    <string name="in_app_share_banner_desc">Pomóż innym odkryć tę aplikację w Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Udostępnij</string>
+    <string name="in_app_share_banner_btn_not_now">Nie teraz</string>
 </resources>

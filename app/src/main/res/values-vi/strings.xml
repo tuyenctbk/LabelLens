@@ -515,4 +515,17 @@
     <string name="in_app_update_btn_restart">Khởi động lại</string>
     <string name="in_app_update_btn_dismiss">Đóng</string>
     <string name="in_app_update_installing">Đang cài đặt bản cập nhật…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Đánh giá ứng dụng</string>
+    <string name="in_app_rate_desc">Để lại nhận xét trên Google Play</string>
+    <string name="in_app_share_title">Chia sẻ với bạn bè</string>
+    <string name="in_app_share_desc">Giới thiệu ứng dụng này cho bạn bè và người thân</string>
+    <string name="in_app_share_chooser_title">Chia sẻ ứng dụng qua</string>
+    <string name="in_app_share_message">Khám phá %1$s! Tải trên Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nChia sẻ qua %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Chia sẻ với bạn bè</string>
+    <string name="in_app_share_banner_desc">Giúp mọi người khám phá ứng dụng này trên Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Chia sẻ</string>
+    <string name="in_app_share_banner_btn_not_now">Để sau</string>
 </resources>
