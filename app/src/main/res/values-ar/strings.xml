@@ -503,4 +503,16 @@
     <string name="scanner_err_camera_capture">فشل التقاط الكاميرا</string>
     <string name="vm_err_barcode_invalid">تنسيق الباركود غير صالح: %1$s</string>
     <string name="vm_err_barcode_not_found">لم يتم العثور على الباركود %1$s في قواعد بيانات المنتجات المفتوحة. وجّه الكاميرا مباشرة إلى قائمة المكونات.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">تحديث متاح</string>
+    <string name="in_app_update_available_desc">يتوفر إصدار أحدث على Google Play.</string>
+    <string name="in_app_update_btn_update">تحديث الآن</string>
+    <string name="in_app_update_downloading">جارٍ تنزيل التحديث…</string>
+    <string name="in_app_update_downloading_progress">جارٍ تنزيل التحديث (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">التحديث جاهز للتثبيت</string>
+    <string name="in_app_update_ready_desc">أعد تشغيل التطبيق لإكمال التحديث.</string>
+    <string name="in_app_update_btn_restart">إعادة التشغيل</string>
+    <string name="in_app_update_btn_dismiss">تجاهل</string>
+    <string name="in_app_update_installing">جارٍ تثبيت التحديث…</string>
 </resources>

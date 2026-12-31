@@ -503,4 +503,16 @@
     <string name="scanner_err_camera_capture">Tangkapan kamera gagal</string>
     <string name="vm_err_barcode_invalid">Format kod bar tidak sah: %1$s</string>
     <string name="vm_err_barcode_not_found">Kod bar %1$s tidak ditemui dalam pangkalan data produk terbuka. Halakan kamera terus ke senarai ramuan.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Kemas Kini Tersedia</string>
+    <string name="in_app_update_available_desc">Versi lebih baharu telah sedia di Google Play.</string>
+    <string name="in_app_update_btn_update">Kemas Kini Sekarang</string>
+    <string name="in_app_update_downloading">Memuat turun kemas kini…</string>
+    <string name="in_app_update_downloading_progress">Memuat turun kemas kini (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Kemas Kini Sedia Dipasang</string>
+    <string name="in_app_update_ready_desc">Mulakan semula aplikasi untuk melengkapkan kemas kini.</string>
+    <string name="in_app_update_btn_restart">Mulakan Semula</string>
+    <string name="in_app_update_btn_dismiss">Tutup</string>
+    <string name="in_app_update_installing">Memasang kemas kini…</string>
 </resources>

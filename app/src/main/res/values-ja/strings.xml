@@ -503,4 +503,16 @@
     <string name="scanner_err_camera_capture">カメラ撮影に失敗しました</string>
     <string name="vm_err_barcode_invalid">バーコード形式が無効です: %1$s</string>
     <string name="vm_err_barcode_not_found">バーコード %1$s はオープンデータベースに見つかりませんでした。原材料表示を直接撮影してください。</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">アップデートがあります</string>
+    <string name="in_app_update_available_desc">新しいバージョンが Google Play で利用可能です。</string>
+    <string name="in_app_update_btn_update">今すぐ更新</string>
+    <string name="in_app_update_downloading">アップデートをダウンロード中…</string>
+    <string name="in_app_update_downloading_progress">アップデートをダウンロード中 (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">アップデートのインストール準備完了</string>
+    <string name="in_app_update_ready_desc">アプリを再起動して更新を完了してください。</string>
+    <string name="in_app_update_btn_restart">再起動</string>
+    <string name="in_app_update_btn_dismiss">閉じる</string>
+    <string name="in_app_update_installing">アップデートをインストール中…</string>
 </resources>

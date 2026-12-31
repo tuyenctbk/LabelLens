@@ -1,5 +1,9 @@
 package com.example
 
+import androidx.activity.result.contract.ActivityResultContracts
+import com.example.update.InAppUpdateController
+import com.example.update.InAppUpdateHost
+
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color as AndroidColor
@@ -125,6 +129,14 @@ private data class LaunchActionRequest(
 )
 
 class MainActivity : ComponentActivity() {
+    private lateinit var inAppUpdateController: InAppUpdateController
+
+    private val inAppUpdateLauncher = registerForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        inAppUpdateController.handleActivityResult(result.resultCode)
+    }
+
 
     private val launchRequestState = mutableStateOf(LaunchActionRequest())
     private var launchNonce = 0
@@ -133,6 +145,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        inAppUpdateController = InAppUpdateController(this).also {
+            it.attach(inAppUpdateLauncher)
+        }
+        inAppUpdateController.checkForUpdates(manual = false, autoLaunchFlow = true)
         // STEP 1: Configure Firebase App Check with launch intent BEFORE any UI, ViewModel, or Firebase call
         configureAppCheck(this, intent)
 
@@ -147,6 +163,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
+            InAppUpdateHost(controller = inAppUpdateController) {
+
             val isDark = isSystemInDarkTheme()
             LabelLensTheme(darkTheme = isDark) {
                 LabelLensAppRoot(
@@ -161,6 +179,8 @@ class MainActivity : ComponentActivity() {
                         enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
                     }
                 )
+            }
+        
             }
         }
     }
@@ -182,6 +202,26 @@ class MainActivity : ComponentActivity() {
                 nonce = launchNonce
             )
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStart()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.resumeStalledUpdateIfNeeded()
+    }
+
+    override fun onStop() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStop()
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onDestroy()
+        super.onDestroy()
     }
 }
 

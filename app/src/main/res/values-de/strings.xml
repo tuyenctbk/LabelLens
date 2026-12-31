@@ -503,4 +503,16 @@
     <string name="scanner_err_camera_capture">Kameraaufnahme fehlgeschlagen</string>
     <string name="vm_err_barcode_invalid">Ungültiges Barcode-Format: %1$s</string>
     <string name="vm_err_barcode_not_found">Barcode %1$s wurde nicht in offenen Produktdatenbanken gefunden. Richte die Kamera direkt auf die Zutatenliste.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Update verfügbar</string>
+    <string name="in_app_update_available_desc">Eine neuere Version ist auf Google Play verfügbar.</string>
+    <string name="in_app_update_btn_update">Jetzt aktualisieren</string>
+    <string name="in_app_update_downloading">Update wird heruntergeladen…</string>
+    <string name="in_app_update_downloading_progress">Update wird heruntergeladen (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Update bereit zur Installation</string>
+    <string name="in_app_update_ready_desc">Starten Sie die App neu, um das Update abzuschließen.</string>
+    <string name="in_app_update_btn_restart">Neu starten</string>
+    <string name="in_app_update_btn_dismiss">Schließen</string>
+    <string name="in_app_update_installing">Update wird installiert…</string>
 </resources>

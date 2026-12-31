@@ -503,4 +503,16 @@
     <string name="scanner_err_camera_capture">Acquisizione fotocamera non riuscita</string>
     <string name="vm_err_barcode_invalid">Formato codice a barre non valido: %1$s</string>
     <string name="vm_err_barcode_not_found">Il codice a barre %1$s non è presente nei database aperti. Inquadra direttamente la lista degli ingredienti.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Aggiornamento disponibile</string>
+    <string name="in_app_update_available_desc">Una nuova versione è disponibile su Google Play.</string>
+    <string name="in_app_update_btn_update">Aggiorna ora</string>
+    <string name="in_app_update_downloading">Download dell\'aggiornamento…</string>
+    <string name="in_app_update_downloading_progress">Download dell\'aggiornamento (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Aggiornamento pronto per l\'installazione</string>
+    <string name="in_app_update_ready_desc">Riavvia l\'app per completare l\'aggiornamento.</string>
+    <string name="in_app_update_btn_restart">Riavvia</string>
+    <string name="in_app_update_btn_dismiss">Chiudi</string>
+    <string name="in_app_update_installing">Installazione aggiornamento…</string>
 </resources>

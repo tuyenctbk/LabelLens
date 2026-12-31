@@ -503,4 +503,16 @@
     <string name="scanner_err_camera_capture">Camera-opname mislukt</string>
     <string name="vm_err_barcode_invalid">Ongeldige barcode-indeling: %1$s</string>
     <string name="vm_err_barcode_not_found">Barcode %1$s is niet gevonden in open productdatabases. Richt de camera rechtstreeks op de ingrediëntenlijst.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Update beschikbaar</string>
+    <string name="in_app_update_available_desc">Er staat een nieuwere versie klaar op Google Play.</string>
+    <string name="in_app_update_btn_update">Nu updaten</string>
+    <string name="in_app_update_downloading">Update downloaden…</string>
+    <string name="in_app_update_downloading_progress">Update downloaden (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Update klaar om te installeren</string>
+    <string name="in_app_update_ready_desc">Start de app opnieuw om de update te voltooien.</string>
+    <string name="in_app_update_btn_restart">Herstarten</string>
+    <string name="in_app_update_btn_dismiss">Sluiten</string>
+    <string name="in_app_update_installing">Update installeren…</string>
 </resources>
