@@ -83,9 +83,9 @@ class TipJarBillingHelper(
         val params = QueryProductDetailsParams.newBuilder()
             .setProductList(productList)
             .build()
-        billingClient.queryProductDetailsAsync(params) { billingResult, productDetailsList ->
+        billingClient.queryProductDetailsAsync(params) { billingResult, queryProductDetailsResult ->
             if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                _products.value = productDetailsList.sortedBy { TIP_PRODUCT_IDS.indexOf(it.productId) }
+                _products.value = queryProductDetailsResult.productDetailsList.sortedBy { TIP_PRODUCT_IDS.indexOf(it.productId) }
             } else {
                 onError(billingResult.debugMessage)
             }
