@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">ساعد الآخرين في اكتشاف هذا التطبيق على Google Play.</string>
     <string name="in_app_share_banner_btn_share">مشاركة</string>
     <string name="in_app_share_banner_btn_not_now">ليس الآن</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">صندوق الإكراميات</string>
+    <string name="tip_jar_header">حافظ على %1$s مجانيًا وبدون إعلانات</string>
+    <string name="tip_jar_subtitle">هذا التطبيق مجاني تمامًا وبدون إعلانات. الإكراميات اختيارية 100%%، وتتم معالجتها بأمان عبر Google Play، ولا تفتح أي ميزات إضافية.</string>
+    <string name="tip_jar_tier_small_title">إكرامية قهوة</string>
+    <string name="tip_jar_tier_small_desc">شكر سريع</string>
+    <string name="tip_jar_tier_medium_title">إكرامية غداء</string>
+    <string name="tip_jar_tier_medium_desc">تساعد في استمرار التحديثات</string>
+    <string name="tip_jar_tier_large_title">إكرامية داعم</string>
+    <string name="tip_jar_tier_large_desc">تدعم الميزات الجديدة وتبقيه بدون إعلانات</string>
+    <string name="tip_jar_btn_tip">أضف إكرامية</string>
+    <string name="tip_jar_btn_not_now">ليس الآن</string>
+    <string name="tip_jar_btn_dont_ask">عدم السؤال مجددًا</string>
+    <string name="tip_jar_thank_you_title">شكرًا لك!</string>
+    <string name="tip_jar_thank_you_desc">يساعد دعمك في إبقاء %1$s مجانيًا وبدون إعلانات.</string>
+    <string name="tip_jar_error_unavailable">فوترة Google Play غير متاحة حاليًا. يُرجى المحاولة لاحقًا.</string>
 </resources>

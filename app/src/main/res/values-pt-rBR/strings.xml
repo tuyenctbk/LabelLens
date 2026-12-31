@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">Ajude outras pessoas a descobrir este aplicativo no Google Play.</string>
     <string name="in_app_share_banner_btn_share">Compartilhar</string>
     <string name="in_app_share_banner_btn_not_now">Agora não</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Caixinha de gorjetas</string>
+    <string name="tip_jar_header">Mantenha o %1$s grátis e sem anúncios</string>
+    <string name="tip_jar_subtitle">Este aplicativo é totalmente gratuito e sem anúncios. As gorjetas são 100%% opcionais, processadas com segurança pelo Google Play e não desbloqueiam recursos extras.</string>
+    <string name="tip_jar_tier_small_title">Um café</string>
+    <string name="tip_jar_tier_small_desc">Um agradecimento rápido</string>
+    <string name="tip_jar_tier_medium_title">Um almoço</string>
+    <string name="tip_jar_tier_medium_desc">Mantém as atualizações</string>
+    <string name="tip_jar_tier_large_title">Apoio</string>
+    <string name="tip_jar_tier_large_desc">Impulsiona novos recursos sem anúncios</string>
+    <string name="tip_jar_btn_tip">Deixar gorjeta</string>
+    <string name="tip_jar_btn_not_now">Agora não</string>
+    <string name="tip_jar_btn_dont_ask">Não perguntar novamente</string>
+    <string name="tip_jar_thank_you_title">Obrigado!</string>
+    <string name="tip_jar_thank_you_desc">Seu apoio ajuda a manter o %1$s gratuito e sem anúncios.</string>
+    <string name="tip_jar_error_unavailable">O Google Play Billing não está disponível agora. Tente novamente mais tarde.</string>
 </resources>

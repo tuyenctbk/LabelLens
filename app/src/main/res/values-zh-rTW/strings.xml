@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">幫助更多人發現 Google Play 上的此應用程式。</string>
     <string name="in_app_share_banner_btn_share">分享</string>
     <string name="in_app_share_banner_btn_not_now">稍後再說</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">打賞罐</string>
+    <string name="tip_jar_header">讓 %1$s 保持免費且無廣告</string>
+    <string name="tip_jar_subtitle">本應用程式完全免費且無廣告。打賞 100%% 自願，透過 Google Play 安全處理，且不會解鎖任何額外功能。</string>
+    <string name="tip_jar_tier_small_title">一杯咖啡</string>
+    <string name="tip_jar_tier_small_desc">一份小小的感謝</string>
+    <string name="tip_jar_tier_medium_title">一頓午餐</string>
+    <string name="tip_jar_tier_medium_desc">支持持續更新</string>
+    <string name="tip_jar_tier_large_title">支持者打賞</string>
+    <string name="tip_jar_tier_large_desc">助力新功能並保持無廣告</string>
+    <string name="tip_jar_btn_tip">打賞支持</string>
+    <string name="tip_jar_btn_not_now">稍後再說</string>
+    <string name="tip_jar_btn_dont_ask">不再詢問</string>
+    <string name="tip_jar_thank_you_title">非常感謝！</string>
+    <string name="tip_jar_thank_you_desc">您的支持有助於讓 %1$s 保持免費且無廣告。</string>
+    <string name="tip_jar_error_unavailable">Google Play 結帳服務目前無法使用，請稍後再試。</string>
 </resources>

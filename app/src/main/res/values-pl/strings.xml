@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">Pomóż innym odkryć tę aplikację w Google Play.</string>
     <string name="in_app_share_banner_btn_share">Udostępnij</string>
     <string name="in_app_share_banner_btn_not_now">Nie teraz</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Słoik na napiwki</string>
+    <string name="tip_jar_header">Utrzymaj %1$s za darmo i bez reklam</string>
+    <string name="tip_jar_subtitle">Ta aplikacja jest całkowicie darmowa i bez reklam. Napiwki są w 100%% dobrowolne, bezpiecznie obsługiwane przez Google Play i nie odblokowują dodatkowych funkcji.</string>
+    <string name="tip_jar_tier_small_title">Kawa</string>
+    <string name="tip_jar_tier_small_desc">Szybkie podziękowanie</string>
+    <string name="tip_jar_tier_medium_title">Obiad</string>
+    <string name="tip_jar_tier_medium_desc">Wspiera dalsze aktualizacje</string>
+    <string name="tip_jar_tier_large_title">Wsparcie</string>
+    <string name="tip_jar_tier_large_desc">Napędza nowe funkcje bez reklam</string>
+    <string name="tip_jar_btn_tip">Zostaw napiwek</string>
+    <string name="tip_jar_btn_not_now">Nie teraz</string>
+    <string name="tip_jar_btn_dont_ask">Nie pytaj ponownie</string>
+    <string name="tip_jar_thank_you_title">Dziękujemy!</string>
+    <string name="tip_jar_thank_you_desc">Twoje wsparcie pomaga utrzymać %1$s za darmo i bez reklam.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing jest obecnie niedostępny. Spróbuj ponownie później.</string>
 </resources>

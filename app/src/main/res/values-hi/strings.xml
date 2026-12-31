@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">दूसरों को Google Play पर इस ऐप को खोजने में मदद करें।</string>
     <string name="in_app_share_banner_btn_share">साझा करें</string>
     <string name="in_app_share_banner_btn_not_now">अभी नहीं</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">टिप जार</string>
+    <string name="tip_jar_header">%1$s को मुफ़्त और विज्ञापन-मुक्त रखें</string>
+    <string name="tip_jar_subtitle">यह ऐप पूरी तरह मुफ़्त और विज्ञापन-मुक्त है। टिप 100%% वैकल्पिक हैं, Google Play द्वारा सुरक्षित रूप से प्रोसेस होती हैं, और कोई अतिरिक्त फ़ीचर अनलॉक नहीं करतीं।</string>
+    <string name="tip_jar_tier_small_title">कॉफ़ी टिप</string>
+    <string name="tip_jar_tier_small_desc">एक छोटा धन्यवाद</string>
+    <string name="tip_jar_tier_medium_title">लंच टिप</string>
+    <string name="tip_jar_tier_medium_desc">अपडेट जारी रखने में मदद</string>
+    <string name="tip_jar_tier_large_title">सपोर्टर टिप</string>
+    <string name="tip_jar_tier_large_desc">नए फ़ीचर और विज्ञापन-मुक्त अनुभव में मदद</string>
+    <string name="tip_jar_btn_tip">टिप दें</string>
+    <string name="tip_jar_btn_not_now">अभी नहीं</string>
+    <string name="tip_jar_btn_dont_ask">फिर से न पूछें</string>
+    <string name="tip_jar_thank_you_title">धन्यवाद!</string>
+    <string name="tip_jar_thank_you_desc">आपका समर्थन %1$s को मुफ़्त और विज्ञापन-मुक्त रखने में मदद करता है।</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing अभी उपलब्ध नहीं है। कृपया बाद में पुनः प्रयास करें।</string>
 </resources>

@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">다른 사람들이 Google Play에서 이 앱을 찾을 수 있도록 도와주세요.</string>
     <string name="in_app_share_banner_btn_share">공유</string>
     <string name="in_app_share_banner_btn_not_now">나중에</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">팁 저금통</string>
+    <string name="tip_jar_header">%1$s 무료·광고 없음 유지하기</string>
+    <string name="tip_jar_subtitle">이 앱은 완전히 무료이며 광고가 없습니다. 팁은 100%% 선택 사항이며 Google Play를 통해 안전하게 처리되고 추가 기능을 잠금 해제하지 않습니다.</string>
+    <string name="tip_jar_tier_small_title">커피 한 잔</string>
+    <string name="tip_jar_tier_small_desc">짧은 감사 표시</string>
+    <string name="tip_jar_tier_medium_title">점심 한 끼</string>
+    <string name="tip_jar_tier_medium_desc">꾸준한 업데이트에 도움</string>
+    <string name="tip_jar_tier_large_title">서포터 팁</string>
+    <string name="tip_jar_tier_large_desc">새 기능 개발 및 광고 없음 유지</string>
+    <string name="tip_jar_btn_tip">팁 남기기</string>
+    <string name="tip_jar_btn_not_now">나중에</string>
+    <string name="tip_jar_btn_dont_ask">다시 묻지 않기</string>
+    <string name="tip_jar_thank_you_title">감사합니다!</string>
+    <string name="tip_jar_thank_you_desc">여러분의 응원이 %1$s을(를) 무료·광고 없이 유지하는 데 도움이 됩니다.</string>
+    <string name="tip_jar_error_unavailable">현재 Google Play Billing을 사용할 수 없습니다. 나중에 다시 시도해 주세요.</string>
 </resources>

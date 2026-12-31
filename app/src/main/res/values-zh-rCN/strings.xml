@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">帮助更多人发现 Google Play 上的此应用。</string>
     <string name="in_app_share_banner_btn_share">分享</string>
     <string name="in_app_share_banner_btn_not_now">暂不</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">打赏罐</string>
+    <string name="tip_jar_header">让 %1$s 保持免费且无广告</string>
+    <string name="tip_jar_subtitle">本应用完全免费且无广告。打赏 100%% 自愿，通过 Google Play 安全处理，且不会解锁任何额外功能。</string>
+    <string name="tip_jar_tier_small_title">一杯咖啡</string>
+    <string name="tip_jar_tier_small_desc">一份小小的感谢</string>
+    <string name="tip_jar_tier_medium_title">一顿午餐</string>
+    <string name="tip_jar_tier_medium_desc">支持持续更新</string>
+    <string name="tip_jar_tier_large_title">支持者打赏</string>
+    <string name="tip_jar_tier_large_desc">助力新功能并保持无广告</string>
+    <string name="tip_jar_btn_tip">打赏支持</string>
+    <string name="tip_jar_btn_not_now">暂不</string>
+    <string name="tip_jar_btn_dont_ask">不再询问</string>
+    <string name="tip_jar_thank_you_title">非常感谢！</string>
+    <string name="tip_jar_thank_you_desc">您的支持有助于让 %1$s 保持免费且无广告。</string>
+    <string name="tip_jar_error_unavailable">Google Play 结算服务当前不可用，请稍后再试。</string>
 </resources>

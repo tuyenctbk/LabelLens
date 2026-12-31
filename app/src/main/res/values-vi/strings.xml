@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">Giúp mọi người khám phá ứng dụng này trên Google Play.</string>
     <string name="in_app_share_banner_btn_share">Chia sẻ</string>
     <string name="in_app_share_banner_btn_not_now">Để sau</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Hũ tiền boa</string>
+    <string name="tip_jar_header">Giữ %1$s miễn phí &amp; không quảng cáo</string>
+    <string name="tip_jar_subtitle">Ứng dụng này hoàn toàn miễn phí và không có quảng cáo. Mọi khoản ủng hộ đều 100%% tự nguyện, được xử lý an toàn qua Google Play và không mở khóa thêm tính năng nào.</string>
+    <string name="tip_jar_tier_small_title">Cà phê</string>
+    <string name="tip_jar_tier_small_desc">Một lời cảm ơn nhỏ</string>
+    <string name="tip_jar_tier_medium_title">Bữa trưa</string>
+    <string name="tip_jar_tier_medium_desc">Giúp duy trì các bản cập nhật</string>
+    <string name="tip_jar_tier_large_title">Người ủng hộ</string>
+    <string name="tip_jar_tier_large_desc">Tiếp sức tính năng mới &amp; giữ không quảng cáo</string>
+    <string name="tip_jar_btn_tip">Ủng hộ</string>
+    <string name="tip_jar_btn_not_now">Để sau</string>
+    <string name="tip_jar_btn_dont_ask">Không hỏi lại</string>
+    <string name="tip_jar_thank_you_title">Cảm ơn bạn!</string>
+    <string name="tip_jar_thank_you_desc">Sự ủng hộ của bạn giúp giữ %1$s miễn phí và không quảng cáo.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing hiện không khả dụng. Vui lòng thử lại sau.</string>
 </resources>

@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">Aidez d\'autres personnes à découvrir cette application sur Google Play.</string>
     <string name="in_app_share_banner_btn_share">Partager</string>
     <string name="in_app_share_banner_btn_not_now">Plus tard</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Boîte à pourboires</string>
+    <string name="tip_jar_header">Gardez %1$s gratuit et sans pub</string>
+    <string name="tip_jar_subtitle">Cette application est entièrement gratuite et sans publicité. Les pourboires sont 100%% facultatifs, traités de manière sécurisée via Google Play et ne débloquent aucune fonctionnalité supplémentaire.</string>
+    <string name="tip_jar_tier_small_title">Pourboire café</string>
+    <string name="tip_jar_tier_small_desc">Un petit merci</string>
+    <string name="tip_jar_tier_medium_title">Pourboire déjeuner</string>
+    <string name="tip_jar_tier_medium_desc">Aide à maintenir les mises à jour</string>
+    <string name="tip_jar_tier_large_title">Pourboire de soutien</string>
+    <string name="tip_jar_tier_large_desc">Soutient de nouvelles fonctions sans pub</string>
+    <string name="tip_jar_btn_tip">Laisser un pourboire</string>
+    <string name="tip_jar_btn_not_now">Plus tard</string>
+    <string name="tip_jar_btn_dont_ask">Ne plus demander</string>
+    <string name="tip_jar_thank_you_title">Merci !</string>
+    <string name="tip_jar_thank_you_desc">Votre soutien aide à garder %1$s gratuit et sans publicité.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing est indisponible pour le moment. Veuillez réessayer plus tard.</string>
 </resources>

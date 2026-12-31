@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">Help others discover this app on Google Play.</string>
     <string name="in_app_share_banner_btn_share">Share</string>
     <string name="in_app_share_banner_btn_not_now">Not now</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Tip Jar</string>
+    <string name="tip_jar_header">Keep %1$s Free &amp; Ad-Free</string>
+    <string name="tip_jar_subtitle">This app is completely free and ad-free. Tips are 100%% optional, processed securely via Google Play, and unlock no extra features.</string>
+    <string name="tip_jar_tier_small_title">Coffee Tip</string>
+    <string name="tip_jar_tier_small_desc">A quick thank-you</string>
+    <string name="tip_jar_tier_medium_title">Lunch Tip</string>
+    <string name="tip_jar_tier_medium_desc">Keeps updates coming</string>
+    <string name="tip_jar_tier_large_title">Supporter Tip</string>
+    <string name="tip_jar_tier_large_desc">Fuels new features &amp; keeps it ad-free</string>
+    <string name="tip_jar_btn_tip">Leave a Tip</string>
+    <string name="tip_jar_btn_not_now">Not now</string>
+    <string name="tip_jar_btn_dont_ask">Don\'t ask again</string>
+    <string name="tip_jar_thank_you_title">Thank You!</string>
+    <string name="tip_jar_thank_you_desc">Your support helps keep %1$s free and ad-free.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing is unavailable right now. Please try again later.</string>
 </resources>

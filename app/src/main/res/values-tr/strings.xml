@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">Başkalarının bu uygulamayı Google Play\'de keşfetmesine yardımcı ol.</string>
     <string name="in_app_share_banner_btn_share">Paylaş</string>
     <string name="in_app_share_banner_btn_not_now">Şimdi değil</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Bahşiş Kavanozu</string>
+    <string name="tip_jar_header">%1$s\'i Ücretsiz ve Reklamsız Tutun</string>
+    <string name="tip_jar_subtitle">Bu uygulama tamamen ücretsiz ve reklamsızdır. Bahşişler 100%% isteğe bağlıdır, Google Play üzerinden güvenle işlenir ve ek özellik açmaz.</string>
+    <string name="tip_jar_tier_small_title">Kahve Bahşişi</string>
+    <string name="tip_jar_tier_small_desc">Küçük bir teşekkür</string>
+    <string name="tip_jar_tier_medium_title">Öğle Yemeği Bahşişi</string>
+    <string name="tip_jar_tier_medium_desc">Güncellemelerin sürmesine yardımcı olur</string>
+    <string name="tip_jar_tier_large_title">Destekçi Bahşişi</string>
+    <string name="tip_jar_tier_large_desc">Yeni özellikleri ve reklamsız deneyimi destekler</string>
+    <string name="tip_jar_btn_tip">Bahşiş Bırak</string>
+    <string name="tip_jar_btn_not_now">Şimdi değil</string>
+    <string name="tip_jar_btn_dont_ask">Bir daha sorma</string>
+    <string name="tip_jar_thank_you_title">Teşekkürler!</string>
+    <string name="tip_jar_thank_you_desc">Desteğiniz %1$s\'i ücretsiz ve reklamsız tutmaya yardımcı oluyor.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.</string>
 </resources>

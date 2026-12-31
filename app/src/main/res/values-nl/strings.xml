@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">Help anderen deze app op Google Play te ontdekken.</string>
     <string name="in_app_share_banner_btn_share">Delen</string>
     <string name="in_app_share_banner_btn_not_now">Niet nu</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Fooienpot</string>
+    <string name="tip_jar_header">Houd %1$s gratis en advertentievrij</string>
+    <string name="tip_jar_subtitle">Deze app is volledig gratis en advertentievrij. Fooien zijn 100%% vrijwillig, worden veilig via Google Play verwerkt en ontgrendelen geen extra functies.</string>
+    <string name="tip_jar_tier_small_title">Koffiefooi</string>
+    <string name="tip_jar_tier_small_desc">Een snel bedankje</string>
+    <string name="tip_jar_tier_medium_title">Lunchfooi</string>
+    <string name="tip_jar_tier_medium_desc">Houdt updates gaande</string>
+    <string name="tip_jar_tier_large_title">Supporterfooi</string>
+    <string name="tip_jar_tier_large_desc">Steunt nieuwe functies &amp; blijft advertentievrij</string>
+    <string name="tip_jar_btn_tip">Geef een fooi</string>
+    <string name="tip_jar_btn_not_now">Niet nu</string>
+    <string name="tip_jar_btn_dont_ask">Niet meer vragen</string>
+    <string name="tip_jar_thank_you_title">Bedankt!</string>
+    <string name="tip_jar_thank_you_desc">Jouw steun helpt %1$s gratis en advertentievrij te houden.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing is momenteel niet beschikbaar. Probeer het later opnieuw.</string>
 </resources>

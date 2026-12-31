@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">ช่วยให้ผู้อื่นค้นพบแอปนี้บน Google Play</string>
     <string name="in_app_share_banner_btn_share">แชร์</string>
     <string name="in_app_share_banner_btn_not_now">ไว้ทีหลัง</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">กระปุกทิป</string>
+    <string name="tip_jar_header">ช่วยคง %1$s ให้ฟรีและไม่มีโฆษณา</string>
+    <string name="tip_jar_subtitle">แอปนี้ฟรีทั้งหมดและไม่มีโฆษณา การให้ทิปเป็นความสมัครใจ 100%% ดำเนินการอย่างปลอดภัยผ่าน Google Play และไม่ได้ปลดล็อกฟีเจอร์เพิ่มเติมใดๆ</string>
+    <string name="tip_jar_tier_small_title">ทิปกาแฟ</string>
+    <string name="tip_jar_tier_small_desc">คำขอบคุณเล็กๆ</string>
+    <string name="tip_jar_tier_medium_title">ทิปอาหารกลางวัน</string>
+    <string name="tip_jar_tier_medium_desc">ช่วยให้อัปเดตต่อเนื่อง</string>
+    <string name="tip_jar_tier_large_title">ทิปผู้สนับสนุน</string>
+    <string name="tip_jar_tier_large_desc">สนับสนุนฟีเจอร์ใหม่และคงความไม่มีโฆษณา</string>
+    <string name="tip_jar_btn_tip">ให้ทิป</string>
+    <string name="tip_jar_btn_not_now">ไว้ทีหลัง</string>
+    <string name="tip_jar_btn_dont_ask">ไม่ต้องถามอีก</string>
+    <string name="tip_jar_thank_you_title">ขอบคุณ!</string>
+    <string name="tip_jar_thank_you_desc">การสนับสนุนของคุณช่วยให้ %1$s ฟรีและไม่มีโฆษณาต่อไป</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing ไม่พร้อมใช้งานในขณะนี้ โปรดลองอีกครั้งภายหลัง</string>
 </resources>

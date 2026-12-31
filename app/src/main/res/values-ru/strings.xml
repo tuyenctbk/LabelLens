@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">Помогите другим найти это приложение в Google Play.</string>
     <string name="in_app_share_banner_btn_share">Поделиться</string>
     <string name="in_app_share_banner_btn_not_now">Не сейчас</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Копилка поддержки</string>
+    <string name="tip_jar_header">Поддержите %1$s бесплатным и без рекламы</string>
+    <string name="tip_jar_subtitle">Это приложение полностью бесплатно и без рекламы. Чаевые на 100%% добровольны, безопасно обрабатываются через Google Play и не открывают дополнительных функций.</string>
+    <string name="tip_jar_tier_small_title">На кофе</string>
+    <string name="tip_jar_tier_small_desc">Небольшое спасибо</string>
+    <string name="tip_jar_tier_medium_title">На обед</string>
+    <string name="tip_jar_tier_medium_desc">Помогает выпускать обновления</string>
+    <string name="tip_jar_tier_large_title">Поддержка проекта</string>
+    <string name="tip_jar_tier_large_desc">Новые функции без рекламы</string>
+    <string name="tip_jar_btn_tip">Оставить чаевые</string>
+    <string name="tip_jar_btn_not_now">Не сейчас</string>
+    <string name="tip_jar_btn_dont_ask">Больше не спрашивать</string>
+    <string name="tip_jar_thank_you_title">Спасибо!</string>
+    <string name="tip_jar_thank_you_desc">Ваша поддержка помогает сохранять %1$s бесплатным и без рекламы.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing сейчас недоступен. Пожалуйста, попробуйте позже.</string>
 </resources>

@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">Aiuta altri utenti a scoprire questa app su Google Play.</string>
     <string name="in_app_share_banner_btn_share">Condividi</string>
     <string name="in_app_share_banner_btn_not_now">Non ora</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Barattolo delle mance</string>
+    <string name="tip_jar_header">Mantieni %1$s gratis e senza pubblicità</string>
+    <string name="tip_jar_subtitle">Questa app è completamente gratuita e senza pubblicità. Le mance sono 100%% facoltative, elaborate in sicurezza tramite Google Play e non sbloccano funzionalità aggiuntive.</string>
+    <string name="tip_jar_tier_small_title">Un caffè</string>
+    <string name="tip_jar_tier_small_desc">Un rapido grazie</string>
+    <string name="tip_jar_tier_medium_title">Un pranzo</string>
+    <string name="tip_jar_tier_medium_desc">Mantiene vivi gli aggiornamenti</string>
+    <string name="tip_jar_tier_large_title">Supporter</string>
+    <string name="tip_jar_tier_large_desc">Sostiene nuove funzioni senza pubblicità</string>
+    <string name="tip_jar_btn_tip">Lascia una mancia</string>
+    <string name="tip_jar_btn_not_now">Non ora</string>
+    <string name="tip_jar_btn_dont_ask">Non chiedere più</string>
+    <string name="tip_jar_thank_you_title">Grazie!</string>
+    <string name="tip_jar_thank_you_desc">Il tuo supporto aiuta a mantenere %1$s gratis e senza pubblicità.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing non è al momento disponibile. Riprova più tardi.</string>
 </resources>

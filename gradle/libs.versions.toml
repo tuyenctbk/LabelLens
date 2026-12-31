@@ -1,4 +1,5 @@
 [versions]
+billingKtx = "7.1.1"
 playReview = "2.0.2"
 playAppUpdate = "2.1.0"
 agp = "9.5.3"
@@ -47,6 +48,7 @@ mlkitBarcodeScanning = "17.3.0"
 
 
 [libraries]
+android-billing-ktx = { group = "com.android.billingclient", name = "billing-ktx", version.ref = "billingKtx" }
 play-review = { group = "com.google.android.play", name = "review", version.ref = "playReview" }
 play-review-ktx = { group = "com.google.android.play", name = "review-ktx", version.ref = "playReview" }
 play-app-update = { group = "com.google.android.play", name = "app-update", version.ref = "playAppUpdate" }

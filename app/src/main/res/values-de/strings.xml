@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">Hilf anderen, diese App auf Google Play zu entdecken.</string>
     <string name="in_app_share_banner_btn_share">Teilen</string>
     <string name="in_app_share_banner_btn_not_now">Nicht jetzt</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Trinkgeldglas</string>
+    <string name="tip_jar_header">%1$s kostenlos &amp; werbefrei halten</string>
+    <string name="tip_jar_subtitle">Diese App ist komplett kostenlos und werbefrei. Trinkgelder sind 100%% freiwillig, werden sicher über Google Play abgewickelt und schalten keine Zusatzfunktionen frei.</string>
+    <string name="tip_jar_tier_small_title">Kaffee-Trinkgeld</string>
+    <string name="tip_jar_tier_small_desc">Ein kurzes Dankeschön</string>
+    <string name="tip_jar_tier_medium_title">Mittagessen-Trinkgeld</string>
+    <string name="tip_jar_tier_medium_desc">Hält Updates am Laufen</string>
+    <string name="tip_jar_tier_large_title">Unterstützer-Trinkgeld</string>
+    <string name="tip_jar_tier_large_desc">Fördert neue Funktionen &amp; hält es werbefrei</string>
+    <string name="tip_jar_btn_tip">Trinkgeld geben</string>
+    <string name="tip_jar_btn_not_now">Nicht jetzt</string>
+    <string name="tip_jar_btn_dont_ask">Nicht mehr fragen</string>
+    <string name="tip_jar_thank_you_title">Vielen Dank!</string>
+    <string name="tip_jar_thank_you_desc">Deine Unterstützung hilft, %1$s kostenlos und werbefrei zu halten.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing ist derzeit nicht verfügbar. Bitte versuche es später erneut.</string>
 </resources>

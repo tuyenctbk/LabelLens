@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">Bantu orang lain menemukan aplikasi ini di Google Play.</string>
     <string name="in_app_share_banner_btn_share">Bagikan</string>
     <string name="in_app_share_banner_btn_not_now">Nanti saja</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Kotak Tip</string>
+    <string name="tip_jar_header">Jaga %1$s Tetap Gratis &amp; Tanpa Iklan</string>
+    <string name="tip_jar_subtitle">Aplikasi ini sepenuhnya gratis dan tanpa iklan. Tip 100%% opsional, diproses aman melalui Google Play, dan tidak membuka fitur tambahan apa pun.</string>
+    <string name="tip_jar_tier_small_title">Tip Kopi</string>
+    <string name="tip_jar_tier_small_desc">Ucapan terima kasih singkat</string>
+    <string name="tip_jar_tier_medium_title">Tip Makan Siang</string>
+    <string name="tip_jar_tier_medium_desc">Menjaga pembaruan terus hadir</string>
+    <string name="tip_jar_tier_large_title">Tip Pendukung</string>
+    <string name="tip_jar_tier_large_desc">Mendukung fitur baru &amp; tetap tanpa iklan</string>
+    <string name="tip_jar_btn_tip">Beri Tip</string>
+    <string name="tip_jar_btn_not_now">Nanti saja</string>
+    <string name="tip_jar_btn_dont_ask">Jangan tanya lagi</string>
+    <string name="tip_jar_thank_you_title">Terima Kasih!</string>
+    <string name="tip_jar_thank_you_desc">Dukungan Anda membantu menjaga %1$s tetap gratis dan tanpa iklan.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing sedang tidak tersedia. Silakan coba lagi nanti.</string>
 </resources>

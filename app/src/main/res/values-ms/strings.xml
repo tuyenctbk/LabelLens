@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">Bantu orang lain menemui aplikasi ini di Google Play.</string>
     <string name="in_app_share_banner_btn_share">Kongsi</string>
     <string name="in_app_share_banner_btn_not_now">Bukan sekarang</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Balang Tip</string>
+    <string name="tip_jar_header">Kekalkan %1$s Percuma &amp; Tanpa Iklan</string>
+    <string name="tip_jar_subtitle">Aplikasi ini percuma sepenuhnya dan tanpa iklan. Tip adalah 100%% sukarela, diproses dengan selamat melalui Google Play dan tidak membuka ciri tambahan.</string>
+    <string name="tip_jar_tier_small_title">Tip Kopi</string>
+    <string name="tip_jar_tier_small_desc">Ucapan terima kasih ringkas</string>
+    <string name="tip_jar_tier_medium_title">Tip Makan Tengah Hari</string>
+    <string name="tip_jar_tier_medium_desc">Membantu kemas kini diteruskan</string>
+    <string name="tip_jar_tier_large_title">Tip Penyokong</string>
+    <string name="tip_jar_tier_large_desc">Menyokong ciri baharu tanpa iklan</string>
+    <string name="tip_jar_btn_tip">Beri Tip</string>
+    <string name="tip_jar_btn_not_now">Bukan sekarang</string>
+    <string name="tip_jar_btn_dont_ask">Jangan tanya lagi</string>
+    <string name="tip_jar_thank_you_title">Terima Kasih!</string>
+    <string name="tip_jar_thank_you_desc">Sokongan anda membantu mengekalkan %1$s percuma dan tanpa iklan.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing tidak tersedia buat masa ini. Sila cuba lagi nanti.</string>
 </resources>

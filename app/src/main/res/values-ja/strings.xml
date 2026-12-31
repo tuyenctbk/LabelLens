@@ -528,4 +528,21 @@
     <string name="in_app_share_banner_desc">Google Play で他のユーザーにもこのアプリを見つけてもらいましょう。</string>
     <string name="in_app_share_banner_btn_share">共有</string>
     <string name="in_app_share_banner_btn_not_now">今はしない</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">チップジャー</string>
+    <string name="tip_jar_header">%1$s を無料・広告なしで維持する</string>
+    <string name="tip_jar_subtitle">このアプリは完全無料・広告なしです。チップは 100%% 任意で、Google Play を通じて安全に処理され、追加機能がアンロックされることはありません。</string>
+    <string name="tip_jar_tier_small_title">コーヒーのチップ</string>
+    <string name="tip_jar_tier_small_desc">ちょっとした感謝に</string>
+    <string name="tip_jar_tier_medium_title">ランチのチップ</string>
+    <string name="tip_jar_tier_medium_desc">継続的なアップデートに</string>
+    <string name="tip_jar_tier_large_title">サポーターのチップ</string>
+    <string name="tip_jar_tier_large_desc">新機能の開発と広告なし維持に</string>
+    <string name="tip_jar_btn_tip">チップを送る</string>
+    <string name="tip_jar_btn_not_now">今はしない</string>
+    <string name="tip_jar_btn_dont_ask">今後表示しない</string>
+    <string name="tip_jar_thank_you_title">ありがとうございます！</string>
+    <string name="tip_jar_thank_you_desc">ご支援により %1$s を無料・広告なしで提供し続けられます。</string>
+    <string name="tip_jar_error_unavailable">現在 Google Play Billing を利用できません。後でもう一度お試しください。</string>
 </resources>
